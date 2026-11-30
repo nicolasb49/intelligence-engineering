@@ -82,6 +82,8 @@ python -m src.detect_road_objects --all
 
 Die Ergebnisse stehen unter `runs/kitti/task2/`. Für ein Einzelbild entstehen ein annotiertes Bild und ein JSON-Bericht, für die gesamte Auswahl ein gemeinsamer Bericht. Nach dem kurzen Training können bei der Konfidenzschwelle 0,25 alle Vorhersagen herausfallen.
 
+Der [Nachweis zur KITTI-Versionierung mit DVC](docs/task1/dvc-datensatz.md) dokumentiert v1, v2 und die geprüfte Wiederherstellung mit Screenshots.
+
 ## Datenstand aktualisieren
 
 Ändere die Rohdaten unter `data/raw/kitti/` und prüfe bei einer neuen Auswahl auch die Bild-IDs in der Split-Datei. Versioniere anschließend die Daten und übertrage sie vor dem Git-Commit in den DVC-Speicher.
