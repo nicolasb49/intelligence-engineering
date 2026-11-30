@@ -63,9 +63,10 @@ def load_detector(checkpoint):
 
 
 class Scenes(Dataset):
-    def __init__(self, ids, augment=False):
+    def __init__(self, ids, augment=False, zoom=False):
         self.ids = list(ids)
         self.augment = augment
+        self.zoom = zoom
         self.jitter = ColorJitter(brightness=0.18, contrast=0.15, saturation=0.18)
 
     @cached_property
@@ -109,7 +110,25 @@ class Scenes(Dataset):
                 boxes = target["boxes"].clone()
                 boxes[:, [0, 2]] = image.width - boxes[:, [2, 0]]
                 target = {**target, "boxes": boxes}
+            if self.zoom and torch.rand(()).item() < 0.5:
+                image, target = zoom_scene(image, target)
         return pil_to_tensor(image).float().div_(255), target
+
+
+def zoom_scene(image, target):
+    """Resize a random landscape crop and keep boxes whose centres remain visible."""
+    fraction = torch.empty(()).uniform_(0.55, 1.0).item()
+    w, h = round(image.width * fraction), round(image.height * fraction)
+    x = torch.randint(image.width - w + 1, ()).item()
+    y = torch.randint(image.height - h + 1, ()).item()
+    crop = image.crop((x, y, x + w, y + h)).resize(SIZE, Image.Resampling.BILINEAR)
+    boxes = target["boxes"] - torch.tensor([x, y, x, y])
+    cx, cy = ((boxes[:, :2] + boxes[:, 2:]) / 2).unbind(1)
+    keep = (cx >= 0) & (cx < w) & (cy >= 0) & (cy < h)
+    boxes = boxes[keep]
+    boxes[:, 0::2] = boxes[:, 0::2].clamp(0, w) * (SIZE[0] / w)
+    boxes[:, 1::2] = boxes[:, 1::2].clamp(0, h) * (SIZE[1] / h)
+    return crop, {"boxes": boxes, "labels": target["labels"][keep], "iscrowd": target["iscrowd"][keep]}
 
 
 def batches(scenes, shuffle=False, seed=42, batch_size=8):
