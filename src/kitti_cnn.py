@@ -4,13 +4,62 @@ from functools import cached_property
 import torch
 from PIL import Image, ImageOps
 from torch.utils.data import DataLoader, Dataset
-from torchmetrics.detection import MeanAveragePrecision
+from torchvision.models.detection.anchor_utils import DefaultBoxGenerator
+from torchvision.models.detection.ssd import SSD
+from torchvision.ops import Conv2dNormActivation
 from torchvision.transforms import ColorJitter
 from torchvision.transforms.functional import pil_to_tensor
 
 from .kitti import CLASSES, TRAINING, annotations, image_path
 
 SIZE = (640, 192)  # width, height
+SCALES = [0.045, 0.10, 0.22, 0.45, 0.90]
+
+
+class RoadBackbone(torch.nn.Module):
+    """Return four feature maps at strides 8, 16, 32 and 64."""
+
+    out_channels = [48, 64, 96, 128]
+
+    def __init__(self):
+        super().__init__()
+        self.stem = torch.nn.Sequential(
+            Conv2dNormActivation(3, 16, stride=2),
+            Conv2dNormActivation(16, 32, stride=2),
+        )
+        self.stages = torch.nn.ModuleList()
+        channels = 32
+        for width in self.out_channels:
+            self.stages.append(torch.nn.Sequential(
+                Conv2dNormActivation(channels, width, stride=2),
+                Conv2dNormActivation(width, width),
+            ))
+            channels = width
+
+    def forward(self, image):
+        features = {}
+        x = self.stem(image)
+        for index, stage in enumerate(self.stages):
+            x = stage(x)
+            features[str(index)] = x
+        return features
+
+
+def build_detector():
+    """Build a randomly initialized SSD. No external weights are loaded."""
+    anchors = DefaultBoxGenerator([[3, 8] for _ in range(4)], scales=SCALES)
+    return SSD(RoadBackbone(), anchors, size=SIZE, num_classes=len(CLASSES) + 1,
+               image_mean=[0.5] * 3, image_std=[0.5] * 3, score_thresh=0.001, detections_per_img=100)
+
+
+def load_detector(checkpoint):
+    """Restore the selected weights for inference on CPU."""
+    state = torch.load(checkpoint, map_location="cpu", weights_only=True)
+    if tuple(state["classes"]) != CLASSES or tuple(state["size"]) != SIZE or state["scales"] != SCALES:
+        raise ValueError("Checkpoint configuration differs from the KITTI detector")
+    model = build_detector()
+    model.load_state_dict(state["model"])
+    return model.eval()
 
 
 class Scenes(Dataset):
@@ -63,13 +112,15 @@ class Scenes(Dataset):
         return pil_to_tensor(image).float().div_(255), target
 
 
-def batches(scenes, shuffle=False, seed=42):
-    return DataLoader(scenes, batch_size=8, shuffle=shuffle, collate_fn=list,
+def batches(scenes, shuffle=False, seed=42, batch_size=8):
+    return DataLoader(scenes, batch_size=batch_size, shuffle=shuffle, collate_fn=list,
                       generator=torch.Generator().manual_seed(seed))
 
 
 @torch.inference_mode()
 def evaluate(model, scenes):
+    from torchmetrics.detection import MeanAveragePrecision
+
     model.eval()
     metric = MeanAveragePrecision(class_metrics=True)
     support = torch.zeros(len(CLASSES) + 1, dtype=torch.long)
