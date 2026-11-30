@@ -1,6 +1,7 @@
 """Dataset and evaluation for the drive-disjoint KITTI CNN experiment."""
 from functools import cached_property
 
+import pandas as pd
 import torch
 from PIL import Image, ImageOps
 from torch.utils.data import DataLoader, Dataset
@@ -10,10 +11,31 @@ from torchvision.ops import Conv2dNormActivation
 from torchvision.transforms import ColorJitter
 from torchvision.transforms.functional import pil_to_tensor
 
-from .kitti import CLASSES, TRAINING, annotations, image_path
+from .kitti import CLASSES, ROOT, TRAINING, annotations, image_path
 
 SIZE = (640, 192)  # width, height
 SCALES = [0.045, 0.10, 0.22, 0.45, 0.90]
+
+
+def read_splits():
+    """Return the original and additional image IDs, preserving manifest order."""
+    frames = [pd.read_csv(ROOT / "data" / name, dtype=str) for name in
+              ("kitti-cnn-split.csv", "kitti-cnn-extension.csv")]
+    all_images = pd.concat(frames)
+    if (not all_images.image_id.is_unique or all_images.duplicated(["drive", "frame"]).any()
+            or all_images.groupby("drive").split.nunique().max() != 1):
+        raise ValueError("KITTI splits must have unique frames and disjoint drives")
+    splits = [{key: rows.image_id.tolist() for key, rows in frame.groupby("split")}
+              for frame in frames]
+    for split, counts in zip(splits, [(1536, 192, 256), (2350, 320, 1445)]):
+        if {k: len(v) for k, v in split.items()} != dict(zip(("train", "val", "holdout"), counts)):
+            raise ValueError("Unexpected image counts in the KITTI split")
+    return splits
+
+
+def image_tensor(image):
+    resized = image.convert("RGB").resize(SIZE, Image.Resampling.BILINEAR)
+    return pil_to_tensor(resized).float().div_(255)
 
 
 class RoadBackbone(torch.nn.Module):

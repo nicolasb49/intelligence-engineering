@@ -31,16 +31,35 @@ Die Lieferung enthielt die Bildordner in `data/data_object_image_2` und die Labe
 
 Jede Annotationszeile enthält die Kategorie, Trunkierung, Verdeckung, Beobachtungswinkel, vier 2D-Boxkoordinaten in Pixeln sowie 3D-Abmessungen, Position und Rotation. Im Bestand kommen Car, Van, Truck, Pedestrian, Person_sitting, Cyclist, Tram, Misc und DontCare vor. Die Experimente verwenden die 2D-Boxen für **Car, Truck, Cyclist und Pedestrian**. DontCare-Flächen zählen im Training nicht als positive Ziele. Das CNN berücksichtigt sie bei der Auswertung als Ignorierbereiche.
 
-## Experimente ausführen
+## Projektstruktur
 
-Für den YOLO-Funktionstest enthält `data/kitti-smoke-split.json` 40 Trainings- und 10 Validierungsbilder. Das SSD startet mit 1.536 Trainingsbildern aus `data/kitti-cnn-split.csv`. Mit `data/kitti-cnn-extension.csv` wächst das Training auf alle 3.886 Bilder der 67 Trainingsfahrten. Die Modellwahl verwendet zuletzt 512 Bilder von 17 anderen Fahrten. Auf den 24 Abschlussfahrten liegen 256 Vergleichsbilder und 1.445 weitere Prüfbilder. Beide Experimente verwenden Bilder aus dem beschrifteten KITTI-Trainingsordner.
+| Pfad | Inhalt |
+| --- | --- |
+| [notebooks/kitti_objekterkennung.ipynb](notebooks/kitti_objekterkennung.ipynb) | Gemeinsame Auswertung für SSD und YOLOv8n mit Modellwahl, Bildbeispiel und CPU-Laufzeiten |
+| [src/training/](src/training/) | Trainingsläufe für SSD und YOLOv8n |
+| [src/](src/) | KITTI-Datenzugriff, SSD-Modell, Metriken und Inferenz |
+| [data/](data/) | Feste Bildauswahl und DVC-Zeiger auf die KITTI-Rohdaten |
+| [models/](models/) | DVC-Zeiger auf die veröffentlichten Gewichte und Validierungskurven des zugehörigen SSD-Laufs |
+| `runs/kitti/` | Lokale Checkpoints, Messreihen und Vorhersagen |
+
+## Notebook ausführen
+
+Nach `dvc pull` nutzt das Notebook beide gespeicherten Modelle. Es berechnet die SSD-Testmetriken, zeigt die Vorhersagen beider Detektoren auf demselben Bild und misst ihre CPU-Laufzeiten.
 
 ```bash
-python -m jupyterlab
+python -m jupyterlab notebooks/kitti_objekterkennung.ipynb
 ```
 
-- [Aufgabe 2 mit YOLOv8n](nicolas_task2_detection.ipynb) trainiert ab zufälligen Gewichten, vergleicht Vorhersagen mit den KITTI-Boxen und misst CPU-Latenz und Durchsatz für vier Batchgrößen. Der Trainingslauf erzeugt seinen kleinen YOLO-Export temporär. Ergebnisse und Gewichte liegen unter `runs/kitti/yolo*/`.
-- Das [CNN/SSD-Notebook](nicolas_cnn_detection.ipynb) trainiert ein kompaktes SSD ab zufälligen Gewichten ausschließlich auf KITTI. Die Kurven zeigen für beide Trainingsphasen, welche Epoche die höchste Validierungs-mAP erreicht. Der ausgewählte Stand liegt unter `runs/kitti/ssd/kitti-ssd-full-best.pt`. Der Abschlusstest vergleicht ihn mit den früheren Ergebnissen auf denselben Fahrten.
+## Training wiederholen
+
+Die folgenden Befehle starten die Läufe einzeln aus dem Projektordner.
+
+```bash
+python -m src.training.ssd
+python -m src.training.yolo
+```
+
+Der SSD trainiert zunächst auf 1.536, dann auf 3.886 Bildern. Jede Phase speichert den Stand mit der höchsten Validierungs-mAP. Der endgültige Checkpoint liegt unter `runs/kitti/ssd/kitti-ssd-full-best.pt`, die beiden Messreihen unter `validation.csv` und `validation-full.csv` im selben Ordner. YOLOv8n trainiert für den Funktionstest drei Epochen auf 40 Bildern. Sein Checkpoint liegt unter `runs/kitti/yolo*/weights/last.pt`.
 
 ### SSD auf einem eigenen Bild ausführen
 
@@ -74,4 +93,4 @@ dvc status -c data/raw/kitti.dvc
 git add data/raw/kitti.dvc data/kitti-smoke-split.json
 ```
 
-Für einen neuen CLI-Modellstand liefert `python -m src.train_kitti_yolo` den Pfad zum letzten Checkpoint. Kopiere diesen nach `models/kitti-yolov8n.pt`, führe `dvc add models/kitti-yolov8n.pt` und `dvc push models/kitti-yolov8n.pt.dvc` aus und committe den geänderten Modellzeiger in Git.
+Für einen neuen YOLO-Modellstand liefert `python -m src.training.yolo` den Pfad zum letzten Checkpoint. Kopiere diesen nach `models/kitti-yolov8n.pt`, führe `dvc add models/kitti-yolov8n.pt` und `dvc push models/kitti-yolov8n.pt.dvc` aus und committe den geänderten Modellzeiger in Git.

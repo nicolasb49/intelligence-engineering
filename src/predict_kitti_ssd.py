@@ -5,16 +5,14 @@ from pathlib import Path
 
 import torch
 from PIL import Image, ImageDraw
-from torchvision.transforms.functional import pil_to_tensor
 
 from .kitti import CLASSES, ROOT
-from .kitti_cnn import SIZE, load_detector
+from .kitti_cnn import SIZE, image_tensor, load_detector
 
 
 @torch.inference_mode()
 def detect(model, image, threshold):
-    resized = image.convert("RGB").resize(SIZE, Image.Resampling.BILINEAR)
-    prediction = model([pil_to_tensor(resized).float().div_(255)])[0]
+    prediction = model([image_tensor(image)])[0]
     scale = torch.tensor([image.width / SIZE[0], image.height / SIZE[1]] * 2)
     keep = prediction["scores"] >= threshold
     return [
