@@ -1,6 +1,6 @@
 outs:
-- md5: 3f38b2e5b078caff94117c973a4376e3.dir
-  size: 5825985181
-  nfiles: 14000
+- md5: 97ba6e6aaa26d5c45d8372604cdd3d72.dir
+  size: 5642404111
+  nfiles: 13562
   hash: md5
   path: kitti
