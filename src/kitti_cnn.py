@@ -7,7 +7,7 @@ from PIL import Image, ImageOps
 from torch.utils.data import DataLoader, Dataset
 from torchvision.models.detection.anchor_utils import DefaultBoxGenerator
 from torchvision.models.detection.ssd import SSD
-from torchvision.ops import Conv2dNormActivation
+from torchvision.ops import Conv2dNormActivation, batched_nms, box_iou
 from torchvision.transforms import ColorJitter
 from torchvision.transforms.functional import pil_to_tensor
 
@@ -89,22 +89,76 @@ class PyramidRoadBackbone(RoadBackbone):
         return features
 
 
-def build_detector(architecture="road", size=SIZE):
+def build_detector(architecture="road", size=SIZE, scales=SCALES):
     """Build a randomly initialized SSD. No external weights are loaded."""
-    anchors = DefaultBoxGenerator([[3, 8] for _ in range(4)], scales=SCALES)
+    anchors = DefaultBoxGenerator([[3, 8] for _ in range(4)], scales=scales)
     backbone = {"road": RoadBackbone, "road-pyramid": PyramidRoadBackbone}[architecture]()
     return SSD(backbone, anchors, size=size, num_classes=len(CLASSES) + 1,
                image_mean=[0.5] * 3, image_std=[0.5] * 3, score_thresh=0.001, detections_per_img=100)
+
+
+class TwoViewSSD(torch.nn.Module):
+    """Run one set of SSD weights on the image and its horizontal reflection."""
+
+    def __init__(self, detector):
+        super().__init__()
+        self.detector = detector
+        self.score_thresh = detector.score_thresh
+        self.nms_thresh = detector.nms_thresh
+        self.detections_per_img = detector.detections_per_img
+
+    @property
+    def transform(self):
+        return self.detector.transform
+
+    @property
+    def backbone(self):
+        return self.detector.backbone
+
+    def forward(self, images, targets=None):
+        if self.training:
+            return self.detector(images, targets)
+        direct = self.detector(images)
+        mirrored = self.detector([image.flip([-1]) for image in images])
+        return [self.merge(first, second, image.shape[-1])
+                for first, second, image in zip(direct, mirrored, images)]
+
+    def merge(self, direct, mirrored, width):
+        reflected = mirrored["boxes"].clone()
+        reflected[:, [0, 2]] = width - reflected[:, [2, 0]]
+        boxes = torch.cat((direct["boxes"], reflected))
+        scores = torch.cat((direct["scores"], mirrored["scores"]))
+        labels = torch.cat((direct["labels"], mirrored["labels"]))
+        keep = batched_nms(boxes, scores, labels, self.nms_thresh)
+        fused, confidence = boxes[keep], scores[keep]
+        if len(direct["boxes"]) and len(reflected):
+            # Refine each surviving box with its best same-class match in the other view.
+            view = torch.arange(len(boxes), device=boxes.device) >= len(direct["boxes"])
+            overlaps = box_iou(fused, boxes)
+            overlaps.masked_fill_((labels[keep, None] != labels) | (view[keep, None] == view), 0)
+            iou, match = overlaps.max(1)
+            weight = scores[match] * (iou >= 0.5)
+            fused = (confidence[:, None] * fused + weight[:, None] * boxes[match]) / (confidence + weight)[:, None]
+            confidence = confidence + (1 - confidence) * weight
+
+        order = confidence.argsort(descending=True)[:self.detections_per_img]
+        order = order[confidence[order] >= self.score_thresh]
+        return {"boxes": fused[order], "scores": confidence[order], "labels": labels[keep][order]}
 
 
 def load_detector(checkpoint):
     """Restore the selected weights for inference on CPU."""
     state = torch.load(checkpoint, map_location="cpu", weights_only=True)
     size = tuple(state["size"])
-    if size not in (SIZE, HIGH_RES_SIZE) or tuple(state["classes"]) != CLASSES or state["scales"] != SCALES:
+    scales = state["scales"]
+    if size not in (SIZE, HIGH_RES_SIZE) or tuple(state["classes"]) != CLASSES:
         raise ValueError("Checkpoint configuration differs from the KITTI detector")
-    model = build_detector(state.get("architecture", "road"), size)
+    if scales not in (SCALES, [s * SIZE[0] / size[0] for s in SCALES]):
+        raise ValueError("Checkpoint configuration differs from the KITTI detector")
+    model = build_detector(state.get("architecture", "road"), size, scales)
     model.load_state_dict(state["model"])
+    if state.get("flip_fusion", False):
+        model = TwoViewSSD(model)
     return model.eval()
 
 

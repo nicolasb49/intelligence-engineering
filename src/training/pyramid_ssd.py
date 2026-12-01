@@ -8,7 +8,7 @@ from torch.optim.swa_utils import AveragedModel, get_ema_multi_avg_fn
 from torch.utils.data import DataLoader, WeightedRandomSampler
 
 from ..kitti import ROOT, SPLITS_DIR
-from ..kitti_cnn import HIGH_RES_SIZE, SIZE, Scenes, build_detector, evaluate, read_splits
+from ..kitti_cnn import HIGH_RES_SIZE, SCALES, SIZE, Scenes, TwoViewSSD, build_detector, evaluate, load_detector, read_splits
 from .refine_ssd import sampling_weights
 from .ssd import train_epoch
 
@@ -29,10 +29,14 @@ def expanded_training_ids():
     return combined.loc[combined.split == "train", "image_id"].tolist()
 
 
-def train(resolution=None):
+def train(resolution=None, pixel_anchors=False):
     size = resolution or SIZE
     parent = ROOT / "models/kitti-ssd-pyramid.pt" if resolution else PARENT
     output = OUTPUT.with_name(f"ssd-resolution-{size[0]}") if resolution else OUTPUT
+    scales = SCALES
+    if pixel_anchors:
+        scales = [s * SIZE[0] / size[0] for s in SCALES]
+        output = output.with_name(output.name + "-pixel-anchors")
     torch.manual_seed(42)
     torch.set_num_threads(5)
     base, extra = read_splits()
@@ -43,8 +47,8 @@ def train(resolution=None):
                         sampler=sampler, collate_fn=list)
     validation = Scenes(base["val"] + extra["val"], size=size)
     state = torch.load(parent, map_location="cpu", weights_only=True)
-    model = build_detector("road-pyramid", size=size)
-    # Transfer every existing tensor. The only new weights are zero-initialized projections.
+    model = build_detector("road-pyramid", size=size, scales=scales)
+    # Only the first pyramid training run introduces zero-initialized projections.
     missing, unexpected = model.load_state_dict(state["model"], strict=False)
     new_weights = {f"backbone.projections.{name}" for name in model.backbone.projections.state_dict()}
     expected_missing = set() if resolution else new_weights
@@ -65,7 +69,7 @@ def train(resolution=None):
         if scores["mAP"] > best:
             best = scores["mAP"]
             checkpoint = {**state, "model": average.module.state_dict(), "val_map": best,
-                          "architecture": "road-pyramid", "size": size,
+                          "architecture": "road-pyramid", "size": size, "scales": scales,
                           "parent_sha256": hashlib.sha256(parent.read_bytes()).hexdigest(),
                           "additional_split_sha256": hashlib.sha256(MANIFEST.read_bytes()).hexdigest()}
             checkpoint["resolution_epoch" if resolution else "pyramid_epoch"] = epoch
@@ -75,6 +79,20 @@ def train(resolution=None):
             schedule.step()
         print(f"Epoch {epoch}: validation mAP {scores['mAP']:.4f}", flush=True)
 
+    if resolution:
+        save_two_view_checkpoint(output, validation)
+
+
+def save_two_view_checkpoint(output, validation):
+    """Keep the validation-selected weights and record their two-view operating mode."""
+    best = output / "best.pt"
+    scores, _ = evaluate(TwoViewSSD(load_detector(best)), validation)
+    state = torch.load(best, map_location="cpu", weights_only=True)
+    state.update(flip_fusion=True, single_view_val_map=state["val_map"], val_map=scores["mAP"])
+    torch.save(state, output / "two-view.tmp")
+    (output / "two-view.tmp").replace(output / "best-two-view.pt")
+    print(f"{output.name}: two-view validation mAP {scores['mAP']:.4f}", flush=True)
+
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
@@ -83,5 +101,6 @@ if __name__ == "__main__":
     if parser.parse_args().resolution_study:
         for size in (HIGH_RES_SIZE, SIZE):
             train(size)
+        train(HIGH_RES_SIZE, pixel_anchors=True)
     else:
         train()

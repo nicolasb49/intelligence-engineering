@@ -19,6 +19,7 @@ class WidthRecall:
     def __init__(self):
         self.reference = Counter()
         self.matched = Counter()
+        self.false_positives = 0
 
     def update(self, predictions, targets):
         for pred, target in zip(predictions, targets):
@@ -27,16 +28,28 @@ class WidthRecall:
             buckets = [(CLASSES[label - 1], "under_16" if width < 16 else "at_least_16")
                        for label, width in zip(labels.tolist(), (boxes[:, 2] - boxes[:, 0]).tolist())]
             self.reference.update(buckets)
-            if not buckets:
-                continue
             keep = pred["scores"] >= DISPLAY_SCORE
             ious = box_iou(pred["boxes"][keep], boxes)
             ious[pred["labels"][keep, None] != labels] = -1
-            for index in pred["scores"][keep].argsort(descending=True):
-                value, match = ious[index].max(0)
-                if value >= 0.5:
-                    self.matched[buckets[match.item()]] += 1
-                    ious[:, match] = -1
+            remaining = torch.ones(int(keep.sum()), dtype=torch.bool)
+            if buckets:
+                for index in pred["scores"][keep].argsort(descending=True):
+                    value, match = ious[index].max(0)
+                    if value >= 0.5:
+                        self.matched[buckets[match.item()]] += 1
+                        remaining[index] = False
+                        ious[:, match] = -1
+
+            # COCO crowd matching ignores unmatched detections sufficiently inside DontCare.
+            candidates = pred["boxes"][keep][remaining]
+            crowd = target["boxes"][~valid]
+            corner1 = torch.maximum(candidates[:, None, :2], crowd[:, :2])
+            corner2 = torch.minimum(candidates[:, None, 2:], crowd[:, 2:])
+            intersection = (corner2 - corner1).clamp(min=0).prod(-1)
+            area = (candidates[:, 2:] - candidates[:, :2]).prod(-1).clamp_min(1e-8)
+            same_class = pred["labels"][keep][remaining, None] == target["labels"][~valid]
+            ignored = ((intersection / area[:, None] >= 0.5) & same_class).any(1)
+            self.false_positives += (~ignored).sum().item()
 
     def rows(self):
         return [{"class": c, "width_px": width, "matched": self.matched[c, width],
@@ -59,6 +72,7 @@ def compare(candidate, output, previous=ROOT / "models/kitti-ssd-refined.pt"):
             recall = WidthRecall()
             scores, _ = evaluate_predictions(model, scenes, observe=recall.update)
             results[name][split] = {"images": len(scenes), "scores": scores, "recall": recall.rows()}
+            results[name][split]["false_positives_at_display_score"] = recall.false_positives
             print(f"{split} {name}: mAP {scores['mAP']:.4f}", flush=True)
             if split == "val" and name == "Pyramid":
                 ablated = load_detector(candidate)
