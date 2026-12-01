@@ -44,32 +44,33 @@ class WidthRecall:
 
 
 @torch.inference_mode()
-def compare(candidate, output):
+def compare(candidate, output, previous=ROOT / "models/kitti-ssd-refined.pt"):
     torch.set_num_threads(5)
     base, extra = read_splits()
-    paths = {"Previous": ROOT / "models/kitti-ssd-refined.pt", "Pyramid": candidate}
+    paths = {"Previous": previous, "Pyramid": candidate}
     models = {name: load_detector(path) for name, path in paths.items()}
     results = {name: {"sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
                       "parameters": sum(p.numel() for p in models[name].parameters()),
                       "checkpoint_bytes": path.stat().st_size} for name, path in paths.items()}
+    input_sizes = {name: model.transform.fixed_size for name, model in models.items()}
     for split in ("val", "holdout"):
-        scenes = Scenes(base[split] + extra[split])
         for name, model in models.items():
+            scenes = Scenes(base[split] + extra[split], size=input_sizes[name])
             recall = WidthRecall()
             scores, _ = evaluate_predictions(model, scenes, observe=recall.update)
             results[name][split] = {"images": len(scenes), "scores": scores, "recall": recall.rows()}
             print(f"{split} {name}: mAP {scores['mAP']:.4f}", flush=True)
-        if split == "val":
-            ablated = load_detector(candidate)
-            for projection in ablated.backbone.projections:
-                projection.weight.zero_()
-            scores, _ = evaluate_predictions(ablated, scenes)
-            results["Pyramid"]["val_without_projections"] = scores
+            if split == "val" and name == "Pyramid":
+                ablated = load_detector(candidate)
+                for projection in ablated.backbone.projections:
+                    projection.weight.zero_()
+                scores, _ = evaluate_predictions(ablated, scenes)
+                results[name]["val_without_projections"] = scores
 
     for model in models.values():
         model.score_thresh = DISPLAY_SCORE
     ids = (base["holdout"] + extra["holdout"])[:TIMED_IMAGES]
-    times = benchmark(models, ids)
+    times = benchmark(models, ids, input_sizes)
     output.mkdir(parents=True, exist_ok=True)
     times.to_csv(output / "timings.csv", index=False)
     for (name, batch), group in times.groupby(["model", "batch"]):
@@ -82,6 +83,7 @@ def compare(candidate, output):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--checkpoint", type=Path, default=ROOT / "models/kitti-ssd-pyramid.pt")
+    parser.add_argument("--previous", type=Path, default=ROOT / "models/kitti-ssd-refined.pt")
     parser.add_argument("--output", type=Path, default=ROOT / "runs/kitti/ssd-pyramid-evaluation")
     args = parser.parse_args()
-    compare(args.checkpoint, args.output)
+    compare(args.checkpoint, args.output, args.previous)

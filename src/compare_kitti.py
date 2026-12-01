@@ -54,25 +54,29 @@ def load_rgb(key):
         return source.convert("RGB")
 
 
-def benchmark(predict, ids):
+def benchmark(predict, ids, input_sizes=None):
+    if input_sizes is None:
+        input_sizes = dict.fromkeys(predict, SIZE)
     frames = [load_rgb(key) for key in ids]
     runs = []
     order = [(name, size) for name in predict for size in (1, 8)]
     for name, size in order:
         for _ in range(3):
-            predict[name]([image_tensor(im) for im in frames[:size]])
+            predict[name]([image_tensor(im, input_sizes[name]) for im in frames[:size]])
     for repeat in range(REPEATS):
         for name, size in order[repeat:] + order[:repeat]:
             for start in range(0, len(frames), size):
                 batch = frames[start:start + size]
                 begin = perf_counter_ns()
-                predict[name]([image_tensor(im) for im in batch])
+                predict[name]([image_tensor(im, input_sizes[name]) for im in batch])
                 ms = (perf_counter_ns() - begin) / 1e6
                 runs.append((name, size, repeat, start, ms))
     return pd.DataFrame(runs, columns=["model", "batch", "repeat", "frame_offset", "ms"])
 
 
-def examples(predict, ids, output):
+def examples(predict, ids, output, input_sizes=None):
+    if input_sizes is None:
+        input_sizes = dict.fromkeys(predict, SIZE)
     # Choose the first holdout scene containing each class before inspecting predictions.
     selected = {}
     for key in ids:
@@ -94,9 +98,12 @@ def examples(predict, ids, output):
                   for label, box in annotations(key, *frame.size)]
         records[key] = {"KITTI": ground}
         for name, detect in predict.items():
-            result = detect([image_tensor(frame)])[0]
+            size = input_sizes[name]
+            result = detect([image_tensor(frame, size)])[0]
+            box_scale = torch.tensor([width / size[0], height / size[1]] * 2)
+            boxes = result["boxes"] * box_scale
             records[key][name] = [{"class": CLASSES[c - 1], "box": b, "score": s}
-                                  for c, b, s in zip(result["labels"].tolist(), result["boxes"].tolist(),
+                                  for c, b, s in zip(result["labels"].tolist(), boxes.tolist(),
                                                      result["scores"].tolist())]
         for col, (name, boxes) in enumerate(records[key].items()):
             x, y = col * width, row * (height + strip)
@@ -117,32 +124,34 @@ def compare(output, checkpoints):
     torch.set_num_threads(5)
     base, extra = read_splits()
     ids = base["holdout"] + extra["holdout"]
-    scenes = Scenes(ids)
     predict, params = predictors(checkpoints, AP_SCORE)
+    input_sizes = {"SSD": predict["SSD"].transform.fixed_size, "YOLOv8n": SIZE}
     report = {"holdout_images": len(ids), "holdout_ids_sha256": hashlib.sha256(
-        "\n".join(ids).encode()).hexdigest(), "input_wh": SIZE, "timed_images": TIMED_IMAGES,
+        "\n".join(ids).encode()).hexdigest(), "input_wh_by_model": input_sizes, "timed_images": TIMED_IMAGES,
         "timed_repeats": REPEATS, "display_score": DISPLAY_SCORE, "ap_score_floor": AP_SCORE,
         "nms_iou": predict["SSD"].nms_thresh, "max_detections": predict["SSD"].detections_per_img, "device": "cpu", "threads": torch.get_num_threads(),
         "platform": platform.platform(), "python": platform.python_version(), "torch": str(torch.__version__),
         "torchvision": torchvision.__version__, "ultralytics": ultralytics.__version__,
         "pillow": PIL.__version__, "models": {}}
+    if all(size == SIZE for size in input_sizes.values()):
+        report["input_wh"] = SIZE
     for name, detect in predict.items():
-        scores, support = evaluate_predictions(detect, scenes)
+        scores, support = evaluate_predictions(detect, Scenes(ids, size=input_sizes[name]))
         checkpoint = checkpoints[name]
         report["models"][name] = {"scores": scores, "parameters": params[name],
                                   "checkpoint_bytes": checkpoint.stat().st_size,
                                   "sha256": hashlib.sha256(checkpoint.read_bytes()).hexdigest()}
         report["reference_boxes"] = dict(zip(CLASSES, support))
         print(f"{name} holdout mAP: {scores['mAP']:.4f}", flush=True)
-    del scenes, predict
+    del predict
     predict, _ = predictors(checkpoints, DISPLAY_SCORE)
-    times = benchmark(predict, ids[:TIMED_IMAGES])
+    times = benchmark(predict, ids[:TIMED_IMAGES], input_sizes)
     times.to_csv(output / "timings.csv", index=False)
     for (name, size), rows in times.groupby(["model", "batch"]):
         report["models"][name].setdefault("timing", {})[str(size)] = {
             "p50_ms": rows.ms.median(), "p95_ms": rows.ms.quantile(0.95),
             "images_per_second": 1000 * size * len(rows) / rows.ms.sum()}
-    examples(predict, ids, output)
+    examples(predict, ids, output, input_sizes)
     (output / "metrics.json").write_text(json.dumps(report, indent=2) + "\n")
 
 

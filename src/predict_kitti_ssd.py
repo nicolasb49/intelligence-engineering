@@ -7,13 +7,14 @@ import torch
 from PIL import Image, ImageDraw
 
 from .kitti import CLASSES, ROOT
-from .kitti_cnn import SIZE, image_tensor, load_detector
+from .kitti_cnn import image_tensor, load_detector
 
 
 @torch.inference_mode()
 def detect(model, image, threshold):
-    prediction = model([image_tensor(image)])[0]
-    scale = torch.tensor([image.width / SIZE[0], image.height / SIZE[1]] * 2)
+    size = model.transform.fixed_size
+    prediction = model([image_tensor(image, size)])[0]
+    scale = torch.tensor([image.width / size[0], image.height / size[1]] * 2)
     keep = prediction["scores"] >= threshold
     return [
         {"label": CLASSES[label - 1], "score": score, "xyxy": box}

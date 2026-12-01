@@ -14,6 +14,7 @@ from torchvision.transforms.functional import pil_to_tensor
 from .kitti import CLASSES, SPLITS_DIR, TRAINING, annotations, image_path
 
 SIZE = (640, 192)  # width, height
+HIGH_RES_SIZE = (960, 288)
 SCALES = [0.045, 0.10, 0.22, 0.45, 0.90]
 
 
@@ -33,8 +34,8 @@ def read_splits():
     return splits
 
 
-def image_tensor(image):
-    resized = image.convert("RGB").resize(SIZE, Image.Resampling.BILINEAR)
+def image_tensor(image, size=SIZE):
+    resized = image.convert("RGB").resize(size, Image.Resampling.BILINEAR)
     return pil_to_tensor(resized).float().div_(255)
 
 
@@ -88,26 +89,28 @@ class PyramidRoadBackbone(RoadBackbone):
         return features
 
 
-def build_detector(architecture="road"):
+def build_detector(architecture="road", size=SIZE):
     """Build a randomly initialized SSD. No external weights are loaded."""
     anchors = DefaultBoxGenerator([[3, 8] for _ in range(4)], scales=SCALES)
     backbone = {"road": RoadBackbone, "road-pyramid": PyramidRoadBackbone}[architecture]()
-    return SSD(backbone, anchors, size=SIZE, num_classes=len(CLASSES) + 1,
+    return SSD(backbone, anchors, size=size, num_classes=len(CLASSES) + 1,
                image_mean=[0.5] * 3, image_std=[0.5] * 3, score_thresh=0.001, detections_per_img=100)
 
 
 def load_detector(checkpoint):
     """Restore the selected weights for inference on CPU."""
     state = torch.load(checkpoint, map_location="cpu", weights_only=True)
-    if tuple(state["classes"]) != CLASSES or tuple(state["size"]) != SIZE or state["scales"] != SCALES:
+    size = tuple(state["size"])
+    if size not in (SIZE, HIGH_RES_SIZE) or tuple(state["classes"]) != CLASSES or state["scales"] != SCALES:
         raise ValueError("Checkpoint configuration differs from the KITTI detector")
-    model = build_detector(state.get("architecture", "road"))
+    model = build_detector(state.get("architecture", "road"), size)
     model.load_state_dict(state["model"])
     return model.eval()
 
 
 class Scenes(Dataset):
-    def __init__(self, ids, augment=False, zoom=False):
+    def __init__(self, ids, augment=False, zoom=False, size=SIZE):
+        self.size = size
         self.ids = list(ids)
         self.augment = augment
         self.zoom = zoom
@@ -120,7 +123,7 @@ class Scenes(Dataset):
         for key in self.ids:
             with Image.open(image_path(key)) as photo:
                 width, height = photo.size
-                image = photo.convert("RGB").resize(SIZE, Image.Resampling.BILINEAR)
+                image = photo.convert("RGB").resize(self.size, Image.Resampling.BILINEAR)
             objects = annotations(key, width, height)
             boxes = [box for _, box in objects]
             labels = [CLASSES.index(name) + 1 for name, _ in objects]
@@ -135,7 +138,7 @@ class Scenes(Dataset):
                             boxes.extend([box] * len(CLASSES))
                             labels.extend(range(1, len(CLASSES) + 1))
                             crowd.extend([True] * len(CLASSES))
-            scale = torch.tensor([SIZE[0] / width, SIZE[1] / height] * 2)
+            scale = torch.tensor([self.size[0] / width, self.size[1] / height] * 2)
             target = dict(boxes=torch.tensor(boxes, dtype=torch.float32).reshape(-1, 4) * scale,
                           labels=torch.tensor(labels, dtype=torch.long),
                           iscrowd=torch.tensor(crowd, dtype=torch.bool))
@@ -165,13 +168,13 @@ def zoom_scene(image, target):
     w, h = round(image.width * fraction), round(image.height * fraction)
     x = torch.randint(image.width - w + 1, ()).item()
     y = torch.randint(image.height - h + 1, ()).item()
-    crop = image.crop((x, y, x + w, y + h)).resize(SIZE, Image.Resampling.BILINEAR)
+    crop = image.crop((x, y, x + w, y + h)).resize(image.size, Image.Resampling.BILINEAR)
     boxes = target["boxes"] - torch.tensor([x, y, x, y])
     cx, cy = ((boxes[:, :2] + boxes[:, 2:]) / 2).unbind(1)
     keep = (cx >= 0) & (cx < w) & (cy >= 0) & (cy < h)
     boxes = boxes[keep]
-    boxes[:, 0::2] = boxes[:, 0::2].clamp(0, w) * (SIZE[0] / w)
-    boxes[:, 1::2] = boxes[:, 1::2].clamp(0, h) * (SIZE[1] / h)
+    boxes[:, 0::2] = boxes[:, 0::2].clamp(0, w) * (image.width / w)
+    boxes[:, 1::2] = boxes[:, 1::2].clamp(0, h) * (image.height / h)
     return crop, {"boxes": boxes, "labels": target["labels"][keep], "iscrowd": target["iscrowd"][keep]}
 
 
@@ -192,9 +195,15 @@ def evaluate_predictions(predict, scenes, observe=None):
 
     metric = MeanAveragePrecision(class_metrics=True)
     support = torch.zeros(len(CLASSES) + 1, dtype=torch.long)
+    # Score all resolutions in the original experiment's 640 x 192 reference grid.
+    size = getattr(scenes, "size", SIZE)
+    scale = torch.tensor([SIZE[0] / size[0], SIZE[1] / size[1]] * 2)
     for batch in batches(scenes):
         images, targets = zip(*batch)
         predictions = predict(list(images))
+        if size != SIZE:
+            targets = [{**t, "boxes": t["boxes"] * scale} for t in targets]
+            predictions = [{**p, "boxes": p["boxes"] * scale} for p in predictions]
         metric.update(predictions, list(targets))
         if observe is not None:
             observe(predictions, targets)
