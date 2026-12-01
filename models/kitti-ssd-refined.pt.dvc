@@ -1,0 +1,5 @@
+outs:
+- md5: d1c238ee4c49f2a6ebfb91ba86c5dbed
+  size: 2689993
+  hash: md5
+  path: kitti-ssd-refined.pt
