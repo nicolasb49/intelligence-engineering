@@ -28,14 +28,14 @@ def detect(model, image, threshold):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("image", type=Path)
-    parser.add_argument("--checkpoint", type=Path, default=ROOT / "models/kitti-ssd.pt")
+    parser.add_argument("--checkpoint", type=Path, default=ROOT / "models/kitti-ssd-pyramid.pt")
     parser.add_argument("--threshold", type=float, default=0.25)
     parser.add_argument("--output-dir", type=Path, default=ROOT / "runs/kitti/ssd/predictions")
     args = parser.parse_args()
     if not args.image.is_file():
         parser.error(f"Image not found: {args.image}")
     if not args.checkpoint.is_file():
-        parser.error("Missing checkpoint. Run 'dvc pull models/kitti-ssd.pt.dvc' or set --checkpoint.")
+        parser.error("Missing checkpoint. Run 'dvc pull models/kitti-ssd-pyramid.pt.dvc' or set --checkpoint.")
     if not 0 <= args.threshold <= 1:
         parser.error("--threshold must be between 0 and 1")
     model = load_detector(args.checkpoint)
