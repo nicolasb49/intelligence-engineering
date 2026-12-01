@@ -1,0 +1,6 @@
+outs:
+- md5: d81c9ce0bbd428465c2481aee15fc224.dir
+  size: 831153391
+  nfiles: 1000
+  hash: md5
+  path: dvc_experiment
