@@ -2,6 +2,20 @@
 
 In diesem Uni-Projekt vergleichen wir zwei 2D-Objektdetektoren auf KITTI-Straßenszenen. Git enthält Code, die feste Bildauswahl und DVC-Zeiger. DVC verwaltet den vollständigen Rohdatensatz und den KITTI-Modellstand für die Kommandozeile.
 
+## Aktuelle SSD-Iteration
+
+Das [Notebook](notebooks/kitti_objekterkennung.ipynb) beginnt mit zwei Forschungsarbeiten, der Fehleranalyse des bisherigen SSD und dem Vergleich mit dem neuen Modell. Drei Top-down-Verbindungen ergänzen die feineren Merkmalskarten des CNN um Kontext. Für das Weitertraining kommen 135 Bilder aus 33 zusätzlichen Fahrten hinzu. Die Zuordnung stammt aus `mapping/train_mapping.txt` und der 1-basierten Permutation in `mapping/train_rand.txt`. [KITTI-Devkit](https://s3.eu-central-1.amazonaws.com/avg-kitti/devkit_object.zip) · [Zusätzliche Trainingsbilder](data/kitti-ssd-additional-train.csv)
+
+Nach der Einrichtung lässt sich die Auswertung mit den veröffentlichten Gewichten ausführen. Für einen eigenen Trainingslauf den neu erzeugten Checkpoint angeben.
+
+```bash
+python -m src.evaluate_ssd_iteration
+python -m src.training.pyramid_ssd
+python -m src.evaluate_ssd_iteration --checkpoint runs/kitti/ssd-pyramid/best.pt
+```
+
+Auf denselben 1.701 Holdout-Bildern steigt die mAP von 10,72 % auf 11,50 %. Bei Score 0,25 findet der neue SSD fünf von 284 schmalen Personen und keinen von 66 schmalen Radfahrenden. Die Auswertung schreibt Werte für beide SSD-Modelle unter `runs/kitti/ssd-pyramid-evaluation/`. Das Notebook liest die [veröffentlichten Messwerte](docs/ssd-pyramid/evaluation.json) und den [Verlauf der Validierung](docs/ssd-pyramid/validation.csv).
+
 ## Aufgabe 2 · SSD und YOLOv8n im ADAS-Vergleich
 
 Der [Versuchsbericht mit Modellentscheidung](docs/task2/vergleich.md) vergleicht den weitertrainierten SSD mit YOLOv8n auf 1.701 Bildern aus 24 zurückgehaltenen Fahrten. Beide verwenden dieselben KITTI-Trainings- und Validierungsfahrten. Der Bericht enthält Modellgrößen, Einzelbild- und Batchlatenzen, Durchsatz, AP je Klasse sowie vier Bildbeispiele.
@@ -56,7 +70,7 @@ Jede Annotationszeile enthält die Kategorie, Trunkierung, Verdeckung, Beobachtu
 
 ## Notebook ausführen
 
-Das Notebook öffnet mit dem ADAS-Vergleich. Darunter lassen sich die früheren Versuche mit dem ursprünglichen SSD und dem kleinen YOLO-Funktionstest nach `dvc pull` wiederholen.
+Das Notebook öffnet mit der neuen SSD-Iteration und zeigt anschließend den früheren ADAS-Vergleich. Darunter lassen sich die früheren Versuche mit dem ursprünglichen SSD und dem kleinen YOLO-Funktionstest nach `dvc pull` wiederholen.
 
 ```bash
 python -m jupyterlab notebooks/kitti_objekterkennung.ipynb
@@ -85,11 +99,11 @@ Der SSD trainiert zunächst auf 1.536, dann auf 3.886 Bildern. Jede Phase speich
 ### SSD auf einem eigenen Bild ausführen
 
 ```bash
-dvc pull models/kitti-ssd.pt.dvc
+dvc pull models/kitti-ssd-pyramid.pt.dvc
 python -m src.predict_kitti_ssd data/raw/kitti/training/image_2/005069.png
 ```
 
-Ersetze den Beispielpfad durch dein eigenes Bild. Unter `runs/kitti/ssd/predictions/` entstehen ein markiertes Bild und eine JSON-Datei mit Klasse, Score und Boxkoordinaten im Originalbild. Die Anzeigeschwelle lässt sich mit `--threshold` ändern (Standard 0,25). Für einen eigenen Trainingslauf gib `--checkpoint runs/kitti/ssd/kitti-ssd-full-best.pt` an.
+Ersetze den Beispielpfad durch dein eigenes Bild. Unter `runs/kitti/ssd/predictions/` entstehen ein markiertes Bild und eine JSON-Datei mit Klasse, Score und Boxkoordinaten im Originalbild. Die Anzeigeschwelle lässt sich mit `--threshold` ändern (Standard 0,25). Für den eigenen Top-down-Trainingslauf gib `--checkpoint runs/kitti/ssd-pyramid/best.pt` an.
 
 ### YOLO-Funktionstest ausführen
 

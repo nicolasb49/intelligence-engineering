@@ -1,0 +1,281 @@
+{
+  "Previous": {
+    "sha256": "0750de9a56c5261cca9f690e59dbd3b20fe62ce9f8515e96e1983eac2db6f7c7",
+    "parameters": 665352,
+    "checkpoint_bytes": 2689993,
+    "val": {
+      "images": 512,
+      "scores": {
+        "mAP": 0.1721777319908142,
+        "AP50": 0.37775659561157227,
+        "AP75": 0.13899807631969452,
+        "Car": 0.28267163038253784,
+        "Truck": 0.3088945150375366,
+        "Cyclist": 0.005411107093095779,
+        "Pedestrian": 0.0917336493730545
+      },
+      "recall": [
+        {
+          "class": "Car",
+          "width_px": "at_least_16",
+          "matched": 1723,
+          "reference": 2779
+        },
+        {
+          "class": "Car",
+          "width_px": "under_16",
+          "matched": 71,
+          "reference": 182
+        },
+        {
+          "class": "Cyclist",
+          "width_px": "at_least_16",
+          "matched": 3,
+          "reference": 27
+        },
+        {
+          "class": "Cyclist",
+          "width_px": "under_16",
+          "matched": 0,
+          "reference": 28
+        },
+        {
+          "class": "Pedestrian",
+          "width_px": "at_least_16",
+          "matched": 48,
+          "reference": 124
+        },
+        {
+          "class": "Pedestrian",
+          "width_px": "under_16",
+          "matched": 3,
+          "reference": 122
+        },
+        {
+          "class": "Truck",
+          "width_px": "at_least_16",
+          "matched": 38,
+          "reference": 67
+        }
+      ]
+    },
+    "holdout": {
+      "images": 1701,
+      "scores": {
+        "mAP": 0.10722722858190536,
+        "AP50": 0.2558618187904358,
+        "AP75": 0.07228463888168335,
+        "Car": 0.28498607873916626,
+        "Truck": 0.00436721695587039,
+        "Cyclist": 0.020652884617447853,
+        "Pedestrian": 0.11890275776386261
+      },
+      "recall": [
+        {
+          "class": "Car",
+          "width_px": "at_least_16",
+          "matched": 3860,
+          "reference": 6357
+        },
+        {
+          "class": "Car",
+          "width_px": "under_16",
+          "matched": 355,
+          "reference": 836
+        },
+        {
+          "class": "Cyclist",
+          "width_px": "at_least_16",
+          "matched": 16,
+          "reference": 100
+        },
+        {
+          "class": "Cyclist",
+          "width_px": "under_16",
+          "matched": 1,
+          "reference": 66
+        },
+        {
+          "class": "Pedestrian",
+          "width_px": "at_least_16",
+          "matched": 173,
+          "reference": 383
+        },
+        {
+          "class": "Pedestrian",
+          "width_px": "under_16",
+          "matched": 3,
+          "reference": 284
+        },
+        {
+          "class": "Truck",
+          "width_px": "at_least_16",
+          "matched": 10,
+          "reference": 173
+        },
+        {
+          "class": "Truck",
+          "width_px": "under_16",
+          "matched": 0,
+          "reference": 19
+        }
+      ]
+    },
+    "timing": {
+      "1": {
+        "p50_ms": 7.805562,
+        "p95_ms": 8.172041,
+        "images_per_second": 127.6563881934943
+      },
+      "8": {
+        "p50_ms": 50.543042,
+        "p95_ms": 51.2569663,
+        "images_per_second": 158.77288801110635
+      }
+    }
+  },
+  "Pyramid": {
+    "sha256": "7d16f1f83775836946afc080bd3cab9338268fecc22dd9adee506a4f380ff137",
+    "parameters": 686856,
+    "checkpoint_bytes": 2777207,
+    "val": {
+      "images": 512,
+      "scores": {
+        "mAP": 0.1858994960784912,
+        "AP50": 0.398397296667099,
+        "AP75": 0.1538214236497879,
+        "Car": 0.29909858107566833,
+        "Truck": 0.3403565287590027,
+        "Cyclist": 0.0038745617493987083,
+        "Pedestrian": 0.10026833415031433
+      },
+      "recall": [
+        {
+          "class": "Car",
+          "width_px": "at_least_16",
+          "matched": 1753,
+          "reference": 2779
+        },
+        {
+          "class": "Car",
+          "width_px": "under_16",
+          "matched": 74,
+          "reference": 182
+        },
+        {
+          "class": "Cyclist",
+          "width_px": "at_least_16",
+          "matched": 2,
+          "reference": 27
+        },
+        {
+          "class": "Cyclist",
+          "width_px": "under_16",
+          "matched": 0,
+          "reference": 28
+        },
+        {
+          "class": "Pedestrian",
+          "width_px": "at_least_16",
+          "matched": 58,
+          "reference": 124
+        },
+        {
+          "class": "Pedestrian",
+          "width_px": "under_16",
+          "matched": 6,
+          "reference": 122
+        },
+        {
+          "class": "Truck",
+          "width_px": "at_least_16",
+          "matched": 39,
+          "reference": 67
+        }
+      ]
+    },
+    "val_without_projections": {
+      "mAP": 0.16512975096702576,
+      "AP50": 0.3355530798435211,
+      "AP75": 0.14886245131492615,
+      "Car": 0.26854828000068665,
+      "Truck": 0.30829107761383057,
+      "Cyclist": 0.002775186439976096,
+      "Pedestrian": 0.08090447634458542
+    },
+    "holdout": {
+      "images": 1701,
+      "scores": {
+        "mAP": 0.11504898220300674,
+        "AP50": 0.27366939187049866,
+        "AP75": 0.07398416846990585,
+        "Car": 0.2996825873851776,
+        "Truck": 0.0038600051775574684,
+        "Cyclist": 0.028945986181497574,
+        "Pedestrian": 0.1277073472738266
+      },
+      "recall": [
+        {
+          "class": "Car",
+          "width_px": "at_least_16",
+          "matched": 3848,
+          "reference": 6357
+        },
+        {
+          "class": "Car",
+          "width_px": "under_16",
+          "matched": 344,
+          "reference": 836
+        },
+        {
+          "class": "Cyclist",
+          "width_px": "at_least_16",
+          "matched": 24,
+          "reference": 100
+        },
+        {
+          "class": "Cyclist",
+          "width_px": "under_16",
+          "matched": 0,
+          "reference": 66
+        },
+        {
+          "class": "Pedestrian",
+          "width_px": "at_least_16",
+          "matched": 173,
+          "reference": 383
+        },
+        {
+          "class": "Pedestrian",
+          "width_px": "under_16",
+          "matched": 5,
+          "reference": 284
+        },
+        {
+          "class": "Truck",
+          "width_px": "at_least_16",
+          "matched": 5,
+          "reference": 173
+        },
+        {
+          "class": "Truck",
+          "width_px": "under_16",
+          "matched": 0,
+          "reference": 19
+        }
+      ]
+    },
+    "timing": {
+      "1": {
+        "p50_ms": 8.090875,
+        "p95_ms": 8.43933325,
+        "images_per_second": 123.54699283393226
+      },
+      "8": {
+        "p50_ms": 51.507062,
+        "p95_ms": 52.3511872,
+        "images_per_second": 155.35250466702442
+      }
+    }
+  }
+}

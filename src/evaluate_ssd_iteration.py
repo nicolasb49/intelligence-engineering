@@ -59,6 +59,12 @@ def compare(candidate, output):
             scores, _ = evaluate_predictions(model, scenes, observe=recall.update)
             results[name][split] = {"images": len(scenes), "scores": scores, "recall": recall.rows()}
             print(f"{split} {name}: mAP {scores['mAP']:.4f}", flush=True)
+        if split == "val":
+            ablated = load_detector(candidate)
+            for projection in ablated.backbone.projections:
+                projection.weight.zero_()
+            scores, _ = evaluate_predictions(ablated, scenes)
+            results["Pyramid"]["val_without_projections"] = scores
 
     for model in models.values():
         model.score_thresh = DISPLAY_SCORE
