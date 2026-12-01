@@ -2,6 +2,18 @@
 
 In diesem Uni-Projekt vergleichen wir zwei 2D-Objektdetektoren auf KITTI-Straßenszenen. Git enthält Code, die feste Bildauswahl und DVC-Zeiger. DVC verwaltet den vollständigen Rohdatensatz und den KITTI-Modellstand für die Kommandozeile.
 
+## Aufgabe 2 · SSD und YOLOv8n im ADAS-Vergleich
+
+Der [Versuchsbericht mit Modellentscheidung](docs/task2/vergleich.md) vergleicht den weitertrainierten SSD mit YOLOv8n auf 1.701 Bildern aus 24 zurückgehaltenen Fahrten. Beide verwenden dieselben KITTI-Trainings- und Validierungsfahrten. Der Bericht enthält Modellgrößen, Einzelbild- und Batchlatenzen, Durchsatz, AP je Klasse sowie vier Bildbeispiele.
+
+Nach der Einrichtung lässt sich die Auswertung mit den veröffentlichten Gewichten wiederholen.
+
+```bash
+python -m src.compare_kitti
+```
+
+Die neuen Messwerte und markierten Bilder stehen unter `runs/kitti/comparison/`. Die [protokollierten Messwerte](docs/task2/metrics.json) und [einzelnen Laufzeiten](docs/task2/timings.csv) gehören zum veröffentlichten Lauf.
+
 ## Projekt einrichten
 
 Die folgenden Befehle laufen unter macOS oder Linux mit Python 3.13.
@@ -35,7 +47,7 @@ Jede Annotationszeile enthält die Kategorie, Trunkierung, Verdeckung, Beobachtu
 
 | Pfad | Inhalt |
 | --- | --- |
-| [notebooks/kitti_objekterkennung.ipynb](notebooks/kitti_objekterkennung.ipynb) | Gemeinsame Auswertung für SSD und YOLOv8n mit Modellwahl, Bildbeispiel und CPU-Laufzeiten |
+| [notebooks/kitti_objekterkennung.ipynb](notebooks/kitti_objekterkennung.ipynb) | Ergebnisse des ADAS-Vergleichs und frühere SSD- und YOLO-Funktionsversuche |
 | [src/training/](src/training/) | Trainingsläufe für SSD und YOLOv8n |
 | [src/](src/) | KITTI-Datenzugriff, SSD-Modell, Metriken und Inferenz |
 | [data/](data/) | Feste Bildauswahl und DVC-Zeiger auf die KITTI-Rohdaten |
@@ -44,13 +56,22 @@ Jede Annotationszeile enthält die Kategorie, Trunkierung, Verdeckung, Beobachtu
 
 ## Notebook ausführen
 
-Nach `dvc pull` nutzt das Notebook beide gespeicherten Modelle. Es berechnet die SSD-Testmetriken, zeigt die Vorhersagen beider Detektoren auf demselben Bild und misst ihre CPU-Laufzeiten.
+Das Notebook öffnet mit dem ADAS-Vergleich. Darunter lassen sich die früheren Versuche mit dem ursprünglichen SSD und dem kleinen YOLO-Funktionstest nach `dvc pull` wiederholen.
 
 ```bash
 python -m jupyterlab notebooks/kitti_objekterkennung.ipynb
 ```
 
-## Training wiederholen
+## Vergleichsmodelle trainieren
+
+```bash
+python -m src.training.refine_ssd
+python -m src.training.yolo --comparison --device mps
+```
+
+Der SSD startet vom DVC-Checkpoint `models/kitti-ssd.pt`, YOLOv8n vom COCO-Checkpoint `models/yolov8n-coco.pt`. Auf einem Rechner ohne Apple-GPU lässt sich `--device cpu` verwenden. Der [Versuchsbericht](docs/task2/vergleich.md) beschreibt die Auswahl der Gewichte und die Auswertung eines eigenen Trainingslaufs.
+
+## Frühere Trainingsläufe wiederholen
 
 Die folgenden Befehle starten die Läufe einzeln aus dem Projektordner.
 
