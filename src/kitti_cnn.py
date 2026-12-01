@@ -160,14 +160,19 @@ def batches(scenes, shuffle=False, seed=42, batch_size=8):
 
 @torch.inference_mode()
 def evaluate(model, scenes):
+    return evaluate_predictions(model.eval(), scenes)
+
+
+@torch.inference_mode()
+def evaluate_predictions(predict, scenes):
+    """Score 1-based class IDs and resized KITTI boxes identically for both detectors."""
     from torchmetrics.detection import MeanAveragePrecision
 
-    model.eval()
     metric = MeanAveragePrecision(class_metrics=True)
     support = torch.zeros(len(CLASSES) + 1, dtype=torch.long)
     for batch in batches(scenes):
         images, targets = zip(*batch)
-        metric.update(model(list(images)), list(targets))
+        metric.update(predict(list(images)), list(targets))
         for target in targets:
             labels = target["labels"][~target["iscrowd"]]
             support += labels.bincount(minlength=len(support))
