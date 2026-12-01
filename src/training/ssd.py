@@ -5,7 +5,7 @@ import pandas as pd
 import torch
 from torch.optim.swa_utils import AveragedModel, get_ema_multi_avg_fn
 
-from ..kitti import CLASSES, ROOT
+from ..kitti import CLASSES, ROOT, SPLITS_DIR
 from ..kitti_cnn import SCALES, SIZE, Scenes, batches, build_detector, evaluate, load_detector, read_splits
 
 
@@ -60,8 +60,7 @@ def train(output=ROOT / "runs/kitti/ssd"):
     output.mkdir(parents=True, exist_ok=True)
     checkpoint = output / "kitti-ssd-best.pt"
     final_checkpoint = output / "kitti-ssd-full-best.pt"
-    data = ROOT / "data"
-    hashes = {"split_sha256": hashlib.sha256((data / "kitti-cnn-split.csv").read_bytes()).hexdigest()}
+    hashes = {"split_sha256": hashlib.sha256((SPLITS_DIR / "kitti-cnn-split.csv").read_bytes()).hexdigest()}
     torch.set_num_threads(min(5, torch.get_num_threads()))
     torch.manual_seed(42)
     fit(build_detector(), base, checkpoint, output / "validation.csv",
@@ -70,7 +69,7 @@ def train(output=ROOT / "runs/kitti/ssd"):
     model = load_detector(checkpoint)
     torch.manual_seed(42)
     full = {key: base[key] + extra[key] for key in ("train", "val")}
-    hashes["extension_sha256"] = hashlib.sha256((data / "kitti-cnn-extension.csv").read_bytes()).hexdigest()
+    hashes["extension_sha256"] = hashlib.sha256((SPLITS_DIR / "kitti-cnn-extension.csv").read_bytes()).hexdigest()
     fit(model, full, final_checkpoint, output / "validation-full.csv",
         epochs=20, lr=0.001, final_lr=0.00007, extended=True, hashes=hashes)
     return final_checkpoint

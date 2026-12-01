@@ -6,18 +6,18 @@ import torch
 from torch.optim.swa_utils import AveragedModel, get_ema_multi_avg_fn
 from torch.utils.data import DataLoader, WeightedRandomSampler
 
-from ..kitti import ROOT
+from ..kitti import ROOT, SPLITS_DIR
 from ..kitti_cnn import Scenes, build_detector, evaluate, read_splits
 from .refine_ssd import sampling_weights
 from .ssd import train_epoch
 
-MANIFEST = ROOT / "data/kitti-ssd-additional-train.csv"
+MANIFEST = SPLITS_DIR / "kitti-ssd-additional-train.csv"
 PARENT = ROOT / "models/kitti-ssd-refined.pt"
 OUTPUT = ROOT / "runs/kitti/ssd-pyramid"
 
 
 def expanded_training_ids():
-    original = pd.concat([pd.read_csv(ROOT / "data" / name, dtype=str) for name in
+    original = pd.concat([pd.read_csv(SPLITS_DIR / name, dtype=str) for name in
                           ("kitti-cnn-split.csv", "kitti-cnn-extension.csv")])
     extra = pd.read_csv(MANIFEST, dtype=str)
     combined = pd.concat([original, extra])

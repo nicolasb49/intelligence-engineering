@@ -1,133 +1,63 @@
-# Intelligence Engineering
+# KITTI · Datenversionierung und ADAS-Objekterkennung
 
-In diesem Uni-Projekt vergleichen wir zwei 2D-Objektdetektoren auf KITTI-Straßenszenen. Git enthält Code, die feste Bildauswahl und DVC-Zeiger. DVC verwaltet den vollständigen Rohdatensatz und den KITTI-Modellstand für die Kommandozeile.
+**[Finales Notebook für Aufgabe 1 und 2](notebooks/kitti_adas_aufgaben_1_und_2.ipynb)**
 
-## Aktuelle SSD-Iteration
+Das Notebook führt vom wiederhergestellten KITTI-Datenstand über zwei SSD-Iterationen zur Modellentscheidung. Auf denselben 1.701 Holdout-Bildern erreicht der Top-down-SSD 11,50 % mAP und YOLOv8n 29,16 %. YOLOv8n ist der Kandidat für die Erprobung auf der Zielhardware.
 
-Das [Notebook](notebooks/kitti_objekterkennung.ipynb) beginnt mit zwei Forschungsarbeiten, der Fehleranalyse des bisherigen SSD und dem Vergleich mit dem neuen Modell. Drei Top-down-Verbindungen ergänzen die feineren Merkmalskarten des CNN um Kontext. Für das Weitertraining kommen 135 Bilder aus 33 zusätzlichen Fahrten hinzu. Die Zuordnung stammt aus `mapping/train_mapping.txt` und der 1-basierten Permutation in `mapping/train_rand.txt`. [KITTI-Devkit](https://s3.eu-central-1.amazonaws.com/avg-kitti/devkit_object.zip) · [Zusätzliche Trainingsbilder](data/kitti-ssd-additional-train.csv)
+## Wo liegt welche Aufgabe?
 
-Nach der Einrichtung lässt sich die Auswertung mit den veröffentlichten Gewichten ausführen. Für einen eigenen Trainingslauf den neu erzeugten Checkpoint angeben.
+| Aufgabe | Inhalt im Notebook | Zugehörige Dateien |
+| --- | --- | --- |
+| 1 · Datenversionierung | v1 → v2 → v1, Änderung der Bildauswahl, DVC-Hashes und Nachweis aus einem frischen Klon | [DVC-Zeiger des Übungsdatensatzes](data/task1/kitti.dvc) · [Drei Nachweise](results/01-datenversionierung/) |
+| 2 · SSD verbessern | Literatur, Fehleranalyse, klassenabhängige Bildauswahl, Top-down-Verbindungen, Epochenwahl und Kontrolle ohne die neuen Verbindungen | [Trainingskurven](results/02-objekterkennung/training/) · [Messwerte der SSD-Iteration](results/02-objekterkennung/ssd-iteration/) |
+| 2 · Modelle vergleichen | Top-down-SSD gegen YOLOv8n, AP je Klasse, Größe, Batchlatenzen, Durchsatz, Bildbeispiele und ADAS-Entscheidung | [Finaler Modellvergleich](results/02-objekterkennung/modellvergleich/) · [Benchmark](src/compare_kitti.py) |
 
-```bash
-python -m src.evaluate_ssd_iteration
-python -m src.training.pyramid_ssd
-python -m src.evaluate_ssd_iteration --checkpoint runs/kitti/ssd-pyramid/best.pt
-```
+## Welche Artefakte werden gebraucht?
 
-Auf denselben 1.701 Holdout-Bildern steigt die mAP von 10,72 % auf 11,50 %. Bei Score 0,25 findet der neue SSD fünf von 284 schmalen Personen und keinen von 66 schmalen Radfahrenden. Die Auswertung schreibt Werte für beide SSD-Modelle unter `runs/kitti/ssd-pyramid-evaluation/`. Das Notebook liest die [veröffentlichten Messwerte](docs/ssd-pyramid/evaluation.json) und den [Verlauf der Validierung](docs/ssd-pyramid/validation.csv).
+| Zweck | Benötigte Artefakte |
+| --- | --- |
+| Abgabe lesen oder Notebook ausführen | Das Notebook und die versionierten Ergebnisse unter `results/`. Die Tabellen und die Grafik lesen lokale CSV-/JSON-Dateien. Die Screenshots belegen Aufgabe 1. |
+| Finalen Benchmark neu messen | [KITTI-Rohdaten](data/raw/kitti.dvc), [Split-Manifeste](data/splits/), [Top-down-SSD](models/kitti-ssd-pyramid.pt.dvc) und [YOLOv8n für KITTI](models/kitti-yolov8n-full.pt.dvc). Einzelmessungen und Detektionsboxen machen die veröffentlichten Tabellen und Bildbeispiele nachprüfbar. |
+| Entwicklung reproduzieren | Der [SSD-Basisstand](models/kitti-ssd.pt.dvc) startet die erste Verfeinerung. Deren [ausgewählter Checkpoint](models/kitti-ssd-refined.pt.dvc) startet die Top-down-Iteration und dient als Referenz. Die [COCO-Gewichte](models/yolov8n-coco.pt.dvc) initialisieren das YOLO-Training. |
+| Früheren Funktionstest ausführen | Der [40-Bilder-YOLO-Checkpoint](models/kitti-yolov8n.pt.dvc) und sein [Split](data/splits/kitti-smoke-split.json) gehören zu `src.detect_road_objects` und dem kurzen YOLO-Trainingslauf. |
+| Eigene Läufe bearbeiten | `runs/kitti/` enthält lokale Trainingsstände, Vorhersagen und Logs. Die Abgabe lässt sich ohne diese Arbeitskopien lesen. `.dvc/cache/` und der DVC-Remote dienen der Daten- und Modellwiederherstellung. |
 
-## Aufgabe 2 · SSD und YOLOv8n im ADAS-Vergleich
-
-Der [Versuchsbericht mit Modellentscheidung](docs/task2/vergleich.md) vergleicht den weitertrainierten SSD mit YOLOv8n auf 1.701 Bildern aus 24 zurückgehaltenen Fahrten. Beide verwenden dieselben KITTI-Trainings- und Validierungsfahrten. Der Bericht enthält Modellgrößen, Einzelbild- und Batchlatenzen, Durchsatz, AP je Klasse sowie vier Bildbeispiele.
-
-Nach der Einrichtung lässt sich die Auswertung mit den veröffentlichten Gewichten wiederholen.
-
-```bash
-python -m src.compare_kitti
-```
-
-Die neuen Messwerte und markierten Bilder stehen unter `runs/kitti/comparison/`. Die [protokollierten Messwerte](docs/task2/metrics.json) und [einzelnen Laufzeiten](docs/task2/timings.csv) gehören zum veröffentlichten Lauf.
+Die beiden bisherigen Aufgabenberichte sind im Notebook zusammengeführt. Der frühere Vergleich mit dem klassenabhängig trainierten SSD und die historischen Notebook-Ausgaben sind über den [Projektstand vor der Umstellung](https://github.com/nicolasb49/intelligence-engineering/tree/78327d2) abrufbar.
 
 ## Projekt einrichten
 
-Die folgenden Befehle laufen unter macOS oder Linux mit Python 3.13.
+Aus dem Repository-Stamm, mit Python 3.13 unter macOS oder Linux:
 
 ```bash
-git clone https://github.com/nicolasb49/intelligence-engineering.git
-cd intelligence-engineering
 git switch nicolas
 python3.13 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
-dvc pull
-dvc status
+python -m jupyterlab notebooks/kitti_adas_aufgaben_1_und_2.ipynb
 ```
 
-Der voreingestellte DVC-Remote `storage` liegt im Ordner `intelligence-engineering-dvc-storage` neben dem Repository. Für einen neuen Klon auf einem anderen Rechner brauchst du Zugriff auf eine befüllte Kopie dieses Speichers. Wenn er bei dir unter einem anderen Pfad eingebunden ist, setze vor `dvc pull` die lokale Konfiguration mit `dvc remote modify --local storage url /pfad/zum/speicher`. Um ausschließlich die Rohdaten abzurufen, verwende `dvc pull data/raw/kitti.dvc`.
+DVC verwendet den Remote `storage` im Ordner `intelligence-engineering-dvc-storage` neben dem Repository. Auf einem anderen Rechner wird Zugriff auf einen befüllten Speicher benötigt. Ein abweichender Pfad lässt sich mit `dvc remote modify --local storage url /pfad/zum/speicher` konfigurieren.
 
-## Datenbestand
+## Messungen und Training wiederholen
 
-Die Lieferung enthielt die Bildordner in `data/data_object_image_2` und die Labels separat in `data/training/label_2`. Unter `data/raw/kitti/` liegen sie jetzt in der KITTI-Ordnerstruktur. Der Datenstand umfasst 12,57 GB.
-
-| Ordner unter `data/raw/kitti/` | Inhalt |
-| --- | --- |
-| `training/image_2/` | 7.481 PNG-Straßenbilder der linken Farbkamera |
-| `training/label_2/` | 7.481 gleichnamige Textdateien mit insgesamt 51.865 Annotationszeilen |
-| `testing/image_2/` | 7.518 Testbilder ohne mitgelieferte Labels |
-
-Jede Annotationszeile enthält die Kategorie, Trunkierung, Verdeckung, Beobachtungswinkel, vier 2D-Boxkoordinaten in Pixeln sowie 3D-Abmessungen, Position und Rotation. Im Bestand kommen Car, Van, Truck, Pedestrian, Person_sitting, Cyclist, Tram, Misc und DontCare vor. Die Experimente verwenden die 2D-Boxen für **Car, Truck, Cyclist und Pedestrian**. DontCare-Flächen zählen im Training nicht als positive Ziele. Das CNN berücksichtigt sie bei der Auswertung als Ignorierbereiche.
-
-## Projektstruktur
-
-| Pfad | Inhalt |
-| --- | --- |
-| [notebooks/kitti_objekterkennung.ipynb](notebooks/kitti_objekterkennung.ipynb) | Ergebnisse des ADAS-Vergleichs und frühere SSD- und YOLO-Funktionsversuche |
-| [src/training/](src/training/) | Trainingsläufe für SSD und YOLOv8n |
-| [src/](src/) | KITTI-Datenzugriff, SSD-Modell, Metriken und Inferenz |
-| [data/](data/) | Feste Bildauswahl und DVC-Zeiger auf die KITTI-Rohdaten |
-| [models/](models/) | DVC-Zeiger auf die veröffentlichten Gewichte und Validierungskurven des zugehörigen SSD-Laufs |
-| `runs/kitti/` | Lokale Checkpoints, Messreihen und Vorhersagen |
-
-## Notebook ausführen
-
-Das Notebook öffnet mit der neuen SSD-Iteration und zeigt anschließend den früheren ADAS-Vergleich. Darunter lassen sich die früheren Versuche mit dem ursprünglichen SSD und dem kleinen YOLO-Funktionstest nach `dvc pull` wiederholen.
+Für die Übung zur Versionierung genügt `dvc pull data/task1/kitti.dvc`. Für den finalen Modellvergleich genügen die Rohdaten und die beiden ausgewählten Checkpoints.
 
 ```bash
-python -m jupyterlab notebooks/kitti_objekterkennung.ipynb
-```
-
-## Vergleichsmodelle trainieren
-
-```bash
-python -m src.training.refine_ssd
-python -m src.training.yolo --comparison --device mps
-```
-
-Der SSD startet vom DVC-Checkpoint `models/kitti-ssd.pt`, YOLOv8n vom COCO-Checkpoint `models/yolov8n-coco.pt`. Auf einem Rechner ohne Apple-GPU lässt sich `--device cpu` verwenden. Der [Versuchsbericht](docs/task2/vergleich.md) beschreibt die Auswahl der Gewichte und die Auswertung eines eigenen Trainingslaufs.
-
-## Frühere Trainingsläufe wiederholen
-
-Die folgenden Befehle starten die Läufe einzeln aus dem Projektordner.
-
-```bash
-python -m src.training.ssd
-python -m src.training.yolo
-```
-
-Der SSD trainiert zunächst auf 1.536, dann auf 3.886 Bildern. Jede Phase speichert den Stand mit der höchsten Validierungs-mAP. Der endgültige Checkpoint liegt unter `runs/kitti/ssd/kitti-ssd-full-best.pt`, die beiden Messreihen unter `validation.csv` und `validation-full.csv` im selben Ordner. YOLOv8n trainiert für den Funktionstest drei Epochen auf 40 Bildern. Sein Checkpoint liegt unter `runs/kitti/yolo*/weights/last.pt`.
-
-### SSD auf einem eigenen Bild ausführen
-
-```bash
-dvc pull models/kitti-ssd-pyramid.pt.dvc
+dvc pull data/raw/kitti.dvc models/kitti-ssd-pyramid.pt.dvc models/kitti-yolov8n-full.pt.dvc
+python -m src.compare_kitti
 python -m src.predict_kitti_ssd data/raw/kitti/training/image_2/005069.png
 ```
 
-Ersetze den Beispielpfad durch dein eigenes Bild. Unter `runs/kitti/ssd/predictions/` entstehen ein markiertes Bild und eine JSON-Datei mit Klasse, Score und Boxkoordinaten im Originalbild. Die Anzeigeschwelle lässt sich mit `--threshold` ändern (Standard 0,25). Für den eigenen Top-down-Trainingslauf gib `--checkpoint runs/kitti/ssd-pyramid/best.pt` an.
+Der Benchmark schreibt nach `runs/kitti/final-comparison/`. Die Einzelbild-Inferenz erzeugt ein markiertes Bild und eine JSON-Datei unter `runs/kitti/ssd/predictions/`. Mit `--checkpoint` lässt sich ein eigener SSD prüfen.
 
-### YOLO-Funktionstest ausführen
-
-Mit dem in DVC gespeicherten YOLO-Checkpoint kannst du die Inferenz direkt ausführen. Die drei Varianten verarbeiten das erste Validierungsbild, ein eigenes Bild oder die 50 Bilder der festen Auswahl.
+Die folgenden Befehle starten die historischen SSD-Phasen, die beiden Verfeinerungen und das volle YOLO-Training. Jede Verfeinerung startet vom zugehörigen veröffentlichten Checkpoint in `models/`. Zum erneuten Messen der SSD-Iteration dient `python -m src.evaluate_ssd_iteration`.
 
 ```bash
-python -m src.detect_road_objects
-python -m src.detect_road_objects --image /pfad/zum/bild.png
-python -m src.detect_road_objects --all
+dvc pull
+python -m src.training.ssd
+python -m src.training.refine_ssd
+python -m src.training.pyramid_ssd
+PYTORCH_ENABLE_MPS_FALLBACK=1 python -m src.training.yolo --comparison --device mps
 ```
 
-Die Ergebnisse stehen unter `runs/kitti/task2/`. Für ein Einzelbild entstehen ein annotiertes Bild und ein JSON-Bericht, für die gesamte Auswahl ein gemeinsamer Bericht. Nach dem kurzen Training können bei der Konfidenzschwelle 0,25 alle Vorhersagen herausfallen.
-
-Der [Nachweis zur KITTI-Versionierung mit DVC](docs/task1/dvc-datensatz.md) dokumentiert v1, v2 und die geprüfte Wiederherstellung mit Screenshots.
-
-## Datenstand aktualisieren
-
-Ändere die Rohdaten unter `data/raw/kitti/` und prüfe bei einer neuen Auswahl auch die Bild-IDs in der Split-Datei. Versioniere anschließend die Daten und übertrage sie vor dem Git-Commit in den DVC-Speicher.
-
-```bash
-dvc add data/raw/kitti
-dvc push data/raw/kitti.dvc
-dvc status -c data/raw/kitti.dvc
-git add data/raw/kitti.dvc data/kitti-smoke-split.json
-```
-
-Für einen neuen YOLO-Modellstand liefert `python -m src.training.yolo` den Pfad zum letzten Checkpoint. Kopiere diesen nach `models/kitti-yolov8n.pt`, führe `dvc add models/kitti-yolov8n.pt` und `dvc push models/kitti-yolov8n.pt.dvc` aus und committe den geänderten Modellzeiger in Git.
+Auf einem Rechner ohne Apple-GPU lässt sich für YOLO `--device cpu` verwenden. Der Benchmark akzeptiert mit `--ssd` und `--yolo` eigene Checkpoints. Die Trainingslogik liegt unter [src/training/](src/training/).

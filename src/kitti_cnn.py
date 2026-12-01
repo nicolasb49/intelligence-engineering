@@ -11,7 +11,7 @@ from torchvision.ops import Conv2dNormActivation
 from torchvision.transforms import ColorJitter
 from torchvision.transforms.functional import pil_to_tensor
 
-from .kitti import CLASSES, ROOT, TRAINING, annotations, image_path
+from .kitti import CLASSES, SPLITS_DIR, TRAINING, annotations, image_path
 
 SIZE = (640, 192)  # width, height
 SCALES = [0.045, 0.10, 0.22, 0.45, 0.90]
@@ -19,7 +19,7 @@ SCALES = [0.045, 0.10, 0.22, 0.45, 0.90]
 
 def read_splits():
     """Return the original and additional image IDs, preserving manifest order."""
-    frames = [pd.read_csv(ROOT / "data" / name, dtype=str) for name in
+    frames = [pd.read_csv(SPLITS_DIR / name, dtype=str) for name in
               ("kitti-cnn-split.csv", "kitti-cnn-extension.csv")]
     all_images = pd.concat(frames)
     if (not all_images.image_id.is_unique or all_images.duplicated(["drive", "frame"]).any()
