@@ -1,0 +1,81 @@
+"""Compare the previous and top-down SSD on identical KITTI drives."""
+import argparse
+import hashlib
+import json
+from collections import Counter
+from pathlib import Path
+
+import torch
+from torchvision.ops import box_iou
+
+from .compare_kitti import DISPLAY_SCORE, TIMED_IMAGES, benchmark
+from .kitti import CLASSES, ROOT
+from .kitti_cnn import Scenes, evaluate_predictions, load_detector, read_splits
+
+
+class WidthRecall:
+    """One-to-one, class-correct matches at IoU 0.5 and the display threshold."""
+
+    def __init__(self):
+        self.reference = Counter()
+        self.matched = Counter()
+
+    def update(self, predictions, targets):
+        for pred, target in zip(predictions, targets):
+            valid = ~target["iscrowd"]
+            boxes, labels = target["boxes"][valid], target["labels"][valid]
+            buckets = [(CLASSES[label - 1], "under_16" if width < 16 else "at_least_16")
+                       for label, width in zip(labels.tolist(), (boxes[:, 2] - boxes[:, 0]).tolist())]
+            self.reference.update(buckets)
+            if not buckets:
+                continue
+            keep = pred["scores"] >= DISPLAY_SCORE
+            ious = box_iou(pred["boxes"][keep], boxes)
+            ious[pred["labels"][keep, None] != labels] = -1
+            for index in pred["scores"][keep].argsort(descending=True):
+                value, match = ious[index].max(0)
+                if value >= 0.5:
+                    self.matched[buckets[match.item()]] += 1
+                    ious[:, match] = -1
+
+    def rows(self):
+        return [{"class": c, "width_px": width, "matched": self.matched[c, width],
+                 "reference": count} for (c, width), count in sorted(self.reference.items())]
+
+
+@torch.inference_mode()
+def compare(candidate, output):
+    torch.set_num_threads(5)
+    base, extra = read_splits()
+    paths = {"Previous": ROOT / "models/kitti-ssd-refined.pt", "Pyramid": candidate}
+    models = {name: load_detector(path) for name, path in paths.items()}
+    results = {name: {"sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+                      "parameters": sum(p.numel() for p in models[name].parameters()),
+                      "checkpoint_bytes": path.stat().st_size} for name, path in paths.items()}
+    for split in ("val", "holdout"):
+        scenes = Scenes(base[split] + extra[split])
+        for name, model in models.items():
+            recall = WidthRecall()
+            scores, _ = evaluate_predictions(model, scenes, observe=recall.update)
+            results[name][split] = {"images": len(scenes), "scores": scores, "recall": recall.rows()}
+            print(f"{split} {name}: mAP {scores['mAP']:.4f}", flush=True)
+
+    for model in models.values():
+        model.score_thresh = DISPLAY_SCORE
+    ids = (base["holdout"] + extra["holdout"])[:TIMED_IMAGES]
+    times = benchmark(models, ids)
+    output.mkdir(parents=True, exist_ok=True)
+    times.to_csv(output / "timings.csv", index=False)
+    for (name, batch), group in times.groupby(["model", "batch"]):
+        results[name].setdefault("timing", {})[str(batch)] = {
+            "p50_ms": group.ms.median(), "p95_ms": group.ms.quantile(0.95),
+            "images_per_second": len(group) * batch * 1000 / group.ms.sum()}
+    (output / "evaluation.json").write_text(json.dumps(results, indent=2) + "\n")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--checkpoint", type=Path, default=ROOT / "models/kitti-ssd-pyramid.pt")
+    parser.add_argument("--output", type=Path, default=ROOT / "runs/kitti/ssd-pyramid-evaluation")
+    args = parser.parse_args()
+    compare(args.checkpoint, args.output)

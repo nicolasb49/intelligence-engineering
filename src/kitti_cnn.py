@@ -67,10 +67,32 @@ class RoadBackbone(torch.nn.Module):
         return features
 
 
-def build_detector():
+class PyramidRoadBackbone(RoadBackbone):
+    """Add deeper context to each finer SSD detection map at its native width."""
+
+    def __init__(self):
+        super().__init__()
+        self.projections = torch.nn.ModuleList()
+        for fine, coarse in zip(self.out_channels, self.out_channels[1:]):
+            layer = torch.nn.Conv2d(coarse, fine, kernel_size=1, bias=False)
+            torch.nn.init.zeros_(layer.weight)
+            self.projections.append(layer)
+
+    def forward(self, image):
+        features = super().forward(image)
+        for index in reversed(range(len(self.projections))):
+            fine = features[str(index)]
+            context = self.projections[index](features[str(index + 1)])
+            features[str(index)] = fine + torch.nn.functional.interpolate(
+                context, size=fine.shape[-2:], mode="nearest")
+        return features
+
+
+def build_detector(architecture="road"):
     """Build a randomly initialized SSD. No external weights are loaded."""
     anchors = DefaultBoxGenerator([[3, 8] for _ in range(4)], scales=SCALES)
-    return SSD(RoadBackbone(), anchors, size=SIZE, num_classes=len(CLASSES) + 1,
+    backbone = {"road": RoadBackbone, "road-pyramid": PyramidRoadBackbone}[architecture]()
+    return SSD(backbone, anchors, size=SIZE, num_classes=len(CLASSES) + 1,
                image_mean=[0.5] * 3, image_std=[0.5] * 3, score_thresh=0.001, detections_per_img=100)
 
 
@@ -79,7 +101,7 @@ def load_detector(checkpoint):
     state = torch.load(checkpoint, map_location="cpu", weights_only=True)
     if tuple(state["classes"]) != CLASSES or tuple(state["size"]) != SIZE or state["scales"] != SCALES:
         raise ValueError("Checkpoint configuration differs from the KITTI detector")
-    model = build_detector()
+    model = build_detector(state.get("architecture", "road"))
     model.load_state_dict(state["model"])
     return model.eval()
 
@@ -164,7 +186,7 @@ def evaluate(model, scenes):
 
 
 @torch.inference_mode()
-def evaluate_predictions(predict, scenes):
+def evaluate_predictions(predict, scenes, observe=None):
     """Score 1-based class IDs and resized KITTI boxes identically for both detectors."""
     from torchmetrics.detection import MeanAveragePrecision
 
@@ -172,7 +194,10 @@ def evaluate_predictions(predict, scenes):
     support = torch.zeros(len(CLASSES) + 1, dtype=torch.long)
     for batch in batches(scenes):
         images, targets = zip(*batch)
-        metric.update(predict(list(images)), list(targets))
+        predictions = predict(list(images))
+        metric.update(predictions, list(targets))
+        if observe is not None:
+            observe(predictions, targets)
         for target in targets:
             labels = target["labels"][~target["iscrowd"]]
             support += labels.bincount(minlength=len(support))
