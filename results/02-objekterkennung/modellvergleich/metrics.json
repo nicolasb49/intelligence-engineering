@@ -1,0 +1,82 @@
+{
+  "holdout_images": 1701,
+  "holdout_ids_sha256": "87ed827085f9d36aa4704970a180defcd4082ef0770bb57e2ea0781fdc00573a",
+  "input_wh": [
+    640,
+    192
+  ],
+  "timed_images": 64,
+  "timed_repeats": 4,
+  "display_score": 0.25,
+  "ap_score_floor": 0.001,
+  "nms_iou": 0.45,
+  "max_detections": 100,
+  "device": "cpu",
+  "threads": 5,
+  "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+  "python": "3.13.0",
+  "torch": "2.15.0",
+  "torchvision": "0.29.2",
+  "ultralytics": "8.4.216",
+  "pillow": "13.0.0",
+  "models": {
+    "SSD": {
+      "scores": {
+        "mAP": 0.11504898220300674,
+        "AP50": 0.27366939187049866,
+        "AP75": 0.07398416846990585,
+        "Car": 0.2996825873851776,
+        "Truck": 0.0038600051775574684,
+        "Cyclist": 0.028945986181497574,
+        "Pedestrian": 0.1277073472738266
+      },
+      "parameters": 686856,
+      "checkpoint_bytes": 2777207,
+      "sha256": "7d16f1f83775836946afc080bd3cab9338268fecc22dd9adee506a4f380ff137",
+      "timing": {
+        "1": {
+          "p50_ms": 8.0744165,
+          "p95_ms": 8.472114750000001,
+          "images_per_second": 123.21754237215197
+        },
+        "8": {
+          "p50_ms": 51.490415999999996,
+          "p95_ms": 52.1800205,
+          "images_per_second": 156.80719355548553
+        }
+      }
+    },
+    "YOLOv8n": {
+      "scores": {
+        "mAP": 0.29163405299186707,
+        "AP50": 0.5212611556053162,
+        "AP75": 0.291218101978302,
+        "Car": 0.5196678638458252,
+        "Truck": 0.125238835811615,
+        "Cyclist": 0.23033399879932404,
+        "Pedestrian": 0.29129546880722046
+      },
+      "parameters": 3138732,
+      "checkpoint_bytes": 6465578,
+      "sha256": "ae8abb9f04c4af5c2ce6555321b8ed06a74228ca5bd35f2e5984353dfeebf054",
+      "timing": {
+        "1": {
+          "p50_ms": 16.697104,
+          "p95_ms": 17.267739499999998,
+          "images_per_second": 60.06350549629584
+        },
+        "8": {
+          "p50_ms": 85.81895800000001,
+          "p95_ms": 98.041083,
+          "images_per_second": 89.88441215356926
+        }
+      }
+    }
+  },
+  "reference_boxes": {
+    "Car": 7193,
+    "Truck": 192,
+    "Cyclist": 166,
+    "Pedestrian": 667
+  }
+}

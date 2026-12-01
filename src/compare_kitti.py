@@ -148,8 +148,8 @@ def compare(output, checkpoints):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output", type=Path, default=ROOT / "runs/kitti/comparison")
-    parser.add_argument("--ssd", type=Path, default=MODELS / "kitti-ssd-refined.pt")
+    parser.add_argument("--output", type=Path, default=ROOT / "runs/kitti/final-comparison")
+    parser.add_argument("--ssd", type=Path, default=MODELS / "kitti-ssd-pyramid.pt")
     parser.add_argument("--yolo", type=Path, default=MODELS / "kitti-yolov8n-full.pt")
     args = parser.parse_args()
     compare(args.output, {"SSD": args.ssd, "YOLOv8n": args.yolo})
