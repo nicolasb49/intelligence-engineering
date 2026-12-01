@@ -16,7 +16,9 @@ from .kitti_cnn import Scenes, evaluate_predictions, load_detector, read_splits
 class WidthRecall:
     """One-to-one, class-correct matches at IoU 0.5 and the display threshold."""
 
-    def __init__(self):
+    def __init__(self, threshold=DISPLAY_SCORE, collect_false_scores=False):
+        self.threshold = threshold
+        self.false_scores = [] if collect_false_scores else None
         self.reference = Counter()
         self.matched = Counter()
         self.false_positives = 0
@@ -28,7 +30,7 @@ class WidthRecall:
             buckets = [(CLASSES[label - 1], "under_16" if width < 16 else "at_least_16")
                        for label, width in zip(labels.tolist(), (boxes[:, 2] - boxes[:, 0]).tolist())]
             self.reference.update(buckets)
-            keep = pred["scores"] >= DISPLAY_SCORE
+            keep = pred["scores"] >= self.threshold
             ious = box_iou(pred["boxes"][keep], boxes)
             ious[pred["labels"][keep, None] != labels] = -1
             remaining = torch.ones(int(keep.sum()), dtype=torch.bool)
@@ -50,6 +52,8 @@ class WidthRecall:
             same_class = pred["labels"][keep][remaining, None] == target["labels"][~valid]
             ignored = ((intersection / area[:, None] >= 0.5) & same_class).any(1)
             self.false_positives += (~ignored).sum().item()
+            if self.false_scores is not None:
+                self.false_scores.extend(pred["scores"][keep][remaining][~ignored].tolist())
 
     def rows(self):
         return [{"class": c, "width_px": width, "matched": self.matched[c, width],
@@ -57,19 +61,20 @@ class WidthRecall:
 
 
 @torch.inference_mode()
-def compare(candidate, output, previous=ROOT / "models/kitti-ssd-refined.pt"):
+def compare(candidate, output, previous=ROOT / "models/kitti-ssd-pyramid.pt"):
     torch.set_num_threads(5)
     base, extra = read_splits()
     paths = {"Previous": previous, "Pyramid": candidate}
     models = {name: load_detector(path) for name, path in paths.items()}
     results = {name: {"sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+                      "display_threshold": models[name].display_threshold,
                       "parameters": sum(p.numel() for p in models[name].parameters()),
                       "checkpoint_bytes": path.stat().st_size} for name, path in paths.items()}
     input_sizes = {name: model.transform.fixed_size for name, model in models.items()}
     for split in ("val", "holdout"):
         for name, model in models.items():
             scenes = Scenes(base[split] + extra[split], size=input_sizes[name])
-            recall = WidthRecall()
+            recall = WidthRecall(model.display_threshold)
             scores, _ = evaluate_predictions(model, scenes, observe=recall.update)
             results[name][split] = {"images": len(scenes), "scores": scores, "recall": recall.rows()}
             results[name][split]["false_positives_at_display_score"] = recall.false_positives
@@ -82,7 +87,7 @@ def compare(candidate, output, previous=ROOT / "models/kitti-ssd-refined.pt"):
                 results[name]["val_without_projections"] = scores
 
     for model in models.values():
-        model.score_thresh = DISPLAY_SCORE
+        model.score_thresh = model.display_threshold
     ids = (base["holdout"] + extra["holdout"])[:TIMED_IMAGES]
     times = benchmark(models, ids, input_sizes)
     output.mkdir(parents=True, exist_ok=True)
@@ -96,8 +101,8 @@ def compare(candidate, output, previous=ROOT / "models/kitti-ssd-refined.pt"):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--checkpoint", type=Path, default=ROOT / "models/kitti-ssd-pyramid.pt")
-    parser.add_argument("--previous", type=Path, default=ROOT / "models/kitti-ssd-refined.pt")
-    parser.add_argument("--output", type=Path, default=ROOT / "runs/kitti/ssd-pyramid-evaluation")
+    parser.add_argument("--checkpoint", type=Path, default=ROOT / "models/kitti-ssd-resolution.pt")
+    parser.add_argument("--previous", type=Path, default=ROOT / "models/kitti-ssd-pyramid.pt")
+    parser.add_argument("--output", type=Path, default=ROOT / "runs/kitti/ssd-resolution-evaluation")
     args = parser.parse_args()
     compare(args.checkpoint, args.output, args.previous)

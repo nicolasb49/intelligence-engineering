@@ -15,4 +15,4 @@ python -m src.evaluate_ssd_iteration
 python -m src.compare_kitti
 ```
 
-DVC bezieht Daten und Gewichte aus dem konfigurierten Remote `storage` im Nachbarordner `intelligence-engineering-dvc-storage`. Die Auswertungen erzeugen ihre Messdateien lokal unter `runs/kitti/`. Die [Split-Manifeste](data/splits/) legen die Bildauswahl fest. Der [Trainingscode](src/training/) enthält die Läufe für SSD und YOLOv8n.
+DVC bezieht Daten und Gewichte aus dem konfigurierten Remote `storage` im Nachbarordner `intelligence-engineering-dvc-storage`. Die Auswertungen erzeugen ihre Messdateien lokal unter `runs/kitti/`. Der Auflösungsvergleich lässt sich mit `python -m src.training.pyramid_ssd --resolution-study` wiederholen. Er wählt die Gewichte pro Lauf auf der Validierung und kalibriert die Anzeigeschwelle der Zwei-Ansichten-Inferenz am Fehlalarmbudget des Vorgängers. Der veröffentlichte SSD entspricht `runs/kitti/ssd-resolution-960/best-two-view.pt`. Die [Split-Manifeste](data/splits/) legen die Bildauswahl fest. Der [Trainingscode](src/training/) enthält die Läufe für SSD und YOLOv8n.

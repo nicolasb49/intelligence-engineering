@@ -28,7 +28,8 @@ REPEATS = 4
 
 def predictors(checkpoints, score):
     ssd = load_detector(checkpoints["SSD"])
-    ssd.score_thresh = score
+    ssd.score_thresh = ssd.display_threshold if score is None else score
+    yolo_threshold = DISPLAY_SCORE if score is None else score
     yolo = YOLO(checkpoints["YOLOv8n"])
     if tuple(yolo.names[i] for i in range(len(yolo.names))) != CLASSES:
         raise ValueError("YOLO checkpoint uses different KITTI classes")
@@ -37,7 +38,7 @@ def predictors(checkpoints, score):
 
     def predict_yolo(images):
         results = yolo.predict(torch.stack(images), imgsz=SIZE[::-1], device="cpu", quantize=None,
-                               conf=score, iou=ssd.nms_thresh, max_det=ssd.detections_per_img,
+                               conf=yolo_threshold, iou=ssd.nms_thresh, max_det=ssd.detections_per_img,
                                verbose=False)
         return [{"boxes": r.boxes.xyxy, "scores": r.boxes.conf, "labels": r.boxes.cls.long() + 1}
                 for r in results]
@@ -128,13 +129,15 @@ def compare(output, checkpoints):
     input_sizes = {"SSD": predict["SSD"].transform.fixed_size, "YOLOv8n": SIZE}
     report = {"holdout_images": len(ids), "holdout_ids_sha256": hashlib.sha256(
         "\n".join(ids).encode()).hexdigest(), "input_wh_by_model": input_sizes, "timed_images": TIMED_IMAGES,
-        "timed_repeats": REPEATS, "display_score": DISPLAY_SCORE, "ap_score_floor": AP_SCORE,
+        "timed_repeats": REPEATS, "display_scores": {"SSD": predict["SSD"].display_threshold, "YOLOv8n": DISPLAY_SCORE}, "ap_score_floor": AP_SCORE,
         "nms_iou": predict["SSD"].nms_thresh, "max_detections": predict["SSD"].detections_per_img, "device": "cpu", "threads": torch.get_num_threads(),
         "platform": platform.platform(), "python": platform.python_version(), "torch": str(torch.__version__),
         "torchvision": torchvision.__version__, "ultralytics": ultralytics.__version__,
         "pillow": PIL.__version__, "models": {}}
     if all(size == SIZE for size in input_sizes.values()):
         report["input_wh"] = SIZE
+    if predict["SSD"].display_threshold == DISPLAY_SCORE:
+        report["display_score"] = DISPLAY_SCORE
     for name, detect in predict.items():
         scores, support = evaluate_predictions(detect, Scenes(ids, size=input_sizes[name]))
         checkpoint = checkpoints[name]
@@ -144,7 +147,7 @@ def compare(output, checkpoints):
         report["reference_boxes"] = dict(zip(CLASSES, support))
         print(f"{name} holdout mAP: {scores['mAP']:.4f}", flush=True)
     del predict
-    predict, _ = predictors(checkpoints, DISPLAY_SCORE)
+    predict, _ = predictors(checkpoints, None)
     times = benchmark(predict, ids[:TIMED_IMAGES], input_sizes)
     times.to_csv(output / "timings.csv", index=False)
     for (name, size), rows in times.groupby(["model", "batch"]):
@@ -158,7 +161,7 @@ def compare(output, checkpoints):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=ROOT / "runs/kitti/final-comparison")
-    parser.add_argument("--ssd", type=Path, default=MODELS / "kitti-ssd-pyramid.pt")
+    parser.add_argument("--ssd", type=Path, default=MODELS / "kitti-ssd-resolution.pt")
     parser.add_argument("--yolo", type=Path, default=MODELS / "kitti-yolov8n-full.pt")
     args = parser.parse_args()
     compare(args.output, {"SSD": args.ssd, "YOLOv8n": args.yolo})

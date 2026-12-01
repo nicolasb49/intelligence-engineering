@@ -159,6 +159,7 @@ def load_detector(checkpoint):
     model.load_state_dict(state["model"])
     if state.get("flip_fusion", False):
         model = TwoViewSSD(model)
+    model.display_threshold = state.get("display_threshold", 0.25)
     return model.eval()
 
 

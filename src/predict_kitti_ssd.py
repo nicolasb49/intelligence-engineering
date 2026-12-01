@@ -29,20 +29,21 @@ def detect(model, image, threshold):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("image", type=Path)
-    parser.add_argument("--checkpoint", type=Path, default=ROOT / "models/kitti-ssd-pyramid.pt")
-    parser.add_argument("--threshold", type=float, default=0.25)
+    parser.add_argument("--checkpoint", type=Path, default=ROOT / "models/kitti-ssd-resolution.pt")
+    parser.add_argument("--threshold", type=float, help="override the checkpoint display threshold")
     parser.add_argument("--output-dir", type=Path, default=ROOT / "runs/kitti/ssd/predictions")
     args = parser.parse_args()
     if not args.image.is_file():
         parser.error(f"Image not found: {args.image}")
     if not args.checkpoint.is_file():
-        parser.error("Missing checkpoint. Run 'dvc pull models/kitti-ssd-pyramid.pt.dvc' or set --checkpoint.")
-    if not 0 <= args.threshold <= 1:
+        parser.error("Missing checkpoint. Run 'dvc pull models/kitti-ssd-resolution.pt.dvc' or set --checkpoint.")
+    if args.threshold is not None and not 0 <= args.threshold <= 1:
         parser.error("--threshold must be between 0 and 1")
     model = load_detector(args.checkpoint)
     with Image.open(args.image) as source:
         image = source.convert("RGB")
-    objects = detect(model, image, args.threshold)
+    threshold = model.display_threshold if args.threshold is None else args.threshold
+    objects = detect(model, image, threshold)
     draw = ImageDraw.Draw(image)
     for obj in objects:
         box = obj["xyxy"]
@@ -55,7 +56,7 @@ def main():
     photo = args.output_dir / f"{args.image.stem}-annotated.jpg"
     image.save(photo)
     report.write_text(json.dumps({"image": args.image.name, "size": list(image.size),
-                                  "threshold": args.threshold, "objects": objects}, indent=2) + "\n")
+                                  "threshold": threshold, "objects": objects}, indent=2) + "\n")
     print(f"{len(objects)} detections\n{report}\n{photo}")
 
 

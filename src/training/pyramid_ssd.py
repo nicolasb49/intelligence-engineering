@@ -8,7 +8,7 @@ from torch.optim.swa_utils import AveragedModel, get_ema_multi_avg_fn
 from torch.utils.data import DataLoader, WeightedRandomSampler
 
 from ..kitti import ROOT, SPLITS_DIR
-from ..kitti_cnn import HIGH_RES_SIZE, SCALES, SIZE, Scenes, TwoViewSSD, build_detector, evaluate, load_detector, read_splits
+from ..kitti_cnn import HIGH_RES_SIZE, SCALES, SIZE, Scenes, TwoViewSSD, build_detector, evaluate, evaluate_predictions, load_detector, read_splits
 from .refine_ssd import sampling_weights
 from .ssd import train_epoch
 
@@ -86,9 +86,23 @@ def train(resolution=None, pixel_anchors=False):
 def save_two_view_checkpoint(output, validation):
     """Keep the validation-selected weights and record their two-view operating mode."""
     best = output / "best.pt"
-    scores, _ = evaluate(TwoViewSSD(load_detector(best)), validation)
+    from ..evaluate_ssd_iteration import WidthRecall
+
+    # Select the lowest threshold which fits the deployed parent's validation false-alarm budget.
+    parent = load_detector(ROOT / "models/kitti-ssd-pyramid.pt")
+    baseline = WidthRecall(parent.display_threshold)
+    evaluate_predictions(parent, Scenes(validation.ids, size=parent.transform.fixed_size), observe=baseline.update)
+    candidate = TwoViewSSD(load_detector(best)).eval()
+    operating = WidthRecall(candidate.score_thresh, collect_false_scores=True)
+    scores, _ = evaluate_predictions(candidate, validation, observe=operating.update)
+    false_scores = sorted(operating.false_scores, reverse=True)
+    threshold = parent.display_threshold
+    if len(false_scores) > baseline.false_positives:
+        excluded = torch.tensor(false_scores[baseline.false_positives])
+        threshold = max(threshold, torch.nextafter(excluded, torch.tensor(float("inf"))).item())
     state = torch.load(best, map_location="cpu", weights_only=True)
-    state.update(flip_fusion=True, single_view_val_map=state["val_map"], val_map=scores["mAP"])
+    state.update(flip_fusion=True, single_view_val_map=state["val_map"], val_map=scores["mAP"],
+                 display_threshold=threshold, validation_false_positive_budget=baseline.false_positives)
     torch.save(state, output / "two-view.tmp")
     (output / "two-view.tmp").replace(output / "best-two-view.pt")
     print(f"{output.name}: two-view validation mAP {scores['mAP']:.4f}", flush=True)
