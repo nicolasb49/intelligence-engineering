@@ -1,0 +1,5 @@
+outs:
+- md5: 2d7e2917a0ad00ed459ee230aa556c5d
+  size: 6465578
+  hash: md5
+  path: kitti-yolov8n-full.pt
