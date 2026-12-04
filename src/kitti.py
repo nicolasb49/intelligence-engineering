@@ -4,7 +4,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 TRAINING = ROOT / "data/raw/kitti/training"
-SPLIT = json.loads((ROOT / "data/kitti-smoke-split.json").read_text())
+SPLITS_DIR = ROOT / "data/splits"
+SPLIT = json.loads((SPLITS_DIR / "kitti-smoke-split.json").read_text())
 CLASSES = ("Car", "Truck", "Cyclist", "Pedestrian")
 
 
