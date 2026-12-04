@@ -1,18 +1,35 @@
-# KITTI · Datenversionierung und ADAS-Objekterkennung
+# KITTI · CNN/SSD und YOLOv8n für ADAS
 
-Das [Ergebnisnotebook](results/kitti_adas_ergebnisse.ipynb) enthält beide Aufgaben mit DVC-Nachweis, SSD-Iteration, Modellvergleich und Entscheidung für den ADAS-Test. Tabellen und Bilder sind eingebettet. Für die Präsentation genügt diese Datei.
+Im [CNN-Notebook](results/kitti_cnn_ssd.ipynb) stehen der Aufbau des SSD, die Trainingsschleife, die Auswahl der Gewichte und die Inferenz in ausführbaren Zellen. Der Standardlauf lädt den veröffentlichten SSD und zeichnet seine Vorhersagen für ein KITTI-Bild. Die eingebetteten Ergebnisse des Modellvergleichs lassen sich auch ohne Daten oder Kernel lesen.
 
-## Experimente wiederholen
+## Notebook ausführen
 
-Im Repository-Stamm mit Python 3.13:
+Im Projektstamm mit Python 3.13 ausführen.
 
 ```bash
 python3.13 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
-dvc pull
-python -m src.evaluate_ssd_iteration
-python -m src.compare_kitti
+dvc pull data/raw/kitti.dvc models/kitti-ssd-resolution.pt.dvc
+jupyter lab results/kitti_cnn_ssd.ipynb
 ```
 
-DVC bezieht Daten und Gewichte aus dem konfigurierten Remote `storage` im Nachbarordner `intelligence-engineering-dvc-storage`. Die Auswertungen erzeugen ihre Messdateien lokal unter `runs/kitti/`. Der Auflösungsvergleich lässt sich mit `python -m src.training.pyramid_ssd --resolution-study` wiederholen. Er wählt die Gewichte pro Lauf auf der Validierung und kalibriert die Anzeigeschwelle der Zwei-Ansichten-Inferenz am Fehlalarmbudget des Vorgängers. Der veröffentlichte SSD entspricht `runs/kitti/ssd-resolution-960/best-two-view.pt`. Die [Split-Manifeste](data/splits/) legen die Bildauswahl fest. Der [Trainingscode](src/training/) enthält die Läufe für SSD und YOLOv8n.
+Der vollständige Vergleich und das erneute Training lassen sich unabhängig voneinander in der ersten Codezelle einschalten.
+
+- **`EVALUATE_HOLDOUT`** berechnet die AP des SSD, seines Vorgängers und von YOLOv8n auf 1.701 Bildern. Für die beiden finalen Modelle misst das Notebook zusätzlich die CPU-Laufzeit und erzeugt annotierte Beispielbilder. Vorher `dvc pull models/kitti-ssd-pyramid.pt.dvc models/kitti-yolov8n-full.pt.dvc` ausführen.
+- **`TRAIN_SSD`** trainiert alle SSD-Stufen aus den Rohdaten. Jede Stufe verwendet den im selben Lauf gewählten Vorgänger. Checkpoints, Validierungsverläufe und neue Messungen liegen unter `runs/kitti/adas/`.
+- **`RESOLUTION_STUDY`** vergleicht drei Kombinationen von Auflösung und Ankergröße auf der Validierung. Dafür wird zusätzlich `models/kitti-ssd-pyramid.pt.dvc` benötigt.
+- Das [Faster-R-CNN-Notebook](nick.ipynb) aus `main` verwendet seinen eigenen Split mit 768 Trainingsbildern. Beide Notebooks nutzen denselben [KITTI-Datenlader](src/kitti.py) und dieselben [Auswertungsfunktionen](src/evaluation.py). Das [YOLO-Modul](src/yolo.py) enthält den Vergleichsdetektor und sein optionales Training (`python -m src.yolo`).
+
+## Welche DVC-Artefakte werden gebraucht?
+
+| DVC-Ziel | Verwendung |
+| --- | --- |
+| `data/raw/kitti.dvc` | Straßenbilder und Annotationen für beide Notebooks |
+| `data/task1/kitti.dvc` | Wiederhergestellter Stand mit 7.000 Bild-Label-Paaren für Aufgabe 1 |
+| `models/kitti-ssd-resolution.pt.dvc` | Finaler SSD mit 960 × 288 Pixeln und kalibrierter Zwei-Ansichten-Inferenz |
+| `models/kitti-ssd-pyramid.pt.dvc` | Veröffentlichter Vorgänger mit 640 × 192 Pixeln für den SSD-Vergleich |
+| `models/kitti-yolov8n-full.pt.dvc` | Auf KITTI trainiertes YOLOv8n für den Holdout-Vergleich |
+| `models/yolov8n-coco.pt.dvc` | COCO-Startgewichte für erneutes YOLO-Training |
+
+`dvc pull` lädt alle sechs Ziele. DVC erwartet den konfigurierten Remote `storage` im Nachbarordner `../intelligence-engineering-dvc-storage`. Mit `dvc status` prüft man den Arbeitsstand, mit `dvc status -c` den Abgleich von Cache und Remote. Die [Split-Manifeste](data/splits/) sind mit Git versioniert.

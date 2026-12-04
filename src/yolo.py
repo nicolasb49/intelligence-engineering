@@ -1,17 +1,17 @@
-"""Train YOLOv8n for the KITTI comparison or the original smoke test."""
-import argparse
+"""Train the YOLOv8n comparison model and adapt its output to KITTI class IDs."""
 from pathlib import Path
 from shutil import copyfile
 from tempfile import TemporaryDirectory
 
+import torch
 import yaml
 from PIL import Image
 from ultralytics import YOLO
 
-from ..kitti import CLASSES, ROOT, SPLIT, annotations, image_path
+from .kitti import CLASSES, ROOT, SIZE, annotations, image_path, read_splits
 
 
-def export_subset(directory, split_ids=SPLIT):
+def export_subset(directory, split_ids):
     for split, image_ids in split_ids.items():
         images = directory / "images" / split
         labels = directory / "labels" / split
@@ -34,19 +34,7 @@ def export_subset(directory, split_ids=SPLIT):
     return config
 
 
-def train():
-    with TemporaryDirectory(prefix="kitti-smoke-") as temp:
-        config = export_subset(Path(temp))
-        model = YOLO("yolov8n.yaml")
-        model.train(data=str(config), epochs=3, imgsz=320, batch=8, device="cpu",
-                    workers=0, seed=42, pretrained=False, amp=False, plots=False,
-                    project=str(ROOT / "runs/kitti"), name="yolo", verbose=False)
-    return model.trainer.last
-
-
 def train_comparison(device):
-    from ..kitti_cnn import read_splits
-
     base, extra = read_splits()
     splits = {key: base[key] + extra[key] for key in ("train", "val")}
     with TemporaryDirectory(prefix="kitti-yolov8n-") as temp:
@@ -59,9 +47,22 @@ def train_comparison(device):
     return model.trainer.best
 
 
+def yolo_predictor(checkpoint, score, nms_iou, max_detections):
+    model = YOLO(checkpoint)
+    if tuple(model.names[i] for i in range(len(model.names))) != CLASSES:
+        raise ValueError("YOLO checkpoint uses different KITTI classes")
+
+    def predict(images):
+        results = model.predict(torch.stack(images), imgsz=SIZE[::-1], device="cpu", quantize=None,
+                                conf=score, iou=nms_iou, max_det=max_detections, verbose=False)
+        return [{"boxes": r.boxes.xyxy, "scores": r.boxes.conf, "labels": r.boxes.cls.long() + 1}
+                for r in results]
+
+    threads = torch.get_num_threads()
+    predict([torch.zeros(3, SIZE[1], SIZE[0])])
+    torch.set_num_threads(threads)
+    return predict
+
+
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--comparison", action="store_true", help="train on the full SSD split")
-    parser.add_argument("--device", default="cpu", help="comparison training device (cpu, mps or CUDA index)")
-    args = parser.parse_args()
-    print(train_comparison(args.device) if args.comparison else train())
+    print(train_comparison("cpu"))

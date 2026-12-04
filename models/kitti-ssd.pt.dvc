@@ -1,5 +1,0 @@
-outs:
-- md5: b87ce3d6ec8f0e1ef139ca98558301a7
-  size: 2695191
-  hash: md5
-  path: kitti-ssd.pt
