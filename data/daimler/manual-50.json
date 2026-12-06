@@ -1,0 +1,2432 @@
+[
+ {
+  "filename": "frame_141_png.rf.b7c40f62621d221ba10450f783ea71e3.jpg",
+  "labels": [
+   {
+    "original_width": 320,
+    "original_height": 320,
+    "image_rotation": 0,
+    "value": {
+     "x": 49.42965779467681,
+     "y": 9.505703422053235,
+     "width": 19.771863117870687,
+     "height": 20.659062103929,
+     "rotation": 0,
+     "rectanglelabels": [
+      "pedestrian"
+     ]
+    },
+    "id": "O11mRpsG3o",
+    "from_name": "label",
+    "to_name": "image",
+    "type": "rectanglelabels",
+    "origin": "manual"
+   }
+  ],
+  "predictions": [],
+  "lead_time_s": 46.453
+ },
+ {
+  "filename": "frame_142_png.rf.a670fe96c27178957545bf3e95233737.jpg",
+  "labels": [
+   {
+    "original_width": 320,
+    "original_height": 320,
+    "image_rotation": 0,
+    "value": {
+     "x": 53.35868187579222,
+     "y": 32.826362484157166,
+     "width": 22.813688212927655,
+     "height": 22.68694550063371,
+     "rotation": 0,
+     "rectanglelabels": [
+      "pedestrian"
+     ]
+    },
+    "id": "uHsZj9k75o",
+    "from_name": "label",
+    "to_name": "image",
+    "type": "rectanglelabels",
+    "origin": "manual"
+   }
+  ],
+  "predictions": [],
+  "lead_time_s": 40.488
+ },
+ {
+  "filename": "frame_1659_png.rf.e02ead2a592a716a11362236d8b1b627.jpg",
+  "labels": [
+   {
+    "original_width": 320,
+    "original_height": 320,
+    "image_rotation": 0,
+    "value": {
+     "x": 35.487959442332055,
+     "y": 41.825095057034204,
+     "width": 2.915082382762989,
+     "height": 4.055766793409393,
+     "rotation": 0,
+     "rectanglelabels": [
+      "Car"
+     ]
+    },
+    "id": "63GgTo2ra8",
+    "from_name": "label",
+    "to_name": "image",
+    "type": "rectanglelabels",
+    "origin": "manual"
+   },
+   {
+    "original_width": 320,
+    "original_height": 320,
+    "image_rotation": 0,
+    "value": {
+     "x": 41.191381495564,
+     "y": 37.51584283903676,
+     "width": 2.6615969581749113,
+     "height": 6.21039290240811,
+     "rotation": 0,
+     "rectanglelabels": [
+      "truck"
+     ]
+    },
+    "id": "QHc2T9_-oG",
+    "from_name": "label",
+    "to_name": "image",
+    "type": "rectanglelabels",
+    "origin": "manual"
+   },
+   {
+    "original_width": 320,
+    "original_height": 320,
+    "image_rotation": 0,
+    "value": {
+     "x": 44.86692015209125,
+     "y": 37.26235741444867,
+     "width": 3.422053231939167,
+     "height": 6.083650190114065,
+     "rotation": 0,
+     "rectanglelabels": [
+      "truck"
+     ]
+    },
+    "id": "uzGV5mBCu9",
+    "from_name": "label",
+    "to_name": "image",
+    "type": "rectanglelabels",
+    "origin": "manual"
+   }
+  ],
+  "predictions": [],
+  "lead_time_s": 51.152
+ },
+ {
+  "filename": "frame_25_png.rf.d4bd0f1f0a04d47164e8f71aca608d60.jpg",
+  "labels": [
+   {
+    "original_width": 320,
+    "original_height": 320,
+    "image_rotation": 0,
+    "value": {
+     "x": 37.76932826362484,
+     "y": 32.19264892268694,
+     "width": 7.8580481622306735,
+     "height": 18.88466413181242,
+     "rotation": 0,
+     "rectanglelabels": [
+      "truck"
+     ]
+    },
+    "id": "2NitnMhq4F",
+    "from_name": "label",
+    "to_name": "image",
+    "type": "rectanglelabels",
+    "origin": "manual"
+   },
+   {
+    "original_width": 320,
+    "original_height": 320,
+    "image_rotation": 0,
+    "value": {
+     "x": 80.35487959442314,
+     "y": 32.69961977186313,
+     "width": 15.842839036755556,
+     "height": 16.223067173637407,
+     "rotation": 0,
+     "rectanglelabels": [
+      "truck"
+     ]
+    },
+    "id": "4aPvY1xqxL",
+    "from_name": "label",
+    "to_name": "image",
+    "type": "rectanglelabels",
+    "origin": "manual"
+   }
+  ],
+  "predictions": [],
+  "lead_time_s": 96.231
+ },
+ {
+  "filename": "frame_35_png.rf.a9f2eb92740bf8a55a95ac2111ff70ba.jpg",
+  "labels": [
+   {
+    "original_width": 320,
+    "original_height": 320,
+    "image_rotation": 0,
+    "value": {
+     "x": 49.4296577946768,
+     "y": 21.799746514575414,
+     "width": 6.590621039290247,
+     "height": 23.067173637515825,
+     "rotation": 0,
+     "rectanglelabels": [
+      "pedestrian"
+     ]
+    },
+    "id": "v1xwA_ZJS6",
+    "from_name": "label",
+    "to_name": "image",
+    "type": "rectanglelabels",
+    "origin": "manual"
+   },
+   {
+    "original_width": 320,
+    "original_height": 320,
+    "image_rotation": 0,
+    "value": {
+     "x": 7.3510773130545,
+     "y": 8.365019011406844,
+     "width": 10.26615969581749,
+     "height": 16.730038022813687,
+     "rotation": 0,
+     "rectanglelabels": [
+      "truck"
+     ]
+    },
+    "id": "HBHDpL61a_",
+    "from_name": "label",
+    "to_name": "image",
+    "type": "rectanglelabels",
+    "origin": "manual"
+   },
+   {
+    "original_width": 320,
+    "original_height": 320,
+    "image_rotation": 0,
+    "value": {
+     "x": 61.4702154626109,
+     "y": 1.1406844106463878,
+     "width": 11.91381495564004,
+     "height": 21.546261089987325,
+     "rotation": 0,
+     "rectanglelabels": [
+      "truck"
+     ]
+    },
+    "id": "cwmWwm13lU",
+    "from_name": "label",
+    "to_name": "image",
+    "type": "rectanglelabels",
+    "origin": "manual"
+   },
+   {
+    "original_width": 320,
+    "original_height": 320,
+    "image_rotation": 0,
+    "value": {
+     "x": 48.92268694550067,
+     "y": 0.5069708491761723,
+     "width": 12.167300380228129,
+     "height": 19.138149556400506,
+     "rotation": 0,
+     "rectanglelabels": [
+      "truck"
+     ]
+    },
+    "id": "bXjUfTdpzV",
+    "from_name": "label",
+    "to_name": "image",
+    "type": "rectanglelabels",
+    "origin": "manual"
+   }
+  ],
+  "predictions": [],
+  "lead_time_s": 119.612
+ },
+ {
+  "filename": "frame_393_png.rf.5cface7ee4722dec3fb2ae3e0a983b0b.jpg",
+  "labels": [
+   {
+    "original_width": 320,
+    "original_height": 320,
+    "image_rotation": 0,
+    "value": {
+     "x": 46.134347275031665,
+     "y": 18.250950570342194,
+     "width": 18.757921419518375,
+     "height": 19.13814955640053,
+     "rotation": 0,
+     "rectanglelabels": [
+      "pedestrian"
+     ]
+    },
+    "id": "PPW01XilGJ",
+    "from_name": "label",
+    "to_name": "image",
+    "type": "rectanglelabels",
+    "origin": "manual"
+   }
+  ],
+  "predictions": [],
+  "lead_time_s": 96.88
+ },
+ {
+  "filename": "frame_432_png.rf.eccc4a0fa9b4a3a36bf5586476151a4b.jpg",
+  "labels": [
+   {
+    "original_width": 320,
+    "original_height": 320,
+    "image_rotation": 0,
+    "value": {
+     "x": 78.20025348542444,
+     "y": 11.280101394169835,
+     "width": 17.363751584283882,
+     "height": 28.770595690747758,
+     "rotation": 0,
+     "rectanglelabels": [
+      "pedestrian"
+     ]
+    },
+    "id": "SRJHydO4Ro",
+    "from_name": "label",
+    "to_name": "image",
+    "type": "rectanglelabels",
+    "origin": "manual"
+   }
+  ],
+  "predictions": [],
+  "lead_time_s": 30.768
+ },
+ {
+  "filename": "frame_535_png.rf.9d8ab6ab22e913c1b28a70067d6c64cb.jpg",
+  "labels": [
+   {
+    "original_width": 320,
+    "original_height": 320,
+    "image_rotation": 0,
+    "value": {
+     "x": 49.80988593155891,
+     "y": 14.828897338403053,
+     "width": 19.391634980988588,
+     "height": 20.785804816223035,
+     "rotation": 0,
+     "rectanglelabels": [
+      "pedestrian"
+     ]
+    },
+    "id": "QUUHO94f9i",
+    "from_name": "label",
+    "to_name": "image",
+    "type": "rectanglelabels",
+    "origin": "manual"
+   }
+  ],
+  "predictions": [],
+  "lead_time_s": 34.297
+ },
+ {
+  "filename": "frame_632_png.rf.bc98598908c40868522eb92c83f7607d.jpg",
+  "labels": [
+   {
+    "original_width": 320,
+    "original_height": 320,
+    "image_rotation": 0,
+    "value": {
+     "x": 20.278833967046882,
+     "y": 16.730038022813673,
+     "width": 20.785804816223084,
+     "height": 13.434727503168537,
+     "rotation": 0,
+     "rectanglelabels": [
+      "cyclist"
+     ]
+    },
+    "id": "nLEcKtt6Yg",
+    "from_name": "label",
+    "to_name": "image",
+    "type": "rectanglelabels",
+    "origin": "manual"
+   },
+   {
+    "original_width": 320,
+    "original_height": 320,
+    "image_rotation": 0,
+    "value": {
+     "x": 9.378960709759184,
+     "y": 4.816223067173637,
+     "width": 8.365019011406849,
+     "height": 15.335868187579216,
+     "rotation": 0,
+     "rectanglelabels": [
+      "van"
+     ]
+    },
+    "id": "GYPE3ygGLL",
+    "from_name": "label",
+    "to_name": "image",
+    "type": "rectanglelabels",
+    "origin": "manual"
+   }
+  ],
+  "predictions": [],
+  "lead_time_s": 92.275
+ },
+ {
+  "filename": "frame_634_png.rf.bf6f6118e50a9c06149fffd424795176.jpg",
+  "labels": [
+   {
+    "original_width": 320,
+    "original_height": 320,
+    "image_rotation": 0,
+    "value": {
+     "x": 35.741444866920126,
+     "y": 41.06463878326994,
+     "width": 42.33206590621039,
+     "height": 32.826362484157144,
+     "rotation": 0,
+     "rectanglelabels": [
+      "cyclist"
+     ]
+    },
+    "id": "Aj5AWS10z6",
+    "from_name": "label",
+    "to_name": "image",
+    "type": "rectanglelabels",
+    "origin": "manual"
+   }
+  ],
+  "predictions": [],
+  "lead_time_s": 33.113
+ },
+ {
+  "filename": "frame_676_png.rf.89ca9cf26a99e3ce05cb294b641d11f8.jpg",
+  "labels": [
+   {
+    "original_width": 320,
+    "original_height": 320,
+    "image_rotation": 0,
+    "value": {
+     "x": 79.7211660329531,
+     "y": 46.13434727503169,
+     "width": 13.688212927756721,
+     "height": 46.0076045627376,
+     "rotation": 0,
+     "rectanglelabels": [
+      "cyclist"
+     ]
+    },
+    "id": "VHgUknGNUK",
+    "from_name": "label",
+    "to_name": "image",
+    "type": "rectanglelabels",
+    "origin": "manual"
+   },
+   {
+    "original_width": 320,
+    "original_height": 320,
+    "image_rotation": 0,
+    "value": {
+     "x": 61.596958174904884,
+     "y": 10.519645120405578,
+     "width": 10.89987325728769,
+     "height": 8.111533586818744,
+     "rotation": 0,
+     "rectanglelabels": [
+      "van"
+     ]
+    },
+    "id": "4UWJL4aaD-",
+    "from_name": "label",
+    "to_name": "image",
+    "type": "rectanglelabels",
+    "origin": "manual"
+   }
+  ],
+  "predictions": [],
+  "lead_time_s": 109.705
+ },
+ {
+  "filename": "frame_692_png.rf.c83be3b210045f1436eae35a7f0e098a.jpg",
+  "labels": [
+   {
+    "original_width": 320,
+    "original_height": 320,
+    "image_rotation": 0,
+    "value": {
+     "x": 29.65779467680609,
+     "y": 8.491761723700868,
+     "width": 27.88339670468949,
+     "height": 18.5044359949303,
+     "rotation": 0,
+     "rectanglelabels": [
+      "cyclist"
+     ]
+    },
+    "id": "X1yw9djygz",
+    "from_name": "label",
+    "to_name": "image",
+    "type": "rectanglelabels",
+    "origin": "manual"
+   },
+   {
+    "original_width": 320,
+    "original_height": 320,
+    "image_rotation": 0,
+    "value": {
+     "x": 11.533586818757914,
+     "y": 1.9011406844106455,
+     "width": 8.99873257287704,
+     "height": 14.321926489226852,
+     "rotation": 0,
+     "rectanglelabels": [
+      "van"
+     ]
+    },
+    "id": "Wy0C95Xv6p",
+    "from_name": "label",
+    "to_name": "image",
+    "type": "rectanglelabels",
+    "origin": "manual"
+   }
+  ],
+  "predictions": [],
+  "lead_time_s": 64.74799999999999
+ },
+ {
+  "filename": "frame_779_png.rf.b0ffaa284c67f71e9c246c0c0da49a1d.jpg",
+  "labels": [
+   {
+    "original_width": 320,
+    "original_height": 320,
+    "image_rotation": 0,
+    "value": {
+     "x": 37.64258555133078,
+     "y": 35.4879594423321,
+     "width": 3.5487959442332073,
+     "height": 20.912547528517113,
+     "rotation": 0,
+     "rectanglelabels": [
+      "pedestrian"
+     ]
+    },
+    "id": "n8tFRj_ttc",
+    "from_name": "label",
+    "to_name": "image",
+    "type": "rectanglelabels",
+    "origin": "manual"
+   }
+  ],
+  "predictions": [],
+  "lead_time_s": 33.049
+ },
+ {
+  "filename": "frame_861_png.rf.749dbe7744ec43299b6cb60f72d14b97.jpg",
+  "labels": [
+   {
+    "original_width": 320,
+    "original_height": 320,
+    "image_rotation": 0,
+    "value": {
+     "x": 79.34093789607091,
+     "y": 49.429657794676714,
+     "width": 12.294043092521848,
+     "height": 39.29024081115338,
+     "rotation": 0,
+     "rectanglelabels": [
+      "pedestrian"
+     ]
+    },
+    "id": "rN7wCvw_As",
+    "from_name": "label",
+    "to_name": "image",
+    "type": "rectanglelabels",
+    "origin": "manual"
+   }
+  ],
+  "predictions": [],
+  "lead_time_s": 56.335
+ },
+ {
+  "filename": "frame_863_png.rf.184db49e3b6487b077ab14d5e1da77c2.jpg",
+  "labels": [
+   {
+    "original_width": 320,
+    "original_height": 320,
+    "image_rotation": 0,
+    "value": {
+     "x": 28.77059569074778,
+     "y": 51.20405576679337,
+     "width": 12.167300380228111,
+     "height": 48.79594423320657,
+     "rotation": 0,
+     "rectanglelabels": [
+      "pedestrian"
+     ]
+    },
+    "id": "wGmYQ9G9qH",
+    "from_name": "label",
+    "to_name": "image",
+    "type": "rectanglelabels",
+    "origin": "manual"
+   }
+  ],
+  "predictions": [],
+  "lead_time_s": 45.05
+ },
+ {
+  "filename": "frame_864_png.rf.f716e01ea40c19ff7c3913fb940253fa.jpg",
+  "labels": [
+   {
+    "original_width": 320,
+    "original_height": 320,
+    "image_rotation": 0,
+    "value": {
+     "x": 28.13688212927757,
+     "y": 51.96451204055759,
+     "width": 12.294043092522168,
+     "height": 47.655259822560176,
+     "rotation": 0,
+     "rectanglelabels": [
+      "pedestrian"
+     ]
+    },
+    "id": "0JJKsEBs6Y",
+    "from_name": "label",
+    "to_name": "image",
+    "type": "rectanglelabels",
+    "origin": "manual"
+   }
+  ],
+  "predictions": [],
+  "lead_time_s": 29.487
+ },
+ {
+  "filename": "frame_866_png.rf.f56b32174ba0cb3899ac8bdba5698a25.jpg",
+  "labels": [
+   {
+    "original_width": 320,
+    "original_height": 320,
+    "image_rotation": 0,
+    "value": {
+     "x": 28.390367553865616,
+     "y": 51.711026615969544,
+     "width": 12.040557667934092,
+     "height": 47.90874524714807,
+     "rotation": 0,
+     "rectanglelabels": [
+      "pedestrian"
+     ]
+    },
+    "id": "WUEe9EJOX3",
+    "from_name": "label",
+    "to_name": "image",
+    "type": "rectanglelabels",
+    "origin": "manual"
+   },
+   {
+    "original_width": 320,
+    "original_height": 320,
+    "image_rotation": 0,
+    "value": {
+     "x": 83.90367553865647,
+     "y": 79.08745247148286,
+     "width": 15.716096324461326,
+     "height": 20.278833967046914,
+     "rotation": 0,
+     "rectanglelabels": [
+      "pedestrian"
+     ]
+    },
+    "id": "AiIEouLrJP",
+    "from_name": "label",
+    "to_name": "image",
+    "type": "rectanglelabels",
+    "origin": "manual"
+   }
+  ],
+  "predictions": [],
+  "lead_time_s": 94.08099999999999
+ },
+ {
+  "filename": "frame_871_png.rf.c36743859ed39eaaf8630e0f153bc576.jpg",
+  "labels": [
+   {
+    "original_width": 320,
+    "original_height": 320,
+    "image_rotation": 0,
+    "value": {
+     "x": 65.77946768060836,
+     "y": 27.376425855513308,
+     "width": 2.9150823827629893,
+     "height": 15.462610899873258,
+     "rotation": 0,
+     "rectanglelabels": [
+      "pedestrian"
+     ]
+    },
+    "id": "KFNsjFtsiD",
+    "from_name": "label",
+    "to_name": "image",
+    "type": "rectanglelabels",
+    "origin": "manual"
+   },
+   {
+    "original_width": 320,
+    "original_height": 320,
+    "image_rotation": 0,
+    "value": {
+     "x": 76.04562737642586,
+     "y": 15.209125475285171,
+     "width": 15.209125475285177,
+     "height": 19.771863117870723,
+     "rotation": 0,
+     "rectanglelabels": [
+      "van"
+     ]
+    },
+    "id": "jHh65IiRc3",
+    "from_name": "label",
+    "to_name": "image",
+    "type": "rectanglelabels",
+    "origin": "manual"
+   }
+  ],
+  "predictions": [],
+  "lead_time_s": 45.179
+ },
+ {
+  "filename": "vlcsnap-2023-08-29-13h48m12s723_png.rf.828793bbb15d0d7a97b0570c29128e07.jpg",
+  "labels": [
+   {
+    "original_width": 320,
+    "original_height": 320,
+    "image_rotation": 0,
+    "value": {
+     "x": 66.92015209125482,
+     "y": 43.21926489226871,
+     "width": 7.477820025348494,
+     "height": 20.65906210392897,
+     "rotation": 0,
+     "rectanglelabels": [
+      "pedestrian"
+     ]
+    },
+    "id": "XHAyZOoR1a",
+    "from_name": "label",
+    "to_name": "image",
+    "type": "rectanglelabels",
+    "origin": "manual"
+   },
+   {
+    "original_width": 320,
+    "original_height": 320,
+    "image_rotation": 0,
+    "value": {
+     "x": 85.04435994930272,
+     "y": 20.53231939163497,
+     "width": 13.434727503168627,
+     "height": 16.85678073510769,
+     "rotation": 0,
+     "rectanglelabels": [
+      "van"
+     ]
+    },
+    "id": "Bmpnhw-Mvf",
+    "from_name": "label",
+    "to_name": "image",
+    "type": "rectanglelabels",
+    "origin": "manual"
+   },
+   {
+    "original_width": 320,
+    "original_height": 320,
+    "image_rotation": 0,
+    "value": {
+     "x": 92.01520912547524,
+     "y": 32.95310519645121,
+     "width": 4.435994930291565,
+     "height": 8.111533586818783,
+     "rotation": 0,
+     "rectanglelabels": [
+      "cyclist"
+     ]
+    },
+    "id": "YXAqxnGnFf",
+    "from_name": "label",
+    "to_name": "image",
+    "type": "rectanglelabels",
+    "origin": "manual"
+   }
+  ],
+  "predictions": [],
+  "lead_time_s": 155.398
+ },
+ {
+  "filename": "vlcsnap-2023-08-29-13h48m15s207_png.rf.66f8e59ffdc5c85995625b1c10ddd438.jpg",
+  "labels": [
+   {
+    "original_width": 320,
+    "original_height": 320,
+    "image_rotation": 0,
+    "value": {
+     "x": 74.39797211660253,
+     "y": 43.59949302915069,
+     "width": 6.970849176172221,
+     "height": 21.926489226869553,
+     "rotation": 0,
+     "rectanglelabels": [
+      "pedestrian"
+     ]
+    },
+    "id": "sAAheU2tiU",
+    "from_name": "label",
+    "to_name": "image",
+    "type": "rectanglelabels",
+    "origin": "manual"
+   },
+   {
+    "original_width": 320,
+    "original_height": 320,
+    "image_rotation": 0,
+    "value": {
+     "x": 84.79087452471464,
+     "y": 21.292775665399237,
+     "width": 13.688212927756608,
+     "height": 14.44866920152092,
+     "rotation": 0,
+     "rectanglelabels": [
+      "van"
+     ]
+    },
+    "id": "fAgyabXBgO",
+    "from_name": "label",
+    "to_name": "image",
+    "type": "rectanglelabels",
+    "origin": "manual"
+   },
+   {
+    "original_width": 320,
+    "original_height": 320,
+    "image_rotation": 0,
+    "value": {
+     "x": 92.0152091254753,
+     "y": 32.826362484157166,
+     "width": 4.435994930291525,
+     "height": 8.23827629911279,
+     "rotation": 0,
+     "rectanglelabels": [
+      "cyclist"
+     ]
+    },
+    "id": "_kxOGcPNw0",
+    "from_name": "label",
+    "to_name": "image",
+    "type": "rectanglelabels",
+    "origin": "manual"
+   }
+  ],
+  "predictions": [],
+  "lead_time_s": 93.324
+ },
+ {
+  "filename": "vlcsnap-2023-08-29-13h48m17s671_png.rf.2b52932458699c8f11a4edd477847f0c.jpg",
+  "labels": [
+   {
+    "original_width": 320,
+    "original_height": 320,
+    "image_rotation": 0,
+    "value": {
+     "x": 80.48162230671736,
+     "y": 44.10646387832698,
+     "width": 6.337135614702164,
+     "height": 18.37769328263627,
+     "rotation": 0,
+     "rectanglelabels": [
+      "pedestrian"
+     ]
+    },
+    "id": "weq0VVOsG8",
+    "from_name": "label",
+    "to_name": "image",
+    "type": "rectanglelabels",
+    "origin": "manual"
+   },
+   {
+    "original_width": 320,
+    "original_height": 320,
+    "image_rotation": 0,
+    "value": {
+     "x": 84.9176172370089,
+     "y": 20.532319391634974,
+     "width": 13.434727503168567,
+     "height": 16.60329531051965,
+     "rotation": 0,
+     "rectanglelabels": [
+      "van"
+     ]
+    },
+    "id": "XC5Z2IrSpS",
+    "from_name": "label",
+    "to_name": "image",
+    "type": "rectanglelabels",
+    "origin": "manual"
+   },
+   {
+    "original_width": 320,
+    "original_height": 320,
+    "image_rotation": 0,
+    "value": {
+     "x": 91.88846641318102,
+     "y": 32.95310519645115,
+     "width": 4.6894803548796276,
+     "height": 8.238276299112766,
+     "rotation": 0,
+     "rectanglelabels": [
+      "cyclist"
+     ]
+    },
+    "id": "csB9vza-Oz",
+    "from_name": "label",
+    "to_name": "image",
+    "type": "rectanglelabels",
+    "origin": "manual"
+   }
+  ],
+  "predictions": [],
+  "lead_time_s": 80.42499999999998
+ },
+ {
+  "filename": "vlcsnap-2023-08-29-13h48m23s941_png.rf.0f4edcb4d096e6ecdd40289cdae0fcef.jpg",
+  "labels": [
+   {
+    "original_width": 320,
+    "original_height": 320,
+    "image_rotation": 0,
+    "value": {
+     "x": 90.49429657794661,
+     "y": 44.866920152091225,
+     "width": 5.449936628643815,
+     "height": 17.11026615969583,
+     "rotation": 0,
+     "rectanglelabels": [
+      "pedestrian"
+     ]
+    },
+    "id": "FTqBImB25a",
+    "from_name": "label",
+    "to_name": "image",
+    "type": "rectanglelabels",
+    "origin": "manual"
+   },
+   {
+    "original_width": 320,
+    "original_height": 320,
+    "image_rotation": 0,
+    "value": {
+     "x": 85.29784537389104,
+     "y": 20.278833967046893,
+     "width": 13.18124207858053,
+     "height": 16.73003802281371,
+     "rotation": 0,
+     "rectanglelabels": [
+      "van"
+     ]
+    },
+    "id": "teXvPu1bvP",
+    "from_name": "label",
+    "to_name": "image",
+    "type": "rectanglelabels",
+    "origin": "manual"
+   },
+   {
+    "original_width": 320,
+    "original_height": 320,
+    "image_rotation": 0,
+    "value": {
+     "x": 92.1419518377692,
+     "y": 32.69961977186312,
+     "width": 4.435994930291525,
+     "height": 8.491761723700888,
+     "rotation": 0,
+     "rectanglelabels": [
+      "cyclist"
+     ]
+    },
+    "id": "xGLqKdbHxb",
+    "from_name": "label",
+    "to_name": "image",
+    "type": "rectanglelabels",
+    "origin": "manual"
+   }
+  ],
+  "predictions": [],
+  "lead_time_s": 89.42
+ },
+ {
+  "filename": "vlcsnap-2023-08-29-13h48m29s195_png.rf.d6b1c175f3de82789785d36ef4cccd51.jpg",
+  "labels": [
+   {
+    "original_width": 320,
+    "original_height": 320,
+    "image_rotation": 0,
+    "value": {
+     "x": 94.4233206590621,
+     "y": 44.9936628643853,
+     "width": 4.689480354879592,
+     "height": 14.19518377693283,
+     "rotation": 0,
+     "rectanglelabels": [
+      "pedestrian"
+     ]
+    },
+    "id": "EVU-xcieMh",
+    "from_name": "label",
+    "to_name": "image",
+    "type": "rectanglelabels",
+    "origin": "manual"
+   },
+   {
+    "original_width": 320,
+    "original_height": 320,
+    "image_rotation": 0,
+    "value": {
+     "x": 85.04435994930287,
+     "y": 20.659062103929035,
+     "width": 13.307984790874524,
+     "height": 16.476552598225584,
+     "rotation": 0,
+     "rectanglelabels": [
+      "van"
+     ]
+    },
+    "id": "aLEOmwIARL",
+    "from_name": "label",
+    "to_name": "image",
+    "type": "rectanglelabels",
+    "origin": "manual"
+   },
+   {
+    "original_width": 320,
+    "original_height": 320,
+    "image_rotation": 0,
+    "value": {
+     "x": 92.14195183776933,
+     "y": 32.8263624841571,
+     "width": 4.309252217997439,
+     "height": 7.858048162230641,
+     "rotation": 0,
+     "rectanglelabels": [
+      "cyclist"
+     ]
+    },
+    "id": "ZZwY8V9oVA",
+    "from_name": "label",
+    "to_name": "image",
+    "type": "rectanglelabels",
+    "origin": "manual"
+   }
+  ],
+  "predictions": [],
+  "lead_time_s": 77.138
+ },
+ {
+  "filename": "vlcsnap-2023-08-29-13h48m51s033_png.rf.4c2cc400ebc70890867388f774d7aa33.jpg",
+  "labels": [
+   {
+    "original_width": 320,
+    "original_height": 320,
+    "image_rotation": 0,
+    "value": {
+     "x": 19.898605830164776,
+     "y": 37.135614702154626,
+     "width": 11.660329531051964,
+     "height": 10.39290240811153,
+     "rotation": 0,
+     "rectanglelabels": [
+      "pedestrian"
+     ]
+    },
+    "id": "sWVhD5zaqn",
+    "from_name": "label",
+    "to_name": "image",
+    "type": "rectanglelabels",
+    "origin": "manual"
+   }
+  ],
+  "predictions": [],
+  "lead_time_s": 17.706
+ },
+ {
+  "filename": "vlcsnap-2023-08-29-13h48m58s801_png.rf.9de7d827eb54281990a6790b7355ac9e.jpg",
+  "labels": [
+   {
+    "original_width": 320,
+    "original_height": 320,
+    "image_rotation": 0,
+    "value": {
+     "x": 32.44613434727503,
+     "y": 5.069708491761723,
+     "width": 10.139416983523446,
+     "height": 12.420785804816225,
+     "rotation": 0,
+     "rectanglelabels": [
+      "pedestrian"
+     ]
+    },
+    "id": "gxJZtHC9lv",
+    "from_name": "label",
+    "to_name": "image",
+    "type": "rectanglelabels",
+    "origin": "manual"
+   }
+  ],
+  "predictions": [],
+  "lead_time_s": 35.798
+ },
+ {
+  "filename": "vlcsnap-2023-08-29-13h49m07s259_png.rf.733cf74e50f59e559c27da5bd1824008.jpg",
+  "labels": [
+   {
+    "original_width": 320,
+    "original_height": 320,
+    "image_rotation": 0,
+    "value": {
+     "x": 35.99493029150824,
+     "y": 2.027883396704689,
+     "width": 8.871989860583012,
+     "height": 9.632446134347267,
+     "rotation": 0,
+     "rectanglelabels": [
+      "pedestrian"
+     ]
+    },
+    "id": "xh6ihHGvLh",
+    "from_name": "label",
+    "to_name": "image",
+    "type": "rectanglelabels",
+    "origin": "manual"
+   }
+  ],
+  "predictions": [],
+  "lead_time_s": 35.442
+ },
+ {
+  "filename": "vlcsnap-2023-08-29-14h24m51s596_png.rf.013f6b06c12c195f37c74e810707c95e.jpg",
+  "labels": [
+   {
+    "original_width": 320,
+    "original_height": 320,
+    "image_rotation": 0,
+    "value": {
+     "x": 5.0697084917617286,
+     "y": 35.74144486692015,
+     "width": 7.858048162230675,
+     "height": 7.351077313054512,
+     "rotation": 0,
+     "rectanglelabels": [
+      "pedestrian"
+     ]
+    },
+    "id": "kBtZ1UXdAe",
+    "from_name": "label",
+    "to_name": "image",
+    "type": "rectanglelabels",
+    "origin": "manual"
+   }
+  ],
+  "predictions": [],
+  "lead_time_s": 19.921
+ },
+ {
+  "filename": "vlcsnap-2023-08-29-14h25m10s458_png.rf.a283685e352410d306c726cd2bfe20f0.jpg",
+  "labels": [
+   {
+    "original_width": 320,
+    "original_height": 320,
+    "image_rotation": 0,
+    "value": {
+     "x": 23.95437262357414,
+     "y": 3.168567807351077,
+     "width": 10.139416983523446,
+     "height": 11.026615969581748,
+     "rotation": 0,
+     "rectanglelabels": [
+      "pedestrian"
+     ]
+    },
+    "id": "3S-5jBS0Xi",
+    "from_name": "label",
+    "to_name": "image",
+    "type": "rectanglelabels",
+    "origin": "manual"
+   }
+  ],
+  "predictions": [],
+  "lead_time_s": 16.088
+ },
+ {
+  "filename": "vlcsnap-2023-08-29-14h25m40s622_png.rf.553a144e97c819e8f7a89c9c685ce2b8.jpg",
+  "labels": [
+   {
+    "original_width": 320,
+    "original_height": 320,
+    "image_rotation": 0,
+    "value": {
+     "x": 1.1406844106463863,
+     "y": 44.993662864385264,
+     "width": 4.562737642585552,
+     "height": 17.870722433460113,
+     "rotation": 0,
+     "rectanglelabels": [
+      "pedestrian"
+     ]
+    },
+    "id": "cvClwCu_bl",
+    "from_name": "label",
+    "to_name": "image",
+    "type": "rectanglelabels",
+    "origin": "manual"
+   },
+   {
+    "original_width": 320,
+    "original_height": 320,
+    "image_rotation": 0,
+    "value": {
+     "x": 92.01520912547532,
+     "y": 32.826362484157094,
+     "width": 4.435994930291531,
+     "height": 8.365019011406815,
+     "rotation": 0,
+     "rectanglelabels": [
+      "cyclist"
+     ]
+    },
+    "id": "ylotidyAkS",
+    "from_name": "label",
+    "to_name": "image",
+    "type": "rectanglelabels",
+    "origin": "manual"
+   },
+   {
+    "original_width": 320,
+    "original_height": 320,
+    "image_rotation": 0,
+    "value": {
+     "x": 85.17110266159695,
+     "y": 20.40557667934092,
+     "width": 13.307984790874459,
+     "height": 16.60329531051965,
+     "rotation": 0,
+     "rectanglelabels": [
+      "van"
+     ]
+    },
+    "id": "ceP1kRPQOv",
+    "from_name": "label",
+    "to_name": "image",
+    "type": "rectanglelabels",
+    "origin": "manual"
+   }
+  ],
+  "predictions": [],
+  "lead_time_s": 124.497
+ },
+ {
+  "filename": "vlcsnap-2023-08-29-14h25m44s940_png.rf.8b6edfac9a3ee1344df24151a6a1947f.jpg",
+  "labels": [
+   {
+    "original_width": 320,
+    "original_height": 320,
+    "image_rotation": 0,
+    "value": {
+     "x": 4.309252217997467,
+     "y": 44.486692015209194,
+     "width": 5.323193916349799,
+     "height": 19.011406844106453,
+     "rotation": 0,
+     "rectanglelabels": [
+      "pedestrian"
+     ]
+    },
+    "id": "mMlcIc7rgn",
+    "from_name": "label",
+    "to_name": "image",
+    "type": "rectanglelabels",
+    "origin": "manual"
+   },
+   {
+    "original_width": 320,
+    "original_height": 320,
+    "image_rotation": 0,
+    "value": {
+     "x": 92.01520912547524,
+     "y": 32.826362484157066,
+     "width": 4.309252217997529,
+     "height": 7.858048162230648,
+     "rotation": 0,
+     "rectanglelabels": [
+      "cyclist"
+     ]
+    },
+    "id": "8zYJ6_TeXX",
+    "from_name": "label",
+    "to_name": "image",
+    "type": "rectanglelabels",
+    "origin": "manual"
+   },
+   {
+    "original_width": 320,
+    "original_height": 320,
+    "image_rotation": 0,
+    "value": {
+     "x": 84.9176172370087,
+     "y": 20.659062103929006,
+     "width": 13.434727503168537,
+     "height": 16.476552598225602,
+     "rotation": 0,
+     "rectanglelabels": [
+      "van"
+     ]
+    },
+    "id": "chlkSRdpHv",
+    "from_name": "label",
+    "to_name": "image",
+    "type": "rectanglelabels",
+    "origin": "manual"
+   }
+  ],
+  "predictions": [],
+  "lead_time_s": 101.423
+ },
+ {
+  "filename": "vlcsnap-2023-08-29-14h25m49s015_png.rf.12b009e8997461fa8682b28f3a96afaa.jpg",
+  "labels": [
+   {
+    "original_width": 320,
+    "original_height": 320,
+    "image_rotation": 0,
+    "value": {
+     "x": 12.040557667934095,
+     "y": 43.85297845373887,
+     "width": 4.18250950570342,
+     "height": 19.898605830164747,
+     "rotation": 0,
+     "rectanglelabels": [
+      "pedestrian"
+     ]
+    },
+    "id": "OnWFgH5LtV",
+    "from_name": "label",
+    "to_name": "image",
+    "type": "rectanglelabels",
+    "origin": "manual"
+   },
+   {
+    "original_width": 320,
+    "original_height": 320,
+    "image_rotation": 0,
+    "value": {
+     "x": 91.88846641318125,
+     "y": 32.699619771863084,
+     "width": 4.689480354879576,
+     "height": 8.49176172370088,
+     "rotation": 0,
+     "rectanglelabels": [
+      "cyclist"
+     ]
+    },
+    "id": "_hhJczNX4H",
+    "from_name": "label",
+    "to_name": "image",
+    "type": "rectanglelabels",
+    "origin": "manual"
+   }
+  ],
+  "predictions": [],
+  "lead_time_s": 137.465
+ },
+ {
+  "filename": "vlcsnap-2023-08-29-14h25m54s599_png.rf.cf54f7cf6f15683ad27ba6fd6e1f8892.jpg",
+  "labels": [
+   {
+    "original_width": 320,
+    "original_height": 320,
+    "image_rotation": 0,
+    "value": {
+     "x": 43.72623574144487,
+     "y": 42.83903675538655,
+     "width": 7.604562737642582,
+     "height": 23.57414448669203,
+     "rotation": 0,
+     "rectanglelabels": [
+      "pedestrian"
+     ]
+    },
+    "id": "xv2Tm2H82y",
+    "from_name": "label",
+    "to_name": "image",
+    "type": "rectanglelabels",
+    "origin": "manual"
+   },
+   {
+    "original_width": 320,
+    "original_height": 320,
+    "image_rotation": 0,
+    "value": {
+     "x": 92.14195183776933,
+     "y": 33.46007604562736,
+     "width": 4.055766793409376,
+     "height": 7.8580481622306895,
+     "rotation": 0,
+     "rectanglelabels": [
+      "cyclist"
+     ]
+    },
+    "id": "6kBO5TtqHH",
+    "from_name": "label",
+    "to_name": "image",
+    "type": "rectanglelabels",
+    "origin": "manual"
+   },
+   {
+    "original_width": 320,
+    "original_height": 320,
+    "image_rotation": 0,
+    "value": {
+     "x": 84.91761723700867,
+     "y": 20.278833967046893,
+     "width": 13.688212927756634,
+     "height": 16.856780735107733,
+     "rotation": 0,
+     "rectanglelabels": [
+      "van"
+     ]
+    },
+    "id": "OP1EurGb_N",
+    "from_name": "label",
+    "to_name": "image",
+    "type": "rectanglelabels",
+    "origin": "manual"
+   }
+  ],
+  "predictions": [],
+  "lead_time_s": 89.87599999999999
+ },
+ {
+  "filename": "vlcsnap-2023-08-29-14h25m57s386_png.rf.2fe0f83f382e6eea34cb26a14e6cc851.jpg",
+  "labels": [
+   {
+    "original_width": 320,
+    "original_height": 320,
+    "image_rotation": 0,
+    "value": {
+     "x": 54.24588086185045,
+     "y": 43.09252217997463,
+     "width": 7.47782002534855,
+     "height": 22.433460076045613,
+     "rotation": 0,
+     "rectanglelabels": [
+      "pedestrian"
+     ]
+    },
+    "id": "wwfJ-j5wsd",
+    "from_name": "label",
+    "to_name": "image",
+    "type": "rectanglelabels",
+    "origin": "manual"
+   },
+   {
+    "original_width": 320,
+    "original_height": 320,
+    "image_rotation": 0,
+    "value": {
+     "x": 91.88846641318122,
+     "y": 33.3333333333333,
+     "width": 4.689480354879589,
+     "height": 7.85804816223071,
+     "rotation": 0,
+     "rectanglelabels": [
+      "cyclist"
+     ]
+    },
+    "id": "E7De_P2c5b",
+    "from_name": "label",
+    "to_name": "image",
+    "type": "rectanglelabels",
+    "origin": "manual"
+   },
+   {
+    "original_width": 320,
+    "original_height": 320,
+    "image_rotation": 0,
+    "value": {
+     "x": 85.29784537389095,
+     "y": 20.53231939163495,
+     "width": 13.054499366286414,
+     "height": 16.22306717363752,
+     "rotation": 0,
+     "rectanglelabels": [
+      "van"
+     ]
+    },
+    "id": "RSpEYZ6qWd",
+    "from_name": "label",
+    "to_name": "image",
+    "type": "rectanglelabels",
+    "origin": "manual"
+   }
+  ],
+  "predictions": [],
+  "lead_time_s": 130.965
+ },
+ {
+  "filename": "vlcsnap-2023-08-29-14h26m00s259_png.rf.70bd2f118df8be7e7a3d8485cb994e24.jpg",
+  "labels": [
+   {
+    "original_width": 320,
+    "original_height": 320,
+    "image_rotation": 0,
+    "value": {
+     "x": 64.38529784537397,
+     "y": 43.34600760456267,
+     "width": 7.351077313054516,
+     "height": 21.926489226869496,
+     "rotation": 0,
+     "rectanglelabels": [
+      "pedestrian"
+     ]
+    },
+    "id": "DRQWPIOODx",
+    "from_name": "label",
+    "to_name": "image",
+    "type": "rectanglelabels",
+    "origin": "manual"
+   },
+   {
+    "original_width": 320,
+    "original_height": 320,
+    "image_rotation": 0,
+    "value": {
+     "x": 92.26869455006337,
+     "y": 33.3333333333333,
+     "width": 4.309252217997448,
+     "height": 7.224334600760458,
+     "rotation": 0,
+     "rectanglelabels": [
+      "cyclist"
+     ]
+    },
+    "id": "cxeXO4TTtV",
+    "from_name": "label",
+    "to_name": "image",
+    "type": "rectanglelabels",
+    "origin": "manual"
+   },
+   {
+    "original_width": 320,
+    "original_height": 320,
+    "image_rotation": 0,
+    "value": {
+     "x": 85.29784537389101,
+     "y": 20.405576679340935,
+     "width": 13.054499366286413,
+     "height": 16.60329531051965,
+     "rotation": 0,
+     "rectanglelabels": [
+      "van"
+     ]
+    },
+    "id": "azYm66W3SJ",
+    "from_name": "label",
+    "to_name": "image",
+    "type": "rectanglelabels",
+    "origin": "manual"
+   }
+  ],
+  "predictions": [],
+  "lead_time_s": 81.805
+ },
+ {
+  "filename": "vlcsnap-2023-08-29-14h26m02s946_png.rf.f927283155e50942be150d719ebefd55.jpg",
+  "labels": [
+   {
+    "original_width": 320,
+    "original_height": 320,
+    "image_rotation": 0,
+    "value": {
+     "x": 73.00380228136878,
+     "y": 43.72623574144488,
+     "width": 6.210392902408096,
+     "height": 20.53231939163497,
+     "rotation": 0,
+     "rectanglelabels": [
+      "pedestrian"
+     ]
+    },
+    "id": "4FveXWhKJ3",
+    "from_name": "label",
+    "to_name": "image",
+    "type": "rectanglelabels",
+    "origin": "manual"
+   },
+   {
+    "original_width": 320,
+    "original_height": 320,
+    "image_rotation": 0,
+    "value": {
+     "x": 92.0152091254753,
+     "y": 33.33333333333333,
+     "width": 4.435994930291512,
+     "height": 7.477820025348543,
+     "rotation": 0,
+     "rectanglelabels": [
+      "cyclist"
+     ]
+    },
+    "id": "zXl6tlilL2",
+    "from_name": "label",
+    "to_name": "image",
+    "type": "rectanglelabels",
+    "origin": "manual"
+   },
+   {
+    "original_width": 320,
+    "original_height": 320,
+    "image_rotation": 0,
+    "value": {
+     "x": 85.29784537389091,
+     "y": 20.2788339670469,
+     "width": 13.181242078580524,
+     "height": 16.730038022813684,
+     "rotation": 0,
+     "rectanglelabels": [
+      "van"
+     ]
+    },
+    "id": "Zukl1eNJKU",
+    "from_name": "label",
+    "to_name": "image",
+    "type": "rectanglelabels",
+    "origin": "manual"
+   }
+  ],
+  "predictions": [],
+  "lead_time_s": 111.306
+ },
+ {
+  "filename": "vlcsnap-2023-08-29-14h26m06s263_png.rf.6c0ff1dfae29dfe7cb62ea98565760cd.jpg",
+  "labels": [
+   {
+    "original_width": 320,
+    "original_height": 320,
+    "image_rotation": 0,
+    "value": {
+     "x": 80.35487959442328,
+     "y": 44.23320659062105,
+     "width": 6.590621039290219,
+     "height": 18.63117870722434,
+     "rotation": 0,
+     "rectanglelabels": [
+      "pedestrian"
+     ]
+    },
+    "id": "a4Ic8mO2Xp",
+    "from_name": "label",
+    "to_name": "image",
+    "type": "rectanglelabels",
+    "origin": "manual"
+   },
+   {
+    "original_width": 320,
+    "original_height": 320,
+    "image_rotation": 0,
+    "value": {
+     "x": 92.01520912547528,
+     "y": 33.33333333333333,
+     "width": 4.435994930291514,
+     "height": 7.351077313054503,
+     "rotation": 0,
+     "rectanglelabels": [
+      "cyclist"
+     ]
+    },
+    "id": "E1MWGsAPwA",
+    "from_name": "label",
+    "to_name": "image",
+    "type": "rectanglelabels",
+    "origin": "manual"
+   },
+   {
+    "original_width": 320,
+    "original_height": 320,
+    "image_rotation": 0,
+    "value": {
+     "x": 85.297845373891,
+     "y": 20.0253485424588,
+     "width": 12.927756653992386,
+     "height": 16.983523447401783,
+     "rotation": 0,
+     "rectanglelabels": [
+      "van"
+     ]
+    },
+    "id": "ZyrmrD-C-x",
+    "from_name": "label",
+    "to_name": "image",
+    "type": "rectanglelabels",
+    "origin": "manual"
+   }
+  ],
+  "predictions": [],
+  "lead_time_s": 147.196
+ },
+ {
+  "filename": "vlcsnap-2023-08-29-14h26m08s990_png.rf.604dfcfb1d171cc53daf57de8e8a5ef4.jpg",
+  "labels": [
+   {
+    "original_width": 320,
+    "original_height": 320,
+    "image_rotation": 0,
+    "value": {
+     "x": 86.31178707224335,
+     "y": 44.740177439797186,
+     "width": 5.069708491761692,
+     "height": 17.490494296577957,
+     "rotation": 0,
+     "rectanglelabels": [
+      "pedestrian"
+     ]
+    },
+    "id": "5N6Rfh9QRd",
+    "from_name": "label",
+    "to_name": "image",
+    "type": "rectanglelabels",
+    "origin": "manual"
+   },
+   {
+    "original_width": 320,
+    "original_height": 320,
+    "image_rotation": 0,
+    "value": {
+     "x": 91.88846641318128,
+     "y": 33.46007604562737,
+     "width": 4.689480354879589,
+     "height": 7.731305449936637,
+     "rotation": 0,
+     "rectanglelabels": [
+      "cyclist"
+     ]
+    },
+    "id": "az5TetYoXn",
+    "from_name": "label",
+    "to_name": "image",
+    "type": "rectanglelabels",
+    "origin": "manual"
+   },
+   {
+    "original_width": 320,
+    "original_height": 320,
+    "image_rotation": 0,
+    "value": {
+     "x": 85.29784537389101,
+     "y": 20.912547528517113,
+     "width": 13.054499366286436,
+     "height": 16.223067173637514,
+     "rotation": 0,
+     "rectanglelabels": [
+      "van"
+     ]
+    },
+    "id": "wBW7_ye25E",
+    "from_name": "label",
+    "to_name": "image",
+    "type": "rectanglelabels",
+    "origin": "manual"
+   }
+  ],
+  "predictions": [],
+  "lead_time_s": 93.094
+ },
+ {
+  "filename": "vlcsnap-2023-08-29-14h26m12s045_png.rf.fe25e92c8fc4584ca3dfe202c07be57e.jpg",
+  "labels": [
+   {
+    "original_width": 320,
+    "original_height": 320,
+    "image_rotation": 0,
+    "value": {
+     "x": 91.12801013941704,
+     "y": 44.866920152091176,
+     "width": 5.3231939163497675,
+     "height": 16.09632446134346,
+     "rotation": 0,
+     "rectanglelabels": [
+      "pedestrian"
+     ]
+    },
+    "id": "RZlahtQbUT",
+    "from_name": "label",
+    "to_name": "image",
+    "type": "rectanglelabels",
+    "origin": "manual"
+   },
+   {
+    "original_width": 320,
+    "original_height": 320,
+    "image_rotation": 0,
+    "value": {
+     "x": 92.01520912547528,
+     "y": 33.33333333333333,
+     "width": 4.309252217997468,
+     "height": 7.8580481622306735,
+     "rotation": 0,
+     "rectanglelabels": [
+      "cyclist"
+     ]
+    },
+    "id": "SWCWCfxFWZ",
+    "from_name": "label",
+    "to_name": "image",
+    "type": "rectanglelabels",
+    "origin": "manual"
+   },
+   {
+    "original_width": 320,
+    "original_height": 320,
+    "image_rotation": 0,
+    "value": {
+     "x": 85.17110266159695,
+     "y": 19.771863117870723,
+     "width": 13.181242078580476,
+     "height": 17.490494296577936,
+     "rotation": 0,
+     "rectanglelabels": [
+      "van"
+     ]
+    },
+    "id": "FvzOCAXN6z",
+    "from_name": "label",
+    "to_name": "image",
+    "type": "rectanglelabels",
+    "origin": "manual"
+   }
+  ],
+  "predictions": [],
+  "lead_time_s": 130.286
+ },
+ {
+  "filename": "vlcsnap-2023-08-29-14h26m17s870_png.rf.18ebd7ebff7ee3ac4e4c54581c055c37.jpg",
+  "labels": [
+   {
+    "original_width": 320,
+    "original_height": 320,
+    "image_rotation": 0,
+    "value": {
+     "x": 96.07097591888464,
+     "y": 45.12040557667937,
+     "width": 3.929024081115328,
+     "height": 13.307984790874505,
+     "rotation": 0,
+     "rectanglelabels": [
+      "pedestrian"
+     ]
+    },
+    "id": "2MfBU5vrvX",
+    "from_name": "label",
+    "to_name": "image",
+    "type": "rectanglelabels",
+    "origin": "manual"
+   },
+   {
+    "original_width": 320,
+    "original_height": 320,
+    "image_rotation": 0,
+    "value": {
+     "x": 92.14195183776924,
+     "y": 33.460076045627325,
+     "width": 4.435994930291554,
+     "height": 7.731305449936611,
+     "rotation": 0,
+     "rectanglelabels": [
+      "cyclist"
+     ]
+    },
+    "id": "GX3m2EsU98",
+    "from_name": "label",
+    "to_name": "image",
+    "type": "rectanglelabels",
+    "origin": "manual"
+   },
+   {
+    "original_width": 320,
+    "original_height": 320,
+    "image_rotation": 0,
+    "value": {
+     "x": 85.04435994930289,
+     "y": 20.15209125475285,
+     "width": 13.18124207858056,
+     "height": 16.856780735107733,
+     "rotation": 0,
+     "rectanglelabels": [
+      "van"
+     ]
+    },
+    "id": "yk-bWMGa8_",
+    "from_name": "label",
+    "to_name": "image",
+    "type": "rectanglelabels",
+    "origin": "manual"
+   }
+  ],
+  "predictions": [],
+  "lead_time_s": 80.375
+ },
+ {
+  "filename": "vlcsnap-2023-08-29-14h26m34s296_png.rf.8f6ab1242ea0610e71808dbe4e710c87.jpg",
+  "labels": [
+   {
+    "original_width": 320,
+    "original_height": 320,
+    "image_rotation": 0,
+    "value": {
+     "x": 21.926489226869453,
+     "y": 31.05196451204057,
+     "width": 11.660329531051982,
+     "height": 12.420785804816184,
+     "rotation": 0,
+     "rectanglelabels": [
+      "pedestrian"
+     ]
+    },
+    "id": "GhAqP_PgDi",
+    "from_name": "label",
+    "to_name": "image",
+    "type": "rectanglelabels",
+    "origin": "manual"
+   }
+  ],
+  "predictions": [],
+  "lead_time_s": 20.338
+ },
+ {
+  "filename": "vlcsnap-2023-08-29-14h26m36s948_png.rf.593a9c9c95b000024f5ec85a37467e3d.jpg",
+  "labels": [
+   {
+    "original_width": 320,
+    "original_height": 320,
+    "image_rotation": 0,
+    "value": {
+     "x": 24.588086185044368,
+     "y": 23.193916349809886,
+     "width": 11.406844106463886,
+     "height": 11.153358681875762,
+     "rotation": 0,
+     "rectanglelabels": [
+      "pedestrian"
+     ]
+    },
+    "id": "8Louq-t01i",
+    "from_name": "label",
+    "to_name": "image",
+    "type": "rectanglelabels",
+    "origin": "manual"
+   }
+  ],
+  "predictions": [],
+  "lead_time_s": 28.26
+ },
+ {
+  "filename": "vlcsnap-2023-08-29-14h26m46s732_png.rf.2b3bc9e0c75e05d1da1466c769ce0521.jpg",
+  "labels": [
+   {
+    "original_width": 320,
+    "original_height": 320,
+    "image_rotation": 0,
+    "value": {
+     "x": 34.727503168567765,
+     "y": 1.9011406844106464,
+     "width": 9.505703422053264,
+     "height": 11.026615969581743,
+     "rotation": 0,
+     "rectanglelabels": [
+      "pedestrian"
+     ]
+    },
+    "id": "eiEsdyXLNb",
+    "from_name": "label",
+    "to_name": "image",
+    "type": "rectanglelabels",
+    "origin": "manual"
+   }
+  ],
+  "predictions": [],
+  "lead_time_s": 31.451
+ },
+ {
+  "filename": "vlcsnap-2023-08-29-14h27m16s029_png.rf.486589510241f5f5973f97992912e490.jpg",
+  "labels": [
+   {
+    "original_width": 320,
+    "original_height": 320,
+    "image_rotation": 0,
+    "value": {
+     "x": 7.097591888466412,
+     "y": 32.192648922686914,
+     "width": 7.604562737642582,
+     "height": 7.351077313054488,
+     "rotation": 0,
+     "rectanglelabels": [
+      "pedestrian"
+     ]
+    },
+    "id": "C1_vq5CXvz",
+    "from_name": "label",
+    "to_name": "image",
+    "type": "rectanglelabels",
+    "origin": "manual"
+   }
+  ],
+  "predictions": [],
+  "lead_time_s": 20.516
+ },
+ {
+  "filename": "vlcsnap-2023-08-29-14h27m23s472_png.rf.54f8f8869a5513804d2e6ef07a482384.jpg",
+  "labels": [
+   {
+    "original_width": 320,
+    "original_height": 320,
+    "image_rotation": 0,
+    "value": {
+     "x": 16.856780735107723,
+     "y": 13.181242078580487,
+     "width": 9.759188846641319,
+     "height": 10.519645120405585,
+     "rotation": 0,
+     "rectanglelabels": [
+      "pedestrian"
+     ]
+    },
+    "id": "9rWsAfe0pU",
+    "from_name": "label",
+    "to_name": "image",
+    "type": "rectanglelabels",
+    "origin": "manual"
+   }
+  ],
+  "predictions": [],
+  "lead_time_s": 21.865
+ },
+ {
+  "filename": "vlcsnap-2023-08-29-14h27m46s061_png.rf.16a3fc3fd3e22930c7c35c43829bf624.jpg",
+  "labels": [
+   {
+    "original_width": 320,
+    "original_height": 320,
+    "image_rotation": 0,
+    "value": {
+     "x": 1.520912547528517,
+     "y": 44.9936628643853,
+     "width": 4.816223067173637,
+     "height": 18.124207858048145,
+     "rotation": 0,
+     "rectanglelabels": [
+      "pedestrian"
+     ]
+    },
+    "id": "8P5ETjM2un",
+    "from_name": "label",
+    "to_name": "image",
+    "type": "rectanglelabels",
+    "origin": "manual"
+   },
+   {
+    "original_width": 320,
+    "original_height": 320,
+    "image_rotation": 0,
+    "value": {
+     "x": 91.88846641318125,
+     "y": 33.33333333333333,
+     "width": 4.689480354879592,
+     "height": 7.7313054499366345,
+     "rotation": 0,
+     "rectanglelabels": [
+      "cyclist"
+     ]
+    },
+    "id": "bayZyX_aiu",
+    "from_name": "label",
+    "to_name": "image",
+    "type": "rectanglelabels",
+    "origin": "manual"
+   },
+   {
+    "original_width": 320,
+    "original_height": 320,
+    "image_rotation": 0,
+    "value": {
+     "x": 85.42458808618507,
+     "y": 20.152091254752843,
+     "width": 12.92775665399239,
+     "height": 16.476552598225606,
+     "rotation": 0,
+     "rectanglelabels": [
+      "van"
+     ]
+    },
+    "id": "lrSCFY-D7J",
+    "from_name": "label",
+    "to_name": "image",
+    "type": "rectanglelabels",
+    "origin": "manual"
+   }
+  ],
+  "predictions": [],
+  "lead_time_s": 70.66000000000001
+ },
+ {
+  "filename": "vlcsnap-2023-08-29-14h27m48s381_png.rf.78217c9ba07c32ae02c5722f6a970d52.jpg",
+  "labels": [
+   {
+    "original_width": 320,
+    "original_height": 320,
+    "image_rotation": 0,
+    "value": {
+     "x": 5.576679340937895,
+     "y": 44.35994930291508,
+     "width": 4.942965779467681,
+     "height": 19.64512040557666,
+     "rotation": 0,
+     "rectanglelabels": [
+      "pedestrian"
+     ]
+    },
+    "id": "lcIkFu4AjJ",
+    "from_name": "label",
+    "to_name": "image",
+    "type": "rectanglelabels",
+    "origin": "manual"
+   },
+   {
+    "original_width": 320,
+    "original_height": 320,
+    "image_rotation": 0,
+    "value": {
+     "x": 92.14195183776933,
+     "y": 33.460076045627375,
+     "width": 4.4359949302914945,
+     "height": 7.604562737642582,
+     "rotation": 0,
+     "rectanglelabels": [
+      "cyclist"
+     ]
+    },
+    "id": "SKFsLlF_JY",
+    "from_name": "label",
+    "to_name": "image",
+    "type": "rectanglelabels",
+    "origin": "manual"
+   },
+   {
+    "original_width": 320,
+    "original_height": 320,
+    "image_rotation": 0,
+    "value": {
+     "x": 85.2978453738909,
+     "y": 20.278833967046914,
+     "width": 13.054499366286562,
+     "height": 16.730038022813634,
+     "rotation": 0,
+     "rectanglelabels": [
+      "van"
+     ]
+    },
+    "id": "UrSR90bORT",
+    "from_name": "label",
+    "to_name": "image",
+    "type": "rectanglelabels",
+    "origin": "manual"
+   }
+  ],
+  "predictions": [],
+  "lead_time_s": 87.431
+ },
+ {
+  "filename": "vlcsnap-2023-08-29-14h27m51s289_png.rf.f7590b69cefbbf0dd5de52d3bac7053a.jpg",
+  "labels": [
+   {
+    "original_width": 320,
+    "original_height": 320,
+    "image_rotation": 0,
+    "value": {
+     "x": 9.759188846641301,
+     "y": 43.97972116603294,
+     "width": 4.3092522179974635,
+     "height": 19.77186311787066,
+     "rotation": 0,
+     "rectanglelabels": [
+      "pedestrian"
+     ]
+    },
+    "id": "9gzlOw7G6D",
+    "from_name": "label",
+    "to_name": "image",
+    "type": "rectanglelabels",
+    "origin": "manual"
+   },
+   {
+    "original_width": 320,
+    "original_height": 320,
+    "image_rotation": 0,
+    "value": {
+     "x": 92.39543726235733,
+     "y": 33.33333333333333,
+     "width": 3.929024081115321,
+     "height": 8.111533586818762,
+     "rotation": 0,
+     "rectanglelabels": [
+      "cyclist"
+     ]
+    },
+    "id": "284EAgJGjT",
+    "from_name": "label",
+    "to_name": "image",
+    "type": "rectanglelabels",
+    "origin": "manual"
+   },
+   {
+    "original_width": 320,
+    "original_height": 320,
+    "image_rotation": 0,
+    "value": {
+     "x": 85.29784537389092,
+     "y": 20.025348542458786,
+     "width": 13.1812420785805,
+     "height": 17.237008871989886,
+     "rotation": 0,
+     "rectanglelabels": [
+      "van"
+     ]
+    },
+    "id": "eg6FoAXc11",
+    "from_name": "label",
+    "to_name": "image",
+    "type": "rectanglelabels",
+    "origin": "manual"
+   }
+  ],
+  "predictions": [],
+  "lead_time_s": 75.824
+ },
+ {
+  "filename": "vlcsnap-2023-08-29-14h27m57s170_png.rf.f933a2aa634bb9e8ac4d467e1e53fbe3.jpg",
+  "labels": [
+   {
+    "original_width": 320,
+    "original_height": 320,
+    "image_rotation": 0,
+    "value": {
+     "x": 45.627376425855516,
+     "y": 42.458808618504435,
+     "width": 6.844106463878326,
+     "height": 23.32065906210393,
+     "rotation": 0,
+     "rectanglelabels": [
+      "pedestrian"
+     ]
+    },
+    "id": "OJnGmdy-LR",
+    "from_name": "label",
+    "to_name": "image",
+    "type": "rectanglelabels",
+    "origin": "manual"
+   },
+   {
+    "original_width": 320,
+    "original_height": 320,
+    "image_rotation": 0,
+    "value": {
+     "x": 92.14195183776933,
+     "y": 33.33333333333329,
+     "width": 4.3092522179974235,
+     "height": 7.731305449936634,
+     "rotation": 0,
+     "rectanglelabels": [
+      "cyclist"
+     ]
+    },
+    "id": "kbj-BLz4uS",
+    "from_name": "label",
+    "to_name": "image",
+    "type": "rectanglelabels",
+    "origin": "manual"
+   },
+   {
+    "original_width": 320,
+    "original_height": 320,
+    "image_rotation": 0,
+    "value": {
+     "x": 85.297845373891,
+     "y": 20.025348542458808,
+     "width": 12.92775665399244,
+     "height": 16.730038022813687,
+     "rotation": 0,
+     "rectanglelabels": [
+      "van"
+     ]
+    },
+    "id": "YEFfWk85ig",
+    "from_name": "label",
+    "to_name": "image",
+    "type": "rectanglelabels",
+    "origin": "manual"
+   }
+  ],
+  "predictions": [],
+  "lead_time_s": 57.56400000000001
+ },
+ {
+  "filename": "vlcsnap-2023-08-29-14h27m59s758_png.rf.95279981121e9915b74df948f2154df6.jpg",
+  "labels": [
+   {
+    "original_width": 320,
+    "original_height": 320,
+    "image_rotation": 0,
+    "value": {
+     "x": 54.37262357414448,
+     "y": 42.839036755386566,
+     "width": 5.956907477820028,
+     "height": 22.306717363751595,
+     "rotation": 0,
+     "rectanglelabels": [
+      "pedestrian"
+     ]
+    },
+    "id": "hibvU4oF5L",
+    "from_name": "label",
+    "to_name": "image",
+    "type": "rectanglelabels",
+    "origin": "manual"
+   },
+   {
+    "original_width": 320,
+    "original_height": 320,
+    "image_rotation": 0,
+    "value": {
+     "x": 92.01520912547527,
+     "y": 33.460076045627375,
+     "width": 4.562737642585627,
+     "height": 7.731305449936639,
+     "rotation": 0,
+     "rectanglelabels": [
+      "cyclist"
+     ]
+    },
+    "id": "rUYWWZ3n1g",
+    "from_name": "label",
+    "to_name": "image",
+    "type": "rectanglelabels",
+    "origin": "manual"
+   },
+   {
+    "original_width": 320,
+    "original_height": 320,
+    "image_rotation": 0,
+    "value": {
+     "x": 85.297845373891,
+     "y": 19.51837769328263,
+     "width": 12.801013941698395,
+     "height": 17.49049429657793,
+     "rotation": 0,
+     "rectanglelabels": [
+      "van"
+     ]
+    },
+    "id": "bwPRzTvhQ1",
+    "from_name": "label",
+    "to_name": "image",
+    "type": "rectanglelabels",
+    "origin": "manual"
+   }
+  ],
+  "predictions": [],
+  "lead_time_s": 59.948
+ },
+ {
+  "filename": "vlcsnap-2023-08-29-14h28m05s704_png.rf.44ef285e4ee4abddb5ba5ace42143026.jpg",
+  "labels": [
+   {
+    "original_width": 320,
+    "original_height": 320,
+    "image_rotation": 0,
+    "value": {
+     "x": 70.21546261089982,
+     "y": 43.346007604562736,
+     "width": 7.097591888466407,
+     "height": 20.152091254752854,
+     "rotation": 0,
+     "rectanglelabels": [
+      "pedestrian"
+     ]
+    },
+    "id": "dDRrDV0ycw",
+    "from_name": "label",
+    "to_name": "image",
+    "type": "rectanglelabels",
+    "origin": "manual"
+   },
+   {
+    "original_width": 320,
+    "original_height": 320,
+    "image_rotation": 0,
+    "value": {
+     "x": 91.88846641318125,
+     "y": 33.46007604562738,
+     "width": 4.56273764258555,
+     "height": 7.477820025348553,
+     "rotation": 0,
+     "rectanglelabels": [
+      "cyclist"
+     ]
+    },
+    "id": "XQl2EaFLmD",
+    "from_name": "label",
+    "to_name": "image",
+    "type": "rectanglelabels",
+    "origin": "manual"
+   },
+   {
+    "original_width": 320,
+    "original_height": 320,
+    "image_rotation": 0,
+    "value": {
+     "x": 85.42458808618508,
+     "y": 19.771863117870723,
+     "width": 12.9277566539924,
+     "height": 17.237008871989854,
+     "rotation": 0,
+     "rectanglelabels": [
+      "van"
+     ]
+    },
+    "id": "_Wk768IGY2",
+    "from_name": "label",
+    "to_name": "image",
+    "type": "rectanglelabels",
+    "origin": "manual"
+   }
+  ],
+  "predictions": [],
+  "lead_time_s": 51.574
+ }
+]

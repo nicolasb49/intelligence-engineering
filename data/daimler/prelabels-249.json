@@ -1,0 +1,5738 @@
+[
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-08-29-14h28m08s071_png.rf.4023e62705dc0b5fe09c8c37b5628383.jpg",
+   "filename": "vlcsnap-2023-08-29-14h28m08s071_png.rf.4023e62705dc0b5fe09c8c37b5628383.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-08-29-14h28m10s661_png.rf.79b1c7f79efc3e62c331122861b4140e.jpg",
+   "filename": "vlcsnap-2023-08-29-14h28m10s661_png.rf.79b1c7f79efc3e62c331122861b4140e.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-08-29-14h28m13s604_png.rf.6417b5b52968618e4f4255713b08bac9.jpg",
+   "filename": "vlcsnap-2023-08-29-14h28m13s604_png.rf.6417b5b52968618e4f4255713b08bac9.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-08-29-14h28m16s685_png.rf.0d269c43c7020d1526324dfdd85ff94f.jpg",
+   "filename": "vlcsnap-2023-08-29-14h28m16s685_png.rf.0d269c43c7020d1526324dfdd85ff94f.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-08-29-14h28m20s394_png.rf.a91ac0ac616e3148ff388367b95d5452.jpg",
+   "filename": "vlcsnap-2023-08-29-14h28m20s394_png.rf.a91ac0ac616e3148ff388367b95d5452.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0.3164,
+    "result": [
+     {
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "original_width": 320,
+      "original_height": 320,
+      "image_rotation": 0,
+      "value": {
+       "x": 84.96790885925293,
+       "y": 21.83762550354004,
+       "width": 13.16802978515625,
+       "height": 14.102187156677246,
+       "rotation": 0,
+       "rectanglelabels": [
+        "truck"
+       ]
+      },
+      "score": 0.3164
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-08-29-14h28m36s122_png.rf.d46aa98284fc5781bb105b4ffa7c6ade.jpg",
+   "filename": "vlcsnap-2023-08-29-14h28m36s122_png.rf.d46aa98284fc5781bb105b4ffa7c6ade.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-08-29-14h28m48s562_png.rf.b1858754b40dbab5345ccbaaa1f5a4bf.jpg",
+   "filename": "vlcsnap-2023-08-29-14h28m48s562_png.rf.b1858754b40dbab5345ccbaaa1f5a4bf.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-08-29-14h28m54s471_png.rf.6f2c7bd234b4e8259ae636c0ae9bf13a.jpg",
+   "filename": "vlcsnap-2023-08-29-14h28m54s471_png.rf.6f2c7bd234b4e8259ae636c0ae9bf13a.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-08-29-14h29m08s706_png.rf.653bf315f962d739f3157ab3c9fbcc28.jpg",
+   "filename": "vlcsnap-2023-08-29-14h29m08s706_png.rf.653bf315f962d739f3157ab3c9fbcc28.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0.2583,
+    "result": [
+     {
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "original_width": 320,
+      "original_height": 320,
+      "image_rotation": 0,
+      "value": {
+       "x": 0.4387187957763672,
+       "y": 3.220691680908203,
+       "width": 98.92509460449219,
+       "height": 96.7793083190918,
+       "rotation": 0,
+       "rectanglelabels": [
+        "pedestrian"
+       ]
+      },
+      "score": 0.2583
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-08-29-14h29m11s360_png.rf.4d4b544518237f8b8c77f2d918c48b19.jpg",
+   "filename": "vlcsnap-2023-08-29-14h29m11s360_png.rf.4d4b544518237f8b8c77f2d918c48b19.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-08-29-14h29m14s406_png.rf.5add1f2074292e275f912623948846a5.jpg",
+   "filename": "vlcsnap-2023-08-29-14h29m14s406_png.rf.5add1f2074292e275f912623948846a5.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-08-29-14h29m16s143_png.rf.f8b0c23d459419d008b831e2eeb6dad1.jpg",
+   "filename": "vlcsnap-2023-08-29-14h29m16s143_png.rf.f8b0c23d459419d008b831e2eeb6dad1.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-08-29-14h29m33s566_png.rf.98556ed5dff2230d4184a3c2e7ab781f.jpg",
+   "filename": "vlcsnap-2023-08-29-14h29m33s566_png.rf.98556ed5dff2230d4184a3c2e7ab781f.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-08-29-14h29m36s337_png.rf.3dcb58f03864f2629fd90a3ae088e904.jpg",
+   "filename": "vlcsnap-2023-08-29-14h29m36s337_png.rf.3dcb58f03864f2629fd90a3ae088e904.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0.4751,
+    "result": [
+     {
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "original_width": 320,
+      "original_height": 320,
+      "image_rotation": 0,
+      "value": {
+       "x": 35.07405757904053,
+       "y": 17.17625141143799,
+       "width": 30.560054779052734,
+       "height": 26.546907424926758,
+       "rotation": 0,
+       "rectanglelabels": [
+        "pedestrian"
+       ]
+      },
+      "score": 0.4751
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-08-29-14h29m39s506_png.rf.60adf91cbb2a321d4e898ed53180e4cb.jpg",
+   "filename": "vlcsnap-2023-08-29-14h29m39s506_png.rf.60adf91cbb2a321d4e898ed53180e4cb.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0.3237,
+    "result": [
+     {
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "original_width": 320,
+      "original_height": 320,
+      "image_rotation": 0,
+      "value": {
+       "x": 35.521485805511475,
+       "y": 15.019458532333374,
+       "width": 25.22655725479126,
+       "height": 27.04525113105774,
+       "rotation": 0,
+       "rectanglelabels": [
+        "pedestrian"
+       ]
+      },
+      "score": 0.3237
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-08-29-14h29m41s995_png.rf.ba74bf9b2bb6d588fc3ebf98bfd93d6b.jpg",
+   "filename": "vlcsnap-2023-08-29-14h29m41s995_png.rf.ba74bf9b2bb6d588fc3ebf98bfd93d6b.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0.5682,
+    "result": [
+     {
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "original_width": 320,
+      "original_height": 320,
+      "image_rotation": 0,
+      "value": {
+       "x": 36.33755445480347,
+       "y": 11.786634922027588,
+       "width": 25.298731327056885,
+       "height": 27.703304290771484,
+       "rotation": 0,
+       "rectanglelabels": [
+        "pedestrian"
+       ]
+      },
+      "score": 0.5682
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-08-29-14h29m44s227_png.rf.2533940a166bbed9d0e72b6efa70fc0c.jpg",
+   "filename": "vlcsnap-2023-08-29-14h29m44s227_png.rf.2533940a166bbed9d0e72b6efa70fc0c.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-08-29-14h29m49s295_png.rf.7b4ad1cee7c6fb56b2261d0738bb236c.jpg",
+   "filename": "vlcsnap-2023-08-29-14h29m49s295_png.rf.7b4ad1cee7c6fb56b2261d0738bb236c.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-08-29-14h29m51s909_png.rf.76930035b11d6d243a3efa1fdef72fbe.jpg",
+   "filename": "vlcsnap-2023-08-29-14h29m51s909_png.rf.76930035b11d6d243a3efa1fdef72fbe.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0.2614,
+    "result": [
+     {
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "original_width": 320,
+      "original_height": 320,
+      "image_rotation": 0,
+      "value": {
+       "x": 39.96790885925293,
+       "y": 2.1467947959899902,
+       "width": 30.34327507019043,
+       "height": 26.775388717651367,
+       "rotation": 0,
+       "rectanglelabels": [
+        "pedestrian"
+       ]
+      },
+      "score": 0.2614
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-08-29-14h30m14s617_png.rf.e950ac811f20f609c36bcc8a829669bf.jpg",
+   "filename": "vlcsnap-2023-08-29-14h30m14s617_png.rf.e950ac811f20f609c36bcc8a829669bf.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0.2684,
+    "result": [
+     {
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "original_width": 320,
+      "original_height": 320,
+      "image_rotation": 0,
+      "value": {
+       "x": 6.020374298095703,
+       "y": 54.800705909729004,
+       "width": 14.023768901824951,
+       "height": 13.02337646484375,
+       "rotation": 0,
+       "rectanglelabels": [
+        "pedestrian"
+       ]
+      },
+      "score": 0.2684
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-08-29-14h30m17s879_png.rf.55df859d2337c92fe1b8dea0ffd5eae3.jpg",
+   "filename": "vlcsnap-2023-08-29-14h30m17s879_png.rf.55df859d2337c92fe1b8dea0ffd5eae3.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0.3431,
+    "result": [
+     {
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "original_width": 320,
+      "original_height": 320,
+      "image_rotation": 0,
+      "value": {
+       "x": 11.724464893341064,
+       "y": 45.22407531738281,
+       "width": 12.020347118377686,
+       "height": 9.907503128051758,
+       "rotation": 0,
+       "rectanglelabels": [
+        "pedestrian"
+       ]
+      },
+      "score": 0.3431
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-08-29-14h30m20s203_png.rf.71a2a08a176bf7d7f9e103b7b73dfe42.jpg",
+   "filename": "vlcsnap-2023-08-29-14h30m20s203_png.rf.71a2a08a176bf7d7f9e103b7b73dfe42.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-08-29-14h30m35s929_png.rf.d7af9f46d25266a4b56237373a7ea1a4.jpg",
+   "filename": "vlcsnap-2023-08-29-14h30m35s929_png.rf.d7af9f46d25266a4b56237373a7ea1a4.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0.4315,
+    "result": [
+     {
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "original_width": 320,
+      "original_height": 320,
+      "image_rotation": 0,
+      "value": {
+       "x": 35.20294904708862,
+       "y": 40.16545295715332,
+       "width": 24.3215012550354,
+       "height": 23.252239227294922,
+       "rotation": 0,
+       "rectanglelabels": [
+        "pedestrian"
+       ]
+      },
+      "score": 0.4315
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-08-29-14h30m38s218_png.rf.87e138220f92fc960123da433a3353bb.jpg",
+   "filename": "vlcsnap-2023-08-29-14h30m38s218_png.rf.87e138220f92fc960123da433a3353bb.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0.2894,
+    "result": [
+     {
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "original_width": 320,
+      "original_height": 320,
+      "image_rotation": 0,
+      "value": {
+       "x": 35.3349232673645,
+       "y": 36.5622353553772,
+       "width": 24.491517543792725,
+       "height": 24.48575735092163,
+       "rotation": 0,
+       "rectanglelabels": [
+        "pedestrian"
+       ]
+      },
+      "score": 0.2894
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-08-29-14h30m41s189_png.rf.97c90aec7db79f6302531fa93e496f72.jpg",
+   "filename": "vlcsnap-2023-08-29-14h30m41s189_png.rf.97c90aec7db79f6302531fa93e496f72.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-08-29-14h30m46s068_png.rf.4c2231a511859ded8e5a10d9955020e1.jpg",
+   "filename": "vlcsnap-2023-08-29-14h30m46s068_png.rf.4c2231a511859ded8e5a10d9955020e1.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-08-29-14h30m50s779_png.rf.ecd943bbdab55d3186222ab9c582341e.jpg",
+   "filename": "vlcsnap-2023-08-29-14h30m50s779_png.rf.ecd943bbdab55d3186222ab9c582341e.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-08-29-14h31m31s931_png.rf.d9daebe8320edb225f2d2fdef61407db.jpg",
+   "filename": "vlcsnap-2023-08-29-14h31m31s931_png.rf.d9daebe8320edb225f2d2fdef61407db.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-08-29-14h31m35s158_png.rf.cd2714ddf36dc1b770cf74e842161488.jpg",
+   "filename": "vlcsnap-2023-08-29-14h31m35s158_png.rf.cd2714ddf36dc1b770cf74e842161488.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-08-29-14h31m47s360_png.rf.522daa583d247a828f6f5c46f221d378.jpg",
+   "filename": "vlcsnap-2023-08-29-14h31m47s360_png.rf.522daa583d247a828f6f5c46f221d378.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-08-29-14h31m53s306_png.rf.5c7e5681b184d0d5a803c1c4000a6e75.jpg",
+   "filename": "vlcsnap-2023-08-29-14h31m53s306_png.rf.5c7e5681b184d0d5a803c1c4000a6e75.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-08-29-14h31m58s680_png.rf.6d7ffb3b3de001aa6a1649fef865e5e0.jpg",
+   "filename": "vlcsnap-2023-08-29-14h31m58s680_png.rf.6d7ffb3b3de001aa6a1649fef865e5e0.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-08-29-14h32m09s897_png.rf.8b536a5092a3fd05593beb4faee80099.jpg",
+   "filename": "vlcsnap-2023-08-29-14h32m09s897_png.rf.8b536a5092a3fd05593beb4faee80099.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-08-29-14h32m15s497_png.rf.0a4c7672af2967df44ab9c9937226d4d.jpg",
+   "filename": "vlcsnap-2023-08-29-14h32m15s497_png.rf.0a4c7672af2967df44ab9c9937226d4d.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-08-29-14h32m29s605_png.rf.cfc637784beee534aa2be43820a8cb16.jpg",
+   "filename": "vlcsnap-2023-08-29-14h32m29s605_png.rf.cfc637784beee534aa2be43820a8cb16.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-08-29-14h32m32s003_png.rf.c05ac63fe993d2bfa59337940be823c5.jpg",
+   "filename": "vlcsnap-2023-08-29-14h32m32s003_png.rf.c05ac63fe993d2bfa59337940be823c5.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-08-29-14h32m40s059_png.rf.cb9df3afac65ac9c0540154249cb0252.jpg",
+   "filename": "vlcsnap-2023-08-29-14h32m40s059_png.rf.cb9df3afac65ac9c0540154249cb0252.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-08-29-14h32m42s974_png.rf.47ae7fc59589c41f7cf9a5910c3adfcb.jpg",
+   "filename": "vlcsnap-2023-08-29-14h32m42s974_png.rf.47ae7fc59589c41f7cf9a5910c3adfcb.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-08-29-14h32m45s764_png.rf.05e857242e7e67b9461f848ffdbe53f8.jpg",
+   "filename": "vlcsnap-2023-08-29-14h32m45s764_png.rf.05e857242e7e67b9461f848ffdbe53f8.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-08-29-14h33m00s590_png.rf.ed613946a54b907c4d6f63f04f8d185c.jpg",
+   "filename": "vlcsnap-2023-08-29-14h33m00s590_png.rf.ed613946a54b907c4d6f63f04f8d185c.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0.5662,
+    "result": [
+     {
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "original_width": 320,
+      "original_height": 320,
+      "image_rotation": 0,
+      "value": {
+       "x": 35.95561504364014,
+       "y": 39.50952768325806,
+       "width": 23.70035171508789,
+       "height": 22.976415157318115,
+       "rotation": 0,
+       "rectanglelabels": [
+        "pedestrian"
+       ]
+      },
+      "score": 0.5662
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-08-29-14h33m03s167_png.rf.6621425c9d21286f099cabd4e29d40e8.jpg",
+   "filename": "vlcsnap-2023-08-29-14h33m03s167_png.rf.6621425c9d21286f099cabd4e29d40e8.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-08-29-14h33m05s617_png.rf.5d0b0314cf33aeeb06ab25c734f767b6.jpg",
+   "filename": "vlcsnap-2023-08-29-14h33m05s617_png.rf.5d0b0314cf33aeeb06ab25c734f767b6.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0.5667,
+    "result": [
+     {
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "original_width": 320,
+      "original_height": 320,
+      "image_rotation": 0,
+      "value": {
+       "x": 34.98840093612671,
+       "y": 20.157604217529297,
+       "width": 28.563730716705322,
+       "height": 26.53604507446289,
+       "rotation": 0,
+       "rectanglelabels": [
+        "pedestrian"
+       ]
+      },
+      "score": 0.5667
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-08-29-14h33m07s873_png.rf.3601383bbe0c19345ccca6c52e2b6912.jpg",
+   "filename": "vlcsnap-2023-08-29-14h33m07s873_png.rf.3601383bbe0c19345ccca6c52e2b6912.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-08-29-14h33m10s241_png.rf.a0880350bf5912a7f6077d68aa790d8d.jpg",
+   "filename": "vlcsnap-2023-08-29-14h33m10s241_png.rf.a0880350bf5912a7f6077d68aa790d8d.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0.3988,
+    "result": [
+     {
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "original_width": 320,
+      "original_height": 320,
+      "image_rotation": 0,
+      "value": {
+       "x": 39.450953006744385,
+       "y": 3.4001731872558594,
+       "width": 29.29654836654663,
+       "height": 27.85698890686035,
+       "rotation": 0,
+       "rectanglelabels": [
+        "pedestrian"
+       ]
+      },
+      "score": 0.3988
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-08-29-14h33m12s492_png.rf.e5fcae774ab7d5a5adef689c5444fd1d.jpg",
+   "filename": "vlcsnap-2023-08-29-14h33m12s492_png.rf.e5fcae774ab7d5a5adef689c5444fd1d.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-08-31-10h26m24s382_png.rf.47e552b4a4f86cedb883f496741b82ac.jpg",
+   "filename": "vlcsnap-2023-08-31-10h26m24s382_png.rf.47e552b4a4f86cedb883f496741b82ac.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-08-31-10h28m27s814_png.rf.8119d516f8f5ae7e202ae2e8184b37b4.jpg",
+   "filename": "vlcsnap-2023-08-31-10h28m27s814_png.rf.8119d516f8f5ae7e202ae2e8184b37b4.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0.7504,
+    "result": [
+     {
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "original_width": 320,
+      "original_height": 320,
+      "image_rotation": 0,
+      "value": {
+       "x": 21.12107276916504,
+       "y": 30.58802604675293,
+       "width": 42.437400817871094,
+       "height": 67.73505210876465,
+       "rotation": 0,
+       "rectanglelabels": [
+        "pedestrian"
+       ]
+      },
+      "score": 0.7504
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-08-31-10h40m42s518_png.rf.61cc9d88b43c73fdc42d6fc679c8ce3f.jpg",
+   "filename": "vlcsnap-2023-08-31-10h40m42s518_png.rf.61cc9d88b43c73fdc42d6fc679c8ce3f.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-08-31-10h41m58s770_png.rf.f47a7967e3b3cc18f77e9f10d95025cc.jpg",
+   "filename": "vlcsnap-2023-08-31-10h41m58s770_png.rf.f47a7967e3b3cc18f77e9f10d95025cc.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-08-31-10h43m01s770_png.rf.38cb9f94e8d28f3d2c1537b6cafd4dc4.jpg",
+   "filename": "vlcsnap-2023-08-31-10h43m01s770_png.rf.38cb9f94e8d28f3d2c1537b6cafd4dc4.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-08-31-10h43m32s579_png.rf.09b0d280409754bc217855f8e6f0b08a.jpg",
+   "filename": "vlcsnap-2023-08-31-10h43m32s579_png.rf.09b0d280409754bc217855f8e6f0b08a.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-08-31-10h43m46s270_png.rf.c823ba09a5aad786000598d8fdbe8df9.jpg",
+   "filename": "vlcsnap-2023-08-31-10h43m46s270_png.rf.c823ba09a5aad786000598d8fdbe8df9.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-08-31-10h45m07s711_png.rf.dcad6c9b8257f5851292eb49d233f847.jpg",
+   "filename": "vlcsnap-2023-08-31-10h45m07s711_png.rf.dcad6c9b8257f5851292eb49d233f847.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-08-31-10h45m15s898_png.rf.d21d0e5602871d6e32cf0bd73fbb384b.jpg",
+   "filename": "vlcsnap-2023-08-31-10h45m15s898_png.rf.d21d0e5602871d6e32cf0bd73fbb384b.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-08-31-10h45m21s417_png.rf.29415eaecdc93b6d452ddd54b2d24e8c.jpg",
+   "filename": "vlcsnap-2023-08-31-10h45m21s417_png.rf.29415eaecdc93b6d452ddd54b2d24e8c.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-08-31-10h45m28s634_png.rf.9ca618d04be45a1b8afc504bcfa76d1e.jpg",
+   "filename": "vlcsnap-2023-08-31-10h45m28s634_png.rf.9ca618d04be45a1b8afc504bcfa76d1e.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-08-31-10h45m48s239_png.rf.9100365e5948942906f2fe85fbc61caa.jpg",
+   "filename": "vlcsnap-2023-08-31-10h45m48s239_png.rf.9100365e5948942906f2fe85fbc61caa.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-08-31-10h46m22s942_png.rf.72d5a2e0b5055d13fdaa58849003572c.jpg",
+   "filename": "vlcsnap-2023-08-31-10h46m22s942_png.rf.72d5a2e0b5055d13fdaa58849003572c.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-08-31-10h47m07s592_png.rf.b90e4a544dbc0f1d471a06e274d1f5e1.jpg",
+   "filename": "vlcsnap-2023-08-31-10h47m07s592_png.rf.b90e4a544dbc0f1d471a06e274d1f5e1.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-08-31-11h07m41s427_png.rf.2502051bb627c15f36eec22327f21d71.jpg",
+   "filename": "vlcsnap-2023-08-31-11h07m41s427_png.rf.2502051bb627c15f36eec22327f21d71.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-08-31-11h07m47s008_png.rf.d38fde8407b1c70a5fbedd03d929fa11.jpg",
+   "filename": "vlcsnap-2023-08-31-11h07m47s008_png.rf.d38fde8407b1c70a5fbedd03d929fa11.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-08-31-11h07m54s737_png.rf.e3d3cca83ba2114a580957579859e293.jpg",
+   "filename": "vlcsnap-2023-08-31-11h07m54s737_png.rf.e3d3cca83ba2114a580957579859e293.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-08-31-11h08m32s397_png.rf.c022339024b56b7f6e5d45274762c232.jpg",
+   "filename": "vlcsnap-2023-08-31-11h08m32s397_png.rf.c022339024b56b7f6e5d45274762c232.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-08-31-11h08m37s324_png.rf.48917f8b1b03d761817bb596ce19470b.jpg",
+   "filename": "vlcsnap-2023-08-31-11h08m37s324_png.rf.48917f8b1b03d761817bb596ce19470b.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-08-31-11h08m43s701_png.rf.22a3a3adbe2808ad518a270001ae0353.jpg",
+   "filename": "vlcsnap-2023-08-31-11h08m43s701_png.rf.22a3a3adbe2808ad518a270001ae0353.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-08-31-11h09m35s103_png.rf.7c349206fc16fdddf209259d7e2450b9.jpg",
+   "filename": "vlcsnap-2023-08-31-11h09m35s103_png.rf.7c349206fc16fdddf209259d7e2450b9.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-08-31-11h09m42s297_png.rf.934f83741ebbf92c2add93283733600c.jpg",
+   "filename": "vlcsnap-2023-08-31-11h09m42s297_png.rf.934f83741ebbf92c2add93283733600c.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-08-31-11h09m44s758_png.rf.1bd91a36bbaff5a857a6c32ab2113ff5.jpg",
+   "filename": "vlcsnap-2023-08-31-11h09m44s758_png.rf.1bd91a36bbaff5a857a6c32ab2113ff5.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-08-31-11h09m54s340_png.rf.63227ac4b488b84f5eeed75f6075a44a.jpg",
+   "filename": "vlcsnap-2023-08-31-11h09m54s340_png.rf.63227ac4b488b84f5eeed75f6075a44a.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-08-31-11h10m51s017_png.rf.7a088b311f38b56613d2653b40416337.jpg",
+   "filename": "vlcsnap-2023-08-31-11h10m51s017_png.rf.7a088b311f38b56613d2653b40416337.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-08-31-11h10m59s246_png.rf.f801bc5155fc4c8e068202acc694d911.jpg",
+   "filename": "vlcsnap-2023-08-31-11h10m59s246_png.rf.f801bc5155fc4c8e068202acc694d911.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-08-31-11h11m25s053_png.rf.478297b513dfda55dd19fa04734c8ce6.jpg",
+   "filename": "vlcsnap-2023-08-31-11h11m25s053_png.rf.478297b513dfda55dd19fa04734c8ce6.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-08-31-11h11m34s656_png.rf.922c98c5f5669a43686e44973d7abdda.jpg",
+   "filename": "vlcsnap-2023-08-31-11h11m34s656_png.rf.922c98c5f5669a43686e44973d7abdda.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-08-31-11h11m42s763_png.rf.2fabd916080c0a4e3877375edafdc65d.jpg",
+   "filename": "vlcsnap-2023-08-31-11h11m42s763_png.rf.2fabd916080c0a4e3877375edafdc65d.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-08-31-11h12m07s030_png.rf.0c3f773f7135c3ba23eb4f2cd3713b92.jpg",
+   "filename": "vlcsnap-2023-08-31-11h12m07s030_png.rf.0c3f773f7135c3ba23eb4f2cd3713b92.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-08-31-11h12m13s604_png.rf.54ab2937dc4881ca0b7ac886789a3130.jpg",
+   "filename": "vlcsnap-2023-08-31-11h12m13s604_png.rf.54ab2937dc4881ca0b7ac886789a3130.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-08-31-11h12m29s844_png.rf.5cc88e416f0c1379881ae30c528d504a.jpg",
+   "filename": "vlcsnap-2023-08-31-11h12m29s844_png.rf.5cc88e416f0c1379881ae30c528d504a.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-08-31-11h12m34s952_png.rf.aff892f8a142177ec44845417ffc6467.jpg",
+   "filename": "vlcsnap-2023-08-31-11h12m34s952_png.rf.aff892f8a142177ec44845417ffc6467.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-08-31-11h12m37s977_png.rf.f34eeb2da3f60e5dcc16bbb92ea5b9b6.jpg",
+   "filename": "vlcsnap-2023-08-31-11h12m37s977_png.rf.f34eeb2da3f60e5dcc16bbb92ea5b9b6.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0.5626,
+    "result": [
+     {
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "original_width": 320,
+      "original_height": 320,
+      "image_rotation": 0,
+      "value": {
+       "x": 10.648136138916016,
+       "y": 31.889958381652832,
+       "width": 19.007420539855957,
+       "height": 33.70828151702881,
+       "rotation": 0,
+       "rectanglelabels": [
+        "cyclist"
+       ]
+      },
+      "score": 0.5626
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-08-31-11h12m40s926_png.rf.9637b82b1096240c4ad0b9be776ade2c.jpg",
+   "filename": "vlcsnap-2023-08-31-11h12m40s926_png.rf.9637b82b1096240c4ad0b9be776ade2c.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0.493,
+    "result": [
+     {
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "original_width": 320,
+      "original_height": 320,
+      "image_rotation": 0,
+      "value": {
+       "x": 14.742431640625,
+       "y": 31.261613368988037,
+       "width": 19.397921562194824,
+       "height": 37.10110902786255,
+       "rotation": 0,
+       "rectanglelabels": [
+        "cyclist"
+       ]
+      },
+      "score": 0.493
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-08-31-11h12m58s564_png.rf.cdbf0a13b596cee7148216ece913b321.jpg",
+   "filename": "vlcsnap-2023-08-31-11h12m58s564_png.rf.cdbf0a13b596cee7148216ece913b321.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0.2517,
+    "result": [
+     {
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "original_width": 320,
+      "original_height": 320,
+      "image_rotation": 0,
+      "value": {
+       "x": 57.08890914916992,
+       "y": 28.230843544006348,
+       "width": 2.9825592041015625,
+       "height": 8.954143524169922,
+       "rotation": 0,
+       "rectanglelabels": [
+        "pedestrian"
+       ]
+      },
+      "score": 0.2517
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-08-31-11h13m23s579_png.rf.0bd734b57b61c793d5bb64cd3bba099b.jpg",
+   "filename": "vlcsnap-2023-08-31-11h13m23s579_png.rf.0bd734b57b61c793d5bb64cd3bba099b.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-08-31-11h13m25s752_png.rf.9dec02bdd583a885f20a6604d9ae84f2.jpg",
+   "filename": "vlcsnap-2023-08-31-11h13m25s752_png.rf.9dec02bdd583a885f20a6604d9ae84f2.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-08-31-11h13m27s966_png.rf.df7e37d630713e112055f8ac1e6a54f9.jpg",
+   "filename": "vlcsnap-2023-08-31-11h13m27s966_png.rf.df7e37d630713e112055f8ac1e6a54f9.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-08-31-11h13m30s273_png.rf.f6683eea0c0e5fa4704c07913ff53821.jpg",
+   "filename": "vlcsnap-2023-08-31-11h13m30s273_png.rf.f6683eea0c0e5fa4704c07913ff53821.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-08-31-11h13m33s194_png.rf.1021b924f6a5aae9714c7376b94bbabe.jpg",
+   "filename": "vlcsnap-2023-08-31-11h13m33s194_png.rf.1021b924f6a5aae9714c7376b94bbabe.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-08-31-11h14m04s908_png.rf.47ef3f12d48d63ce6cb55b7669b80998.jpg",
+   "filename": "vlcsnap-2023-08-31-11h14m04s908_png.rf.47ef3f12d48d63ce6cb55b7669b80998.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-08-31-11h15m09s318_png.rf.93a6d06618f712ba052c45a7491323b5.jpg",
+   "filename": "vlcsnap-2023-08-31-11h15m09s318_png.rf.93a6d06618f712ba052c45a7491323b5.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-08-31-11h15m11s494_png.rf.23a31fed4c9e362e9d3ed1d493a2f627.jpg",
+   "filename": "vlcsnap-2023-08-31-11h15m11s494_png.rf.23a31fed4c9e362e9d3ed1d493a2f627.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-08-31-11h15m17s541_png.rf.7e83096c15e1a875c7378376ba9dce66.jpg",
+   "filename": "vlcsnap-2023-08-31-11h15m17s541_png.rf.7e83096c15e1a875c7378376ba9dce66.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-08-31-11h15m19s836_png.rf.b680c04a451647ef8487b8314156f6ef.jpg",
+   "filename": "vlcsnap-2023-08-31-11h15m19s836_png.rf.b680c04a451647ef8487b8314156f6ef.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-08-31-11h15m21s759_png.rf.7d0c76e4b046294ed5bd372d6158c52d.jpg",
+   "filename": "vlcsnap-2023-08-31-11h15m21s759_png.rf.7d0c76e4b046294ed5bd372d6158c52d.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-08-31-11h15m23s634_png.rf.0c8e59302f146e355abcc83617bf6133.jpg",
+   "filename": "vlcsnap-2023-08-31-11h15m23s634_png.rf.0c8e59302f146e355abcc83617bf6133.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-08-31-11h15m40s711_png.rf.9d29898777d7fb9806070eed06c3f2ea.jpg",
+   "filename": "vlcsnap-2023-08-31-11h15m40s711_png.rf.9d29898777d7fb9806070eed06c3f2ea.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-12-09h16m37s440_png.rf.267ab5f349935e5ecb236b0d0e0ee920.jpg",
+   "filename": "vlcsnap-2023-09-12-09h16m37s440_png.rf.267ab5f349935e5ecb236b0d0e0ee920.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-12-09h16m40s249_png.rf.2670d4d2a15a78694a447ddaaf56298e.jpg",
+   "filename": "vlcsnap-2023-09-12-09h16m40s249_png.rf.2670d4d2a15a78694a447ddaaf56298e.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-12-09h17m39s317_png.rf.64bd9a34e88244bde9025f5b15c689aa.jpg",
+   "filename": "vlcsnap-2023-09-12-09h17m39s317_png.rf.64bd9a34e88244bde9025f5b15c689aa.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-12-09h18m09s551_png.rf.e64167e7d43f90718905c7365a317164.jpg",
+   "filename": "vlcsnap-2023-09-12-09h18m09s551_png.rf.e64167e7d43f90718905c7365a317164.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-12-09h18m16s676_png.rf.f3fec224a17e1d4de15907eeb1954d88.jpg",
+   "filename": "vlcsnap-2023-09-12-09h18m16s676_png.rf.f3fec224a17e1d4de15907eeb1954d88.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-12-09h28m10s044_png.rf.28059ff8073f18840196a081a4ca045c.jpg",
+   "filename": "vlcsnap-2023-09-12-09h28m10s044_png.rf.28059ff8073f18840196a081a4ca045c.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-12-09h28m26s281_png.rf.0184b89825936c6c3fbd96ee26eb6052.jpg",
+   "filename": "vlcsnap-2023-09-12-09h28m26s281_png.rf.0184b89825936c6c3fbd96ee26eb6052.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-12-09h28m31s208_png.rf.9aa37a9b53980b55db12d7530a23fc96.jpg",
+   "filename": "vlcsnap-2023-09-12-09h28m31s208_png.rf.9aa37a9b53980b55db12d7530a23fc96.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-12-09h28m38s573_png.rf.f0a47255b8f9dfa000648c602a4974b8.jpg",
+   "filename": "vlcsnap-2023-09-12-09h28m38s573_png.rf.f0a47255b8f9dfa000648c602a4974b8.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-12-09h28m48s389_png.rf.a7d68da8f53ee82eb5c23657a08f6758.jpg",
+   "filename": "vlcsnap-2023-09-12-09h28m48s389_png.rf.a7d68da8f53ee82eb5c23657a08f6758.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0.3254,
+    "result": [
+     {
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "original_width": 320,
+      "original_height": 320,
+      "image_rotation": 0,
+      "value": {
+       "x": 9.912429451942444,
+       "y": 36.65807485580444,
+       "width": 11.19905412197113,
+       "height": 36.18122339248657,
+       "rotation": 0,
+       "rectanglelabels": [
+        "pedestrian"
+       ]
+      },
+      "score": 0.3254
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-12-09h29m24s267_png.rf.bdbc2b873b9caf9bf3b86adf5a430725.jpg",
+   "filename": "vlcsnap-2023-09-12-09h29m24s267_png.rf.bdbc2b873b9caf9bf3b86adf5a430725.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-12-09h30m09s820_png.rf.7be8f352f4f9e0bc2176ba93fb37fcec.jpg",
+   "filename": "vlcsnap-2023-09-12-09h30m09s820_png.rf.7be8f352f4f9e0bc2176ba93fb37fcec.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0.2885,
+    "result": [
+     {
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "original_width": 320,
+      "original_height": 320,
+      "image_rotation": 0,
+      "value": {
+       "x": 19.184658527374268,
+       "y": 27.718982696533203,
+       "width": 18.668227195739746,
+       "height": 23.18777561187744,
+       "rotation": 0,
+       "rectanglelabels": [
+        "pedestrian"
+       ]
+      },
+      "score": 0.2885
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-12-09h30m11s869_png.rf.222c3faf239bb6a77a709dc5de9c450d.jpg",
+   "filename": "vlcsnap-2023-09-12-09h30m11s869_png.rf.222c3faf239bb6a77a709dc5de9c450d.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-12-09h45m51s021_png.rf.f1e732ebc6eadd3d30347cdf61e2b70f.jpg",
+   "filename": "vlcsnap-2023-09-12-09h45m51s021_png.rf.f1e732ebc6eadd3d30347cdf61e2b70f.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0.382,
+    "result": [
+     {
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "original_width": 320,
+      "original_height": 320,
+      "image_rotation": 0,
+      "value": {
+       "x": 31.9620418548584,
+       "y": 34.587039947509766,
+       "width": 11.800065040588379,
+       "height": 35.331411361694336,
+       "rotation": 0,
+       "rectanglelabels": [
+        "pedestrian"
+       ]
+      },
+      "score": 0.382
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-12-09h45m55s544_png.rf.48bbc15035608fb43cb19fac12acda48.jpg",
+   "filename": "vlcsnap-2023-09-12-09h45m55s544_png.rf.48bbc15035608fb43cb19fac12acda48.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0.358,
+    "result": [
+     {
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "original_width": 320,
+      "original_height": 320,
+      "image_rotation": 0,
+      "value": {
+       "x": 10.414152145385742,
+       "y": 31.851375102996826,
+       "width": 44.982099533081055,
+       "height": 67.10163354873657,
+       "rotation": 0,
+       "rectanglelabels": [
+        "pedestrian"
+       ]
+      },
+      "score": 0.464
+     },
+     {
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "original_width": 320,
+      "original_height": 320,
+      "image_rotation": 0,
+      "value": {
+       "x": 28.976035118103027,
+       "y": 31.66278839111328,
+       "width": 7.007284164428711,
+       "height": 28.295927047729492,
+       "rotation": 0,
+       "rectanglelabels": [
+        "pedestrian"
+       ]
+      },
+      "score": 0.252
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-12-09h47m03s493_png.rf.3572174cd8902cdf9f69369a001551a8.jpg",
+   "filename": "vlcsnap-2023-09-12-09h47m03s493_png.rf.3572174cd8902cdf9f69369a001551a8.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-12-09h47m07s551_png.rf.a86792e33efc6e6cb52dbabb03736932.jpg",
+   "filename": "vlcsnap-2023-09-12-09h47m07s551_png.rf.a86792e33efc6e6cb52dbabb03736932.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-12-09h47m52s737_png.rf.7fd5cc31d3448545062ce91e46f5d954.jpg",
+   "filename": "vlcsnap-2023-09-12-09h47m52s737_png.rf.7fd5cc31d3448545062ce91e46f5d954.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-12-09h47m56s419_png.rf.1bbf4098c82681507f2547c0e57243ca.jpg",
+   "filename": "vlcsnap-2023-09-12-09h47m56s419_png.rf.1bbf4098c82681507f2547c0e57243ca.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-12-09h48m10s397_png.rf.bdd574bfe76432e05a30da4b3a25483a.jpg",
+   "filename": "vlcsnap-2023-09-12-09h48m10s397_png.rf.bdd574bfe76432e05a30da4b3a25483a.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-12-09h48m24s429_png.rf.006bf81f184ff636252216ff5a44868d.jpg",
+   "filename": "vlcsnap-2023-09-12-09h48m24s429_png.rf.006bf81f184ff636252216ff5a44868d.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0.3435,
+    "result": [
+     {
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "original_width": 320,
+      "original_height": 320,
+      "image_rotation": 0,
+      "value": {
+       "x": 17.79553771018982,
+       "y": 2.1737098693847656,
+       "width": 16.40788197517395,
+       "height": 15.24162769317627,
+       "rotation": 0,
+       "rectanglelabels": [
+        "pedestrian"
+       ]
+      },
+      "score": 0.4123
+     },
+     {
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "original_width": 320,
+      "original_height": 320,
+      "image_rotation": 0,
+      "value": {
+       "x": 0.6728553771972656,
+       "y": 3.5352134704589844,
+       "width": 98.91059875488281,
+       "height": 96.46478652954102,
+       "rotation": 0,
+       "rectanglelabels": [
+        "pedestrian"
+       ]
+      },
+      "score": 0.2746
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-12-09h48m38s741_png.rf.00806e25f830681824689a554b72e797.jpg",
+   "filename": "vlcsnap-2023-09-12-09h48m38s741_png.rf.00806e25f830681824689a554b72e797.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-12-09h49m00s430_png.rf.1ddf3a4a1aa3fff44cb78694068ecf87.jpg",
+   "filename": "vlcsnap-2023-09-12-09h49m00s430_png.rf.1ddf3a4a1aa3fff44cb78694068ecf87.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0.454,
+    "result": [
+     {
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "original_width": 320,
+      "original_height": 320,
+      "image_rotation": 0,
+      "value": {
+       "x": 24.92178440093994,
+       "y": 3.8466310501098633,
+       "width": 19.647116661071777,
+       "height": 27.543678283691406,
+       "rotation": 0,
+       "rectanglelabels": [
+        "pedestrian"
+       ]
+      },
+      "score": 0.454
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-12-09h49m19s695_png.rf.1564e11e9b42e0375f8b75c35e7451e6.jpg",
+   "filename": "vlcsnap-2023-09-12-09h49m19s695_png.rf.1564e11e9b42e0375f8b75c35e7451e6.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-12-09h49m21s792_png.rf.afa144b11a4de8ce80bcf114aa3155d2.jpg",
+   "filename": "vlcsnap-2023-09-12-09h49m21s792_png.rf.afa144b11a4de8ce80bcf114aa3155d2.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-12-09h50m40s371_png.rf.3e2da86528f520cebb973b164f338a7c.jpg",
+   "filename": "vlcsnap-2023-09-12-09h50m40s371_png.rf.3e2da86528f520cebb973b164f338a7c.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0.2784,
+    "result": [
+     {
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "original_width": 320,
+      "original_height": 320,
+      "image_rotation": 0,
+      "value": {
+       "x": 11.072516441345215,
+       "y": 28.850765228271484,
+       "width": 44.23427104949951,
+       "height": 69.54408645629883,
+       "rotation": 0,
+       "rectanglelabels": [
+        "pedestrian"
+       ]
+      },
+      "score": 0.2784
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-12-09h50m49s978_png.rf.8f07d3f36f11df07a1fce502dc535b48.jpg",
+   "filename": "vlcsnap-2023-09-12-09h50m49s978_png.rf.8f07d3f36f11df07a1fce502dc535b48.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-12-09h50m57s613_png.rf.44d6ab7c83d2bf2100752f0f08dbc995.jpg",
+   "filename": "vlcsnap-2023-09-12-09h50m57s613_png.rf.44d6ab7c83d2bf2100752f0f08dbc995.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-12-09h52m20s907_png.rf.cd181aa56e6941a9d390a05f5eba62b4.jpg",
+   "filename": "vlcsnap-2023-09-12-09h52m20s907_png.rf.cd181aa56e6941a9d390a05f5eba62b4.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-12-09h52m26s132_png.rf.cf3112717bd8b1480c307dbff695cb8c.jpg",
+   "filename": "vlcsnap-2023-09-12-09h52m26s132_png.rf.cf3112717bd8b1480c307dbff695cb8c.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-12-09h52m31s312_png.rf.887ba1087a8340f95a8f694f21a579ce.jpg",
+   "filename": "vlcsnap-2023-09-12-09h52m31s312_png.rf.887ba1087a8340f95a8f694f21a579ce.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-12-09h52m33s433_png.rf.99a1bbfc40c63f3df8e1ac9438413afc.jpg",
+   "filename": "vlcsnap-2023-09-12-09h52m33s433_png.rf.99a1bbfc40c63f3df8e1ac9438413afc.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-12-09h52m53s946_png.rf.8abe97a210dd33c2f570c5ae2940b30a.jpg",
+   "filename": "vlcsnap-2023-09-12-09h52m53s946_png.rf.8abe97a210dd33c2f570c5ae2940b30a.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-12-09h53m07s429_png.rf.ffea43261e3a19eb75b326f0b2af6fdb.jpg",
+   "filename": "vlcsnap-2023-09-12-09h53m07s429_png.rf.ffea43261e3a19eb75b326f0b2af6fdb.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-12-09h53m16s191_png.rf.9197af9f59e0ba075233fda98ca832a2.jpg",
+   "filename": "vlcsnap-2023-09-12-09h53m16s191_png.rf.9197af9f59e0ba075233fda98ca832a2.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-12-09h53m30s938_png.rf.4d31865ed647552d324f67f1180b778a.jpg",
+   "filename": "vlcsnap-2023-09-12-09h53m30s938_png.rf.4d31865ed647552d324f67f1180b778a.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0.3002,
+    "result": [
+     {
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "original_width": 320,
+      "original_height": 320,
+      "image_rotation": 0,
+      "value": {
+       "x": 1.7479228973388672,
+       "y": 3.9876461029052734,
+       "width": 97.51670837402344,
+       "height": 96.01235389709473,
+       "rotation": 0,
+       "rectanglelabels": [
+        "pedestrian"
+       ]
+      },
+      "score": 0.3002
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-12-09h53m34s622_png.rf.35de4a6bd94e1f4fd8dafd918319b675.jpg",
+   "filename": "vlcsnap-2023-09-12-09h53m34s622_png.rf.35de4a6bd94e1f4fd8dafd918319b675.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0.2621,
+    "result": [
+     {
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "original_width": 320,
+      "original_height": 320,
+      "image_rotation": 0,
+      "value": {
+       "x": 1.3348102569580078,
+       "y": 3.6197662353515625,
+       "width": 97.91383743286133,
+       "height": 96.38023376464844,
+       "rotation": 0,
+       "rectanglelabels": [
+        "pedestrian"
+       ]
+      },
+      "score": 0.2621
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-12-09h53m44s902_png.rf.3c060bef20d4051de9306ea9cbc09909.jpg",
+   "filename": "vlcsnap-2023-09-12-09h53m44s902_png.rf.3c060bef20d4051de9306ea9cbc09909.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0.3326,
+    "result": [
+     {
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "original_width": 320,
+      "original_height": 320,
+      "image_rotation": 0,
+      "value": {
+       "x": 0.7375144958496094,
+       "y": 3.4310054779052734,
+       "width": 98.4040641784668,
+       "height": 96.56899452209473,
+       "rotation": 0,
+       "rectanglelabels": [
+        "pedestrian"
+       ]
+      },
+      "score": 0.3326
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-12-09h53m46s834_png.rf.d7f83bbef3bb5b2bcbd18cf3a2164e0c.jpg",
+   "filename": "vlcsnap-2023-09-12-09h53m46s834_png.rf.d7f83bbef3bb5b2bcbd18cf3a2164e0c.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0.3664,
+    "result": [
+     {
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "original_width": 320,
+      "original_height": 320,
+      "image_rotation": 0,
+      "value": {
+       "x": 0.5759334564208984,
+       "y": 3.423023223876953,
+       "width": 98.72513771057129,
+       "height": 96.57697677612305,
+       "rotation": 0,
+       "rectanglelabels": [
+        "pedestrian"
+       ]
+      },
+      "score": 0.3664
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-12-09h53m51s763_png.rf.d6b3d2955a705cac3ea63334514f0fe2.jpg",
+   "filename": "vlcsnap-2023-09-12-09h53m51s763_png.rf.d6b3d2955a705cac3ea63334514f0fe2.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0.3855,
+    "result": [
+     {
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "original_width": 320,
+      "original_height": 320,
+      "image_rotation": 0,
+      "value": {
+       "x": 0.7860183715820312,
+       "y": 3.3067893981933594,
+       "width": 98.582763671875,
+       "height": 96.69321060180664,
+       "rotation": 0,
+       "rectanglelabels": [
+        "pedestrian"
+       ]
+      },
+      "score": 0.3855
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-12-09h54m18s651_png.rf.fc909b99fac1e2e7b22587060b05b4c5.jpg",
+   "filename": "vlcsnap-2023-09-12-09h54m18s651_png.rf.fc909b99fac1e2e7b22587060b05b4c5.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-13-11h16m42s175_png.rf.f5697fdc35b8a6ac0918767bf4329856.jpg",
+   "filename": "vlcsnap-2023-09-13-11h16m42s175_png.rf.f5697fdc35b8a6ac0918767bf4329856.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-13-11h16m50s969_png.rf.ac830e6dcb0d1fd937eb6593e6b8dcff.jpg",
+   "filename": "vlcsnap-2023-09-13-11h16m50s969_png.rf.ac830e6dcb0d1fd937eb6593e6b8dcff.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0.835,
+    "result": [
+     {
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "original_width": 320,
+      "original_height": 320,
+      "image_rotation": 0,
+      "value": {
+       "x": 15.377607345581055,
+       "y": 33.82169485092163,
+       "width": 44.14775848388672,
+       "height": 64.67539072036743,
+       "rotation": 0,
+       "rectanglelabels": [
+        "pedestrian"
+       ]
+      },
+      "score": 0.835
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-13-11h17m02s257_png.rf.766b6c9724603e691a244b006560f747.jpg",
+   "filename": "vlcsnap-2023-09-13-11h17m02s257_png.rf.766b6c9724603e691a244b006560f747.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-13-11h17m09s699_png.rf.9617c62b12809013a08f58f9d18e49c4.jpg",
+   "filename": "vlcsnap-2023-09-13-11h17m09s699_png.rf.9617c62b12809013a08f58f9d18e49c4.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-13-11h17m31s079_png.rf.bebf8fd7487c358cafd2e26681f10529.jpg",
+   "filename": "vlcsnap-2023-09-13-11h17m31s079_png.rf.bebf8fd7487c358cafd2e26681f10529.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-13-11h17m38s984_png.rf.879221c8f5c50f99478f17ea09b25042.jpg",
+   "filename": "vlcsnap-2023-09-13-11h17m38s984_png.rf.879221c8f5c50f99478f17ea09b25042.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-13-11h21m58s184_png.rf.5aeb0602fc70993a87e2b7387c573920.jpg",
+   "filename": "vlcsnap-2023-09-13-11h21m58s184_png.rf.5aeb0602fc70993a87e2b7387c573920.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-13-11h22m04s164_png.rf.366cf12273590f0636d7f5e3c71aab46.jpg",
+   "filename": "vlcsnap-2023-09-13-11h22m04s164_png.rf.366cf12273590f0636d7f5e3c71aab46.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-13-11h22m15s899_png.rf.1cb6fd9619e8951757604e40b98b90f9.jpg",
+   "filename": "vlcsnap-2023-09-13-11h22m15s899_png.rf.1cb6fd9619e8951757604e40b98b90f9.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-13-11h22m37s400_png.rf.61546549bff0e48a559edb81dec8808a.jpg",
+   "filename": "vlcsnap-2023-09-13-11h22m37s400_png.rf.61546549bff0e48a559edb81dec8808a.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-13-11h22m39s374_png.rf.e5f5606670f77cc4ae72ed5f3dd88572.jpg",
+   "filename": "vlcsnap-2023-09-13-11h22m39s374_png.rf.e5f5606670f77cc4ae72ed5f3dd88572.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-13-11h22m41s500_png.rf.2e38ddfc8756022b040b45eb1e08de81.jpg",
+   "filename": "vlcsnap-2023-09-13-11h22m41s500_png.rf.2e38ddfc8756022b040b45eb1e08de81.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-13-11h22m56s502_png.rf.818a8f8e25a1032a8191694bca880163.jpg",
+   "filename": "vlcsnap-2023-09-13-11h22m56s502_png.rf.818a8f8e25a1032a8191694bca880163.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-13-11h23m00s200_png.rf.c6d178f3ed3dd7219a613c684e9dac0d.jpg",
+   "filename": "vlcsnap-2023-09-13-11h23m00s200_png.rf.c6d178f3ed3dd7219a613c684e9dac0d.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-13-11h23m15s160_png.rf.b767f485b52621dfd98f04350b006e10.jpg",
+   "filename": "vlcsnap-2023-09-13-11h23m15s160_png.rf.b767f485b52621dfd98f04350b006e10.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-13-11h23m20s781_png.rf.e055369f574014d83d3ae2bfda5fa51e.jpg",
+   "filename": "vlcsnap-2023-09-13-11h23m20s781_png.rf.e055369f574014d83d3ae2bfda5fa51e.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-13-11h23m31s081_png.rf.c4967f4aee1fd7120faf77aacd5fe769.jpg",
+   "filename": "vlcsnap-2023-09-13-11h23m31s081_png.rf.c4967f4aee1fd7120faf77aacd5fe769.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-13-11h23m34s838_png.rf.0519964f164d2929af72591eea6c8634.jpg",
+   "filename": "vlcsnap-2023-09-13-11h23m34s838_png.rf.0519964f164d2929af72591eea6c8634.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-13-11h23m59s835_png.rf.3db9244bf9faa1ea00153efbcdae0b86.jpg",
+   "filename": "vlcsnap-2023-09-13-11h23m59s835_png.rf.3db9244bf9faa1ea00153efbcdae0b86.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-13-11h26m42s493_png.rf.1c719ef51e66bb0ffa3eb43ca8df98c7.jpg",
+   "filename": "vlcsnap-2023-09-13-11h26m42s493_png.rf.1c719ef51e66bb0ffa3eb43ca8df98c7.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-13-11h26m50s798_png.rf.3ba3b4ca806bc1290c878e7fd90bc2b7.jpg",
+   "filename": "vlcsnap-2023-09-13-11h26m50s798_png.rf.3ba3b4ca806bc1290c878e7fd90bc2b7.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-13-11h26m52s812_png.rf.f3ff206f070fde98956bb7103176dc27.jpg",
+   "filename": "vlcsnap-2023-09-13-11h26m52s812_png.rf.f3ff206f070fde98956bb7103176dc27.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-13-11h26m58s689_png.rf.6c0f2ef2d2f239bd82824d69ebbe7a0e.jpg",
+   "filename": "vlcsnap-2023-09-13-11h26m58s689_png.rf.6c0f2ef2d2f239bd82824d69ebbe7a0e.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-13-11h27m31s140_png.rf.668788799f8c4af5cfdbd388b671a794.jpg",
+   "filename": "vlcsnap-2023-09-13-11h27m31s140_png.rf.668788799f8c4af5cfdbd388b671a794.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-13-11h27m43s460_png.rf.dc4a1a3fe69f61e481c114d470d1fd73.jpg",
+   "filename": "vlcsnap-2023-09-13-11h27m43s460_png.rf.dc4a1a3fe69f61e481c114d470d1fd73.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-13-11h27m45s438_png.rf.4f8f712a91c8d8d6a4cf5d4b1ccc0891.jpg",
+   "filename": "vlcsnap-2023-09-13-11h27m45s438_png.rf.4f8f712a91c8d8d6a4cf5d4b1ccc0891.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-13-11h27m47s564_png.rf.53b67586a2fbcd0865f45bea794ab277.jpg",
+   "filename": "vlcsnap-2023-09-13-11h27m47s564_png.rf.53b67586a2fbcd0865f45bea794ab277.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-13-11h27m59s678_png.rf.e75baa39a1109c3ffaa8e7ce7376a8d4.jpg",
+   "filename": "vlcsnap-2023-09-13-11h27m59s678_png.rf.e75baa39a1109c3ffaa8e7ce7376a8d4.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-13-11h28m01s077_png.rf.588199c7a6884f926588a5f59bab2eeb.jpg",
+   "filename": "vlcsnap-2023-09-13-11h28m01s077_png.rf.588199c7a6884f926588a5f59bab2eeb.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-13-11h28m02s427_png.rf.4d705b2189683ede2612da36f5ec9c49.jpg",
+   "filename": "vlcsnap-2023-09-13-11h28m02s427_png.rf.4d705b2189683ede2612da36f5ec9c49.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-13-11h28m08s258_png.rf.e88d7194c60a042d17e17cec28a96fbd.jpg",
+   "filename": "vlcsnap-2023-09-13-11h28m08s258_png.rf.e88d7194c60a042d17e17cec28a96fbd.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-13-11h28m10s062_png.rf.49972de4c293ee61ad5daa2eb9d48fb8.jpg",
+   "filename": "vlcsnap-2023-09-13-11h28m10s062_png.rf.49972de4c293ee61ad5daa2eb9d48fb8.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-13-11h30m08s491_png.rf.bb79e2403035944ed629fe8bedcbb23c.jpg",
+   "filename": "vlcsnap-2023-09-13-11h30m08s491_png.rf.bb79e2403035944ed629fe8bedcbb23c.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-13-11h30m13s795_png.rf.2e0107300e77f06ee645d3aff7f11aea.jpg",
+   "filename": "vlcsnap-2023-09-13-11h30m13s795_png.rf.2e0107300e77f06ee645d3aff7f11aea.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-13-11h31m10s975_png.rf.08412fdf9bbf948c645d6f852db5016f.jpg",
+   "filename": "vlcsnap-2023-09-13-11h31m10s975_png.rf.08412fdf9bbf948c645d6f852db5016f.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-13-11h33m26s575_png.rf.5d11e7e362e43b775d7a3d48ab31239d.jpg",
+   "filename": "vlcsnap-2023-09-13-11h33m26s575_png.rf.5d11e7e362e43b775d7a3d48ab31239d.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-13-11h33m28s705_png.rf.83c282d1540123fce3d78cf083375e2e.jpg",
+   "filename": "vlcsnap-2023-09-13-11h33m28s705_png.rf.83c282d1540123fce3d78cf083375e2e.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-13-11h34m27s884_png.rf.0cbe8057cd3ba7fd6d8f0483c9f53784.jpg",
+   "filename": "vlcsnap-2023-09-13-11h34m27s884_png.rf.0cbe8057cd3ba7fd6d8f0483c9f53784.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0.3329,
+    "result": [
+     {
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "original_width": 320,
+      "original_height": 320,
+      "image_rotation": 0,
+      "value": {
+       "x": 38.30345630645752,
+       "y": 43.61464500427246,
+       "width": 11.69790267944336,
+       "height": 51.71719551086426,
+       "rotation": 0,
+       "rectanglelabels": [
+        "pedestrian"
+       ]
+      },
+      "score": 0.3931
+     },
+     {
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "original_width": 320,
+      "original_height": 320,
+      "image_rotation": 0,
+      "value": {
+       "x": 53.8667631149292,
+       "y": 39.842119216918945,
+       "width": 10.744180679321289,
+       "height": 40.32529830932617,
+       "rotation": 0,
+       "rectanglelabels": [
+        "pedestrian"
+       ]
+      },
+      "score": 0.2728
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-13-11h57m08s885_png.rf.e7b71c3b9c16f9ee91cece9492ca83e0.jpg",
+   "filename": "vlcsnap-2023-09-13-11h57m08s885_png.rf.e7b71c3b9c16f9ee91cece9492ca83e0.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0.3174,
+    "result": [
+     {
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "original_width": 320,
+      "original_height": 320,
+      "image_rotation": 0,
+      "value": {
+       "x": 40.948219299316406,
+       "y": 21.202688217163086,
+       "width": 5.525503158569336,
+       "height": 27.018814086914062,
+       "rotation": 0,
+       "rectanglelabels": [
+        "pedestrian"
+       ]
+      },
+      "score": 0.3174
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-13-11h57m17s372_png.rf.f29b8dad6d35d7c7c40f3a7c27981aa4.jpg",
+   "filename": "vlcsnap-2023-09-13-11h57m17s372_png.rf.f29b8dad6d35d7c7c40f3a7c27981aa4.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0.3584,
+    "result": [
+     {
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "original_width": 320,
+      "original_height": 320,
+      "image_rotation": 0,
+      "value": {
+       "x": 42.289438247680664,
+       "y": 15.536613464355469,
+       "width": 2.777690887451172,
+       "height": 13.475189208984375,
+       "rotation": 0,
+       "rectanglelabels": [
+        "pedestrian"
+       ]
+      },
+      "score": 0.404
+     },
+     {
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "original_width": 320,
+      "original_height": 320,
+      "image_rotation": 0,
+      "value": {
+       "x": 53.268675804138184,
+       "y": 39.78405952453613,
+       "width": 11.10544204711914,
+       "height": 40.81672668457031,
+       "rotation": 0,
+       "rectanglelabels": [
+        "pedestrian"
+       ]
+      },
+      "score": 0.3128
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-13-11h57m19s563_png.rf.e9147526ab8d13f5bf1d5dfc3202260d.jpg",
+   "filename": "vlcsnap-2023-09-13-11h57m19s563_png.rf.e9147526ab8d13f5bf1d5dfc3202260d.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-13-13h01m29s776_png.rf.e0c87ef4a1e76894469a2a9741199a08.jpg",
+   "filename": "vlcsnap-2023-09-13-13h01m29s776_png.rf.e0c87ef4a1e76894469a2a9741199a08.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0.2777,
+    "result": [
+     {
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "original_width": 320,
+      "original_height": 320,
+      "image_rotation": 0,
+      "value": {
+       "x": 63.501973152160645,
+       "y": 39.777934551239014,
+       "width": 9.223775863647461,
+       "height": 10.001146793365479,
+       "rotation": 0,
+       "rectanglelabels": [
+        "truck"
+       ]
+      },
+      "score": 0.2777
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-13-13h01m40s745_png.rf.7c2eb42911c3246c326fd69edaa96a60.jpg",
+   "filename": "vlcsnap-2023-09-13-13h01m40s745_png.rf.7c2eb42911c3246c326fd69edaa96a60.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0.4018,
+    "result": [
+     {
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "original_width": 320,
+      "original_height": 320,
+      "image_rotation": 0,
+      "value": {
+       "x": 44.61435317993164,
+       "y": 46.43791198730469,
+       "width": 5.285530090332031,
+       "height": 27.613744735717773,
+       "rotation": 0,
+       "rectanglelabels": [
+        "pedestrian"
+       ]
+      },
+      "score": 0.2994
+     },
+     {
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "original_width": 320,
+      "original_height": 320,
+      "image_rotation": 0,
+      "value": {
+       "x": 79.48253631591797,
+       "y": 40.79638481140137,
+       "width": 15.76925277709961,
+       "height": 19.801006317138672,
+       "rotation": 0,
+       "rectanglelabels": [
+        "truck"
+       ]
+      },
+      "score": 0.4596
+     },
+     {
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "original_width": 320,
+      "original_height": 320,
+      "image_rotation": 0,
+      "value": {
+       "x": 79.39160346984863,
+       "y": 40.81671714782715,
+       "width": 15.898914337158203,
+       "height": 20.013580322265625,
+       "rotation": 0,
+       "rectanglelabels": [
+        "bus"
+       ]
+      },
+      "score": 0.4463
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-13-13h02m10s743_png.rf.351daa1cf99cf0cb429320ed62f39c2b.jpg",
+   "filename": "vlcsnap-2023-09-13-13h02m10s743_png.rf.351daa1cf99cf0cb429320ed62f39c2b.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0.4058,
+    "result": [
+     {
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "original_width": 320,
+      "original_height": 320,
+      "image_rotation": 0,
+      "value": {
+       "x": 43.985090255737305,
+       "y": 14.974377155303955,
+       "width": 3.1042957305908203,
+       "height": 12.616076469421387,
+       "rotation": 0,
+       "rectanglelabels": [
+        "pedestrian"
+       ]
+      },
+      "score": 0.4058
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-13-13h02m15s414_png.rf.a88de8ad19d8e7b92b8ad077608f8076.jpg",
+   "filename": "vlcsnap-2023-09-13-13h02m15s414_png.rf.a88de8ad19d8e7b92b8ad077608f8076.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0.3828,
+    "result": [
+     {
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "original_width": 320,
+      "original_height": 320,
+      "image_rotation": 0,
+      "value": {
+       "x": 56.17058753967285,
+       "y": 39.955077171325684,
+       "width": 8.10028076171875,
+       "height": 24.365673065185547,
+       "rotation": 0,
+       "rectanglelabels": [
+        "pedestrian"
+       ]
+      },
+      "score": 0.4588
+     },
+     {
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "original_width": 320,
+      "original_height": 320,
+      "image_rotation": 0,
+      "value": {
+       "x": 43.505988121032715,
+       "y": 15.262808799743652,
+       "width": 4.003896713256836,
+       "height": 18.566646575927734,
+       "rotation": 0,
+       "rectanglelabels": [
+        "pedestrian"
+       ]
+      },
+      "score": 0.3068
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-13-13h02m17s542_png.rf.2b05b0c2a24b07fbae08f48dedab20dd.jpg",
+   "filename": "vlcsnap-2023-09-13-13h02m17s542_png.rf.2b05b0c2a24b07fbae08f48dedab20dd.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0.4275,
+    "result": [
+     {
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "original_width": 320,
+      "original_height": 320,
+      "image_rotation": 0,
+      "value": {
+       "x": 43.22746753692627,
+       "y": 16.361947059631348,
+       "width": 4.367198944091797,
+       "height": 18.745121955871582,
+       "rotation": 0,
+       "rectanglelabels": [
+        "pedestrian"
+       ]
+      },
+      "score": 0.4275
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-13-13h02m25s975_png.rf.33f38f646a191e2ed991c42205c9e29f.jpg",
+   "filename": "vlcsnap-2023-09-13-13h02m25s975_png.rf.33f38f646a191e2ed991c42205c9e29f.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-13-13h02m27s747_png.rf.ed424eee237a8107bdc8fcfd05e0d39f.jpg",
+   "filename": "vlcsnap-2023-09-13-13h02m27s747_png.rf.ed424eee237a8107bdc8fcfd05e0d39f.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-13-13h02m38s019_png.rf.02706ee5457099117547012cf65e5e5c.jpg",
+   "filename": "vlcsnap-2023-09-13-13h02m38s019_png.rf.02706ee5457099117547012cf65e5e5c.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-13-13h03m05s379_png.rf.629d1576d07fc7ae998f4d13bd3ee7a5.jpg",
+   "filename": "vlcsnap-2023-09-13-13h03m05s379_png.rf.629d1576d07fc7ae998f4d13bd3ee7a5.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0.3168,
+    "result": [
+     {
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "original_width": 320,
+      "original_height": 320,
+      "image_rotation": 0,
+      "value": {
+       "x": 38.50936412811279,
+       "y": 44.631614685058594,
+       "width": 12.8826904296875,
+       "height": 52.204341888427734,
+       "rotation": 0,
+       "rectanglelabels": [
+        "pedestrian"
+       ]
+      },
+      "score": 0.3168
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-13-13h03m16s288_png.rf.abd0e656d7a69c8075d8df1878eaa99d.jpg",
+   "filename": "vlcsnap-2023-09-13-13h03m16s288_png.rf.abd0e656d7a69c8075d8df1878eaa99d.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-13-13h03m18s157_png.rf.ca1e3cdfe6c401557e4a54a80d06051c.jpg",
+   "filename": "vlcsnap-2023-09-13-13h03m18s157_png.rf.ca1e3cdfe6c401557e4a54a80d06051c.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0.4082,
+    "result": [
+     {
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "original_width": 320,
+      "original_height": 320,
+      "image_rotation": 0,
+      "value": {
+       "x": 90.09613037109375,
+       "y": 26.515231132507324,
+       "width": 9.849090576171875,
+       "height": 25.508875846862793,
+       "rotation": 0,
+       "rectanglelabels": [
+        "Car"
+       ]
+      },
+      "score": 0.4082
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-13-13h03m21s705_png.rf.8696ad25c8a00b8dd32c696705460c65.jpg",
+   "filename": "vlcsnap-2023-09-13-13h03m21s705_png.rf.8696ad25c8a00b8dd32c696705460c65.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0.6025,
+    "result": [
+     {
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "original_width": 320,
+      "original_height": 320,
+      "image_rotation": 0,
+      "value": {
+       "x": 42.27663040161133,
+       "y": 13.931268453598022,
+       "width": 2.7795028686523438,
+       "height": 12.339202165603638,
+       "rotation": 0,
+       "rectanglelabels": [
+        "pedestrian"
+       ]
+      },
+      "score": 0.6025
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-13-13h06m21s231_png.rf.7b81a0a3cf934ad091908de9a81cb9ae.jpg",
+   "filename": "vlcsnap-2023-09-13-13h06m21s231_png.rf.7b81a0a3cf934ad091908de9a81cb9ae.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-13-13h06m26s456_png.rf.bda639950aaa43d4b788b3db954cab36.jpg",
+   "filename": "vlcsnap-2023-09-13-13h06m26s456_png.rf.bda639950aaa43d4b788b3db954cab36.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-13-13h06m53s257_png.rf.1d3c84ac231d7fad2afa6209ff1f2856.jpg",
+   "filename": "vlcsnap-2023-09-13-13h06m53s257_png.rf.1d3c84ac231d7fad2afa6209ff1f2856.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0.3791,
+    "result": [
+     {
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "original_width": 320,
+      "original_height": 320,
+      "image_rotation": 0,
+      "value": {
+       "x": 56.62778377532959,
+       "y": 39.86167669296265,
+       "width": 7.442426681518555,
+       "height": 24.36779260635376,
+       "rotation": 0,
+       "rectanglelabels": [
+        "pedestrian"
+       ]
+      },
+      "score": 0.5041
+     },
+     {
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "original_width": 320,
+      "original_height": 320,
+      "image_rotation": 0,
+      "value": {
+       "x": 0.18729209899902344,
+       "y": 34.59169149398804,
+       "width": 54.41653251647949,
+       "height": 63.85845422744751,
+       "rotation": 0,
+       "rectanglelabels": [
+        "pedestrian"
+       ]
+      },
+      "score": 0.2542
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-13-13h10m58s340_png.rf.b4b747319c7c3ad0d56e6f2399400380.jpg",
+   "filename": "vlcsnap-2023-09-13-13h10m58s340_png.rf.b4b747319c7c3ad0d56e6f2399400380.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0.4396,
+    "result": [
+     {
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "original_width": 320,
+      "original_height": 320,
+      "image_rotation": 0,
+      "value": {
+       "x": 43.6586332321167,
+       "y": 14.56347942352295,
+       "width": 2.8829288482666016,
+       "height": 12.518181800842285,
+       "rotation": 0,
+       "rectanglelabels": [
+        "pedestrian"
+       ]
+      },
+      "score": 0.556
+     },
+     {
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "original_width": 320,
+      "original_height": 320,
+      "image_rotation": 0,
+      "value": {
+       "x": 56.75529479980469,
+       "y": 39.66554641723633,
+       "width": 7.3888397216796875,
+       "height": 24.05609130859375,
+       "rotation": 0,
+       "rectanglelabels": [
+        "pedestrian"
+       ]
+      },
+      "score": 0.3233
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-13-13h11m13s043_png.rf.b94a9e86bba5802087b272c709d4cfa2.jpg",
+   "filename": "vlcsnap-2023-09-13-13h11m13s043_png.rf.b94a9e86bba5802087b272c709d4cfa2.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0.4912,
+    "result": [
+     {
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "original_width": 320,
+      "original_height": 320,
+      "image_rotation": 0,
+      "value": {
+       "x": 39.24781084060669,
+       "y": 26.356003284454346,
+       "width": 11.365792751312256,
+       "height": 45.56974172592163,
+       "rotation": 0,
+       "rectanglelabels": [
+        "pedestrian"
+       ]
+      },
+      "score": 0.5215
+     },
+     {
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "original_width": 320,
+      "original_height": 320,
+      "image_rotation": 0,
+      "value": {
+       "x": 56.902337074279785,
+       "y": 39.995434284210205,
+       "width": 7.139568328857422,
+       "height": 24.59195852279663,
+       "rotation": 0,
+       "rectanglelabels": [
+        "pedestrian"
+       ]
+      },
+      "score": 0.461
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-13-13h11m27s332_png.rf.bb92f14091586f5d113a9f3eb2a2fefb.jpg",
+   "filename": "vlcsnap-2023-09-13-13h11m27s332_png.rf.bb92f14091586f5d113a9f3eb2a2fefb.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0.2993,
+    "result": [
+     {
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "original_width": 320,
+      "original_height": 320,
+      "image_rotation": 0,
+      "value": {
+       "x": 79.6792459487915,
+       "y": 32.764081954956055,
+       "width": 2.351832389831543,
+       "height": 8.148002624511719,
+       "rotation": 0,
+       "rectanglelabels": [
+        "pedestrian"
+       ]
+      },
+      "score": 0.3265
+     },
+     {
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "original_width": 320,
+      "original_height": 320,
+      "image_rotation": 0,
+      "value": {
+       "x": 56.93009376525879,
+       "y": 39.82649803161621,
+       "width": 7.004585266113281,
+       "height": 24.677696228027344,
+       "rotation": 0,
+       "rectanglelabels": [
+        "pedestrian"
+       ]
+      },
+      "score": 0.2721
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-13-13h11m33s736_png.rf.d321b9030b10f0641f5cbdc875e17871.jpg",
+   "filename": "vlcsnap-2023-09-13-13h11m33s736_png.rf.d321b9030b10f0641f5cbdc875e17871.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0.3783,
+    "result": [
+     {
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "original_width": 320,
+      "original_height": 320,
+      "image_rotation": 0,
+      "value": {
+       "x": 42.64055252075195,
+       "y": 22.602181434631348,
+       "width": 5.097332000732422,
+       "height": 26.98044776916504,
+       "rotation": 0,
+       "rectanglelabels": [
+        "pedestrian"
+       ]
+      },
+      "score": 0.3783
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-13-13h18m05s752_png.rf.ddaceb78d7a12f5484e5470929e854ad.jpg",
+   "filename": "vlcsnap-2023-09-13-13h18m05s752_png.rf.ddaceb78d7a12f5484e5470929e854ad.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0.2933,
+    "result": [
+     {
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "original_width": 320,
+      "original_height": 320,
+      "image_rotation": 0,
+      "value": {
+       "x": 66.79789543151855,
+       "y": 40.03488540649414,
+       "width": 11.788597106933594,
+       "height": 11.189117431640625,
+       "rotation": 0,
+       "rectanglelabels": [
+        "bus"
+       ]
+      },
+      "score": 0.2933
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-13-13h18m21s647_png.rf.10f977fe76d8ce2fb34f5d38a31716bc.jpg",
+   "filename": "vlcsnap-2023-09-13-13h18m21s647_png.rf.10f977fe76d8ce2fb34f5d38a31716bc.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-13-13h18m42s740_png.rf.6b3398a1198a5d2dead041bde44ace3e.jpg",
+   "filename": "vlcsnap-2023-09-13-13h18m42s740_png.rf.6b3398a1198a5d2dead041bde44ace3e.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-13-13h18m44s666_png.rf.9f610dd88628faf838fd671d7b4d8ccd.jpg",
+   "filename": "vlcsnap-2023-09-13-13h18m44s666_png.rf.9f610dd88628faf838fd671d7b4d8ccd.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-13-13h18m48s464_png.rf.024b056c5939e308401a91161208e313.jpg",
+   "filename": "vlcsnap-2023-09-13-13h18m48s464_png.rf.024b056c5939e308401a91161208e313.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0.4353,
+    "result": [
+     {
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "original_width": 320,
+      "original_height": 320,
+      "image_rotation": 0,
+      "value": {
+       "x": 51.723384857177734,
+       "y": 20.167813301086426,
+       "width": 5.370349884033203,
+       "height": 25.716543197631836,
+       "rotation": 0,
+       "rectanglelabels": [
+        "pedestrian"
+       ]
+      },
+      "score": 0.5482
+     },
+     {
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "original_width": 320,
+      "original_height": 320,
+      "image_rotation": 0,
+      "value": {
+       "x": 72.23104000091553,
+       "y": 25.10631561279297,
+       "width": 2.143125534057617,
+       "height": 6.921300888061523,
+       "rotation": 0,
+       "rectanglelabels": [
+        "pedestrian"
+       ]
+      },
+      "score": 0.3223
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-13-13h18m58s137_png.rf.d80009d0185fe2b55be87b3d10e4bced.jpg",
+   "filename": "vlcsnap-2023-09-13-13h18m58s137_png.rf.d80009d0185fe2b55be87b3d10e4bced.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0.2742,
+    "result": [
+     {
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "original_width": 320,
+      "original_height": 320,
+      "image_rotation": 0,
+      "value": {
+       "x": 54.550790786743164,
+       "y": 34.77328062057495,
+       "width": 9.600868225097656,
+       "height": 42.03418970108032,
+       "rotation": 0,
+       "rectanglelabels": [
+        "pedestrian"
+       ]
+      },
+      "score": 0.2742
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-13-13h19m15s142_png.rf.e31184105640d1ef7b1b430ec40c6411.jpg",
+   "filename": "vlcsnap-2023-09-13-13h19m15s142_png.rf.e31184105640d1ef7b1b430ec40c6411.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0.6456,
+    "result": [
+     {
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "original_width": 320,
+      "original_height": 320,
+      "image_rotation": 0,
+      "value": {
+       "x": 53.5787296295166,
+       "y": 39.860944747924805,
+       "width": 15.601663589477539,
+       "height": 56.12764358520508,
+       "rotation": 0,
+       "rectanglelabels": [
+        "pedestrian"
+       ]
+      },
+      "score": 0.6456
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-13-13h23m53s295_png.rf.0a4fccad2904d3a971b27d7b0e00cb8a.jpg",
+   "filename": "vlcsnap-2023-09-13-13h23m53s295_png.rf.0a4fccad2904d3a971b27d7b0e00cb8a.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0.7834,
+    "result": [
+     {
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "original_width": 320,
+      "original_height": 320,
+      "image_rotation": 0,
+      "value": {
+       "x": 28.165087699890137,
+       "y": 15.392992496490479,
+       "width": 20.052671432495117,
+       "height": 14.567885398864746,
+       "rotation": 0,
+       "rectanglelabels": [
+        "Car"
+       ]
+      },
+      "score": 0.7834
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-13-13h24m30s785_png.rf.f41fc8693c86d1e810fe6bbb33d18f88.jpg",
+   "filename": "vlcsnap-2023-09-13-13h24m30s785_png.rf.f41fc8693c86d1e810fe6bbb33d18f88.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-13-13h31m46s097_png.rf.113a5a1a2788a58b4949c106b46c14c1.jpg",
+   "filename": "vlcsnap-2023-09-13-13h31m46s097_png.rf.113a5a1a2788a58b4949c106b46c14c1.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0.5235,
+    "result": [
+     {
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "original_width": 320,
+      "original_height": 320,
+      "image_rotation": 0,
+      "value": {
+       "x": 27.29515552520752,
+       "y": 15.620510578155518,
+       "width": 20.61568260192871,
+       "height": 15.898728370666504,
+       "rotation": 0,
+       "rectanglelabels": [
+        "Car"
+       ]
+      },
+      "score": 0.7935
+     },
+     {
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "original_width": 320,
+      "original_height": 320,
+      "image_rotation": 0,
+      "value": {
+       "x": 18.054466247558594,
+       "y": 18.334851264953613,
+       "width": 5.900416374206543,
+       "height": 5.303025245666504,
+       "rotation": 0,
+       "rectanglelabels": [
+        "Car"
+       ]
+      },
+      "score": 0.2535
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-13-13h34m22s048_png.rf.cf47245aad2e915344d9fdffc137cdb9.jpg",
+   "filename": "vlcsnap-2023-09-13-13h34m22s048_png.rf.cf47245aad2e915344d9fdffc137cdb9.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0.4812,
+    "result": [
+     {
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "original_width": 320,
+      "original_height": 320,
+      "image_rotation": 0,
+      "value": {
+       "x": 71.0246467590332,
+       "y": 45.43253421783447,
+       "width": 6.138496398925781,
+       "height": 30.416955947875977,
+       "rotation": 0,
+       "rectanglelabels": [
+        "pedestrian"
+       ]
+      },
+      "score": 0.7014
+     },
+     {
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "original_width": 320,
+      "original_height": 320,
+      "image_rotation": 0,
+      "value": {
+       "x": 25.77907085418701,
+       "y": 43.401312828063965,
+       "width": 6.015410423278809,
+       "height": 5.285377502441406,
+       "rotation": 0,
+       "rectanglelabels": [
+        "Car"
+       ]
+      },
+      "score": 0.4061
+     },
+     {
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "original_width": 320,
+      "original_height": 320,
+      "image_rotation": 0,
+      "value": {
+       "x": 20.93465805053711,
+       "y": 43.556623458862305,
+       "width": 4.976963996887207,
+       "height": 5.071620941162109,
+       "rotation": 0,
+       "rectanglelabels": [
+        "Car"
+       ]
+      },
+      "score": 0.3361
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-13-13h34m26s034_png.rf.4f0d033446390f64cac5d95fa06d14ed.jpg",
+   "filename": "vlcsnap-2023-09-13-13h34m26s034_png.rf.4f0d033446390f64cac5d95fa06d14ed.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0.5237,
+    "result": [
+     {
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "original_width": 320,
+      "original_height": 320,
+      "image_rotation": 0,
+      "value": {
+       "x": 79.66495513916016,
+       "y": 45.101280212402344,
+       "width": 6.5642547607421875,
+       "height": 25.074968338012695,
+       "rotation": 0,
+       "rectanglelabels": [
+        "pedestrian"
+       ]
+      },
+      "score": 0.6266
+     },
+     {
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "original_width": 320,
+      "original_height": 320,
+      "image_rotation": 0,
+      "value": {
+       "x": 20.72413444519043,
+       "y": 43.77429962158203,
+       "width": 4.887080192565918,
+       "height": 4.8462677001953125,
+       "rotation": 0,
+       "rectanglelabels": [
+        "Car"
+       ]
+      },
+      "score": 0.492
+     },
+     {
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "original_width": 320,
+      "original_height": 320,
+      "image_rotation": 0,
+      "value": {
+       "x": 26.462161540985107,
+       "y": 43.260087966918945,
+       "width": 5.677084922790527,
+       "height": 5.335750579833984,
+       "rotation": 0,
+       "rectanglelabels": [
+        "Car"
+       ]
+      },
+      "score": 0.4526
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-13-13h34m28s446_png.rf.845a3110b7b6c65c9f7633819a907249.jpg",
+   "filename": "vlcsnap-2023-09-13-13h34m28s446_png.rf.845a3110b7b6c65c9f7633819a907249.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0.4719,
+    "result": [
+     {
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "original_width": 320,
+      "original_height": 320,
+      "image_rotation": 0,
+      "value": {
+       "x": 83.77967834472656,
+       "y": 44.87494945526123,
+       "width": 5.116462707519531,
+       "height": 18.804025650024414,
+       "rotation": 0,
+       "rectanglelabels": [
+        "pedestrian"
+       ]
+      },
+      "score": 0.4719
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-13-13h34m32s074_png.rf.7e9be9176918689d26b67cdd2dee7ee5.jpg",
+   "filename": "vlcsnap-2023-09-13-13h34m32s074_png.rf.7e9be9176918689d26b67cdd2dee7ee5.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0.3211,
+    "result": [
+     {
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "original_width": 320,
+      "original_height": 320,
+      "image_rotation": 0,
+      "value": {
+       "x": 21.00374698638916,
+       "y": 43.67152214050293,
+       "width": 4.773921966552734,
+       "height": 4.950141906738281,
+       "rotation": 0,
+       "rectanglelabels": [
+        "Car"
+       ]
+      },
+      "score": 0.357
+     },
+     {
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "original_width": 320,
+      "original_height": 320,
+      "image_rotation": 0,
+      "value": {
+       "x": 26.49853229522705,
+       "y": 43.40747833251953,
+       "width": 5.741434097290039,
+       "height": 5.145196914672852,
+       "rotation": 0,
+       "rectanglelabels": [
+        "Car"
+       ]
+      },
+      "score": 0.2851
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-13-13h36m04s587_png.rf.55f935ca58eef42272f5021f211892ad.jpg",
+   "filename": "vlcsnap-2023-09-13-13h36m04s587_png.rf.55f935ca58eef42272f5021f211892ad.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0.4829,
+    "result": [
+     {
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "original_width": 320,
+      "original_height": 320,
+      "image_rotation": 0,
+      "value": {
+       "x": 42.5003719329834,
+       "y": 37.28200912475586,
+       "width": 9.381046295166016,
+       "height": 43.326568603515625,
+       "rotation": 0,
+       "rectanglelabels": [
+        "pedestrian"
+       ]
+      },
+      "score": 0.4465
+     },
+     {
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "original_width": 320,
+      "original_height": 320,
+      "image_rotation": 0,
+      "value": {
+       "x": 33.22817802429199,
+       "y": 12.65726089477539,
+       "width": 9.779415130615234,
+       "height": 5.4401445388793945,
+       "rotation": 0,
+       "rectanglelabels": [
+        "Car"
+       ]
+      },
+      "score": 0.5192
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-13-13h36m08s821_png.rf.b1c1dbe736ea2fe34f345f4b78cce203.jpg",
+   "filename": "vlcsnap-2023-09-13-13h36m08s821_png.rf.b1c1dbe736ea2fe34f345f4b78cce203.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0.4071,
+    "result": [
+     {
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "original_width": 320,
+      "original_height": 320,
+      "image_rotation": 0,
+      "value": {
+       "x": 33.16394329071045,
+       "y": 13.256659507751465,
+       "width": 9.965767860412598,
+       "height": 4.854946136474609,
+       "rotation": 0,
+       "rectanglelabels": [
+        "Car"
+       ]
+      },
+      "score": 0.5385
+     },
+     {
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "original_width": 320,
+      "original_height": 320,
+      "image_rotation": 0,
+      "value": {
+       "x": 21.104655265808105,
+       "y": 15.3924560546875,
+       "width": 4.300212860107422,
+       "height": 4.94370698928833,
+       "rotation": 0,
+       "rectanglelabels": [
+        "Car"
+       ]
+      },
+      "score": 0.2756
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-13-13h36m38s012_png.rf.7a1a68ae0f6623ec3ed0b3234c559de5.jpg",
+   "filename": "vlcsnap-2023-09-13-13h36m38s012_png.rf.7a1a68ae0f6623ec3ed0b3234c559de5.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0.4145,
+    "result": [
+     {
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "original_width": 320,
+      "original_height": 320,
+      "image_rotation": 0,
+      "value": {
+       "x": 33.276848793029785,
+       "y": 12.768638134002686,
+       "width": 10.15838623046875,
+       "height": 5.310673713684082,
+       "rotation": 0,
+       "rectanglelabels": [
+        "bus"
+       ]
+      },
+      "score": 0.4411
+     },
+     {
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "original_width": 320,
+      "original_height": 320,
+      "image_rotation": 0,
+      "value": {
+       "x": 33.23906898498535,
+       "y": 12.740159034729004,
+       "width": 10.142426490783691,
+       "height": 5.35247802734375,
+       "rotation": 0,
+       "rectanglelabels": [
+        "Car"
+       ]
+      },
+      "score": 0.3879
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-13-13h36m49s046_png.rf.de9116c17c5a4a70de53531321b0e361.jpg",
+   "filename": "vlcsnap-2023-09-13-13h36m49s046_png.rf.de9116c17c5a4a70de53531321b0e361.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0.5455,
+    "result": [
+     {
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "original_width": 320,
+      "original_height": 320,
+      "image_rotation": 0,
+      "value": {
+       "x": 29.7080135345459,
+       "y": 29.737727642059326,
+       "width": 8.430719375610352,
+       "height": 32.345335483551025,
+       "rotation": 0,
+       "rectanglelabels": [
+        "pedestrian"
+       ]
+      },
+      "score": 0.6827
+     },
+     {
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "original_width": 320,
+      "original_height": 320,
+      "image_rotation": 0,
+      "value": {
+       "x": 33.112144470214844,
+       "y": 12.619237899780273,
+       "width": 10.082144737243652,
+       "height": 5.426845550537109,
+       "rotation": 0,
+       "rectanglelabels": [
+        "Car"
+       ]
+      },
+      "score": 0.4084
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-13-13h36m54s763_png.rf.23f3c2c0832124bee15dedeaeff9ff70.jpg",
+   "filename": "vlcsnap-2023-09-13-13h36m54s763_png.rf.23f3c2c0832124bee15dedeaeff9ff70.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0.4189,
+    "result": [
+     {
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "original_width": 320,
+      "original_height": 320,
+      "image_rotation": 0,
+      "value": {
+       "x": 33.25417995452881,
+       "y": 12.679548263549805,
+       "width": 9.93710994720459,
+       "height": 5.405206680297852,
+       "rotation": 0,
+       "rectanglelabels": [
+        "Car"
+       ]
+      },
+      "score": 0.4189
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-13-13h37m07s275_png.rf.de9e10913faedf1d9faa5a2770134b8b.jpg",
+   "filename": "vlcsnap-2023-09-13-13h37m07s275_png.rf.de9e10913faedf1d9faa5a2770134b8b.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0.5957,
+    "result": [
+     {
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "original_width": 320,
+      "original_height": 320,
+      "image_rotation": 0,
+      "value": {
+       "x": 39.656269550323486,
+       "y": 12.905054092407227,
+       "width": 10.111615657806396,
+       "height": 10.291967391967773,
+       "rotation": 0,
+       "rectanglelabels": [
+        "Car"
+       ]
+      },
+      "score": 0.6446
+     },
+     {
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "original_width": 320,
+      "original_height": 320,
+      "image_rotation": 0,
+      "value": {
+       "x": 33.13948631286621,
+       "y": 12.800548076629639,
+       "width": 8.781261444091797,
+       "height": 5.34092903137207,
+       "rotation": 0,
+       "rectanglelabels": [
+        "Car"
+       ]
+      },
+      "score": 0.5467
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-13-13h37m11s836_png.rf.3ba8e9720420b9ba3ef4f2d41e02a8a0.jpg",
+   "filename": "vlcsnap-2023-09-13-13h37m11s836_png.rf.3ba8e9720420b9ba3ef4f2d41e02a8a0.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0.4739,
+    "result": [
+     {
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "original_width": 320,
+      "original_height": 320,
+      "image_rotation": 0,
+      "value": {
+       "x": 33.126187324523926,
+       "y": 12.65980839729309,
+       "width": 10.516519546508789,
+       "height": 5.4347825050354,
+       "rotation": 0,
+       "rectanglelabels": [
+        "Car"
+       ]
+      },
+      "score": 0.4739
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-13-13h37m14s706_png.rf.7a52a946987006518d8b7a96a13b3dc1.jpg",
+   "filename": "vlcsnap-2023-09-13-13h37m14s706_png.rf.7a52a946987006518d8b7a96a13b3dc1.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0.4334,
+    "result": [
+     {
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "original_width": 320,
+      "original_height": 320,
+      "image_rotation": 0,
+      "value": {
+       "x": 0.043015480041503906,
+       "y": 27.216050624847412,
+       "width": 34.08008813858032,
+       "height": 71.13510370254517,
+       "rotation": 0,
+       "rectanglelabels": [
+        "pedestrian"
+       ]
+      },
+      "score": 0.4593
+     },
+     {
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "original_width": 320,
+      "original_height": 320,
+      "image_rotation": 0,
+      "value": {
+       "x": 33.11558723449707,
+       "y": 12.761232852935791,
+       "width": 10.491433143615723,
+       "height": 5.342540740966797,
+       "rotation": 0,
+       "rectanglelabels": [
+        "bus"
+       ]
+      },
+      "score": 0.4075
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-13-13h38m34s569_png.rf.2b450faa186496d312b045df6d948c3b.jpg",
+   "filename": "vlcsnap-2023-09-13-13h38m34s569_png.rf.2b450faa186496d312b045df6d948c3b.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-13-13h38m37s619_png.rf.f7c4b3d9ec80e9deea9866796403c76a.jpg",
+   "filename": "vlcsnap-2023-09-13-13h38m37s619_png.rf.f7c4b3d9ec80e9deea9866796403c76a.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-13-13h38m49s833_png.rf.deba4e08bb612bd453739d10cf542fdf.jpg",
+   "filename": "vlcsnap-2023-09-13-13h38m49s833_png.rf.deba4e08bb612bd453739d10cf542fdf.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-13-13h48m38s520_png.rf.cca2eb8fb267d8f8a0047253535b1115.jpg",
+   "filename": "vlcsnap-2023-09-13-13h48m38s520_png.rf.cca2eb8fb267d8f8a0047253535b1115.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0.4126,
+    "result": [
+     {
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "original_width": 320,
+      "original_height": 320,
+      "image_rotation": 0,
+      "value": {
+       "x": 12.430498600006104,
+       "y": 33.475050926208496,
+       "width": 8.759467601776123,
+       "height": 31.401691436767578,
+       "rotation": 0,
+       "rectanglelabels": [
+        "pedestrian"
+       ]
+      },
+      "score": 0.495
+     },
+     {
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "original_width": 320,
+      "original_height": 320,
+      "image_rotation": 0,
+      "value": {
+       "x": 0.06250381469726562,
+       "y": 32.21447944641113,
+       "width": 35.704970359802246,
+       "height": 66.40223503112793,
+       "rotation": 0,
+       "rectanglelabels": [
+        "pedestrian"
+       ]
+      },
+      "score": 0.2738
+     },
+     {
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "original_width": 320,
+      "original_height": 320,
+      "image_rotation": 0,
+      "value": {
+       "x": 33.207855224609375,
+       "y": 12.647068500518799,
+       "width": 10.433015823364258,
+       "height": 5.456180572509766,
+       "rotation": 0,
+       "rectanglelabels": [
+        "Car"
+       ]
+      },
+      "score": 0.4691
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-13-13h48m40s301_png.rf.de835df1e5feecc396f6b02311db1ccb.jpg",
+   "filename": "vlcsnap-2023-09-13-13h48m40s301_png.rf.de835df1e5feecc396f6b02311db1ccb.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0.3487,
+    "result": [
+     {
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "original_width": 320,
+      "original_height": 320,
+      "image_rotation": 0,
+      "value": {
+       "x": 33.131232261657715,
+       "y": 12.692770957946777,
+       "width": 10.055184364318848,
+       "height": 5.387115478515625,
+       "rotation": 0,
+       "rectanglelabels": [
+        "Car"
+       ]
+      },
+      "score": 0.3487
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-13-13h48m45s556_png.rf.3d7c329d3534d8c0a8a80d678d76c79e.jpg",
+   "filename": "vlcsnap-2023-09-13-13h48m45s556_png.rf.3d7c329d3534d8c0a8a80d678d76c79e.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-13-13h48m46s967_png.rf.e8aa65804ece93a84c85075a36ca7abc.jpg",
+   "filename": "vlcsnap-2023-09-13-13h48m46s967_png.rf.e8aa65804ece93a84c85075a36ca7abc.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0.3719,
+    "result": [
+     {
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "original_width": 320,
+      "original_height": 320,
+      "image_rotation": 0,
+      "value": {
+       "x": 33.303890228271484,
+       "y": 12.74036169052124,
+       "width": 10.087928771972656,
+       "height": 5.377101898193359,
+       "rotation": 0,
+       "rectanglelabels": [
+        "bus"
+       ]
+      },
+      "score": 0.3719
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-13-13h48m49s171_png.rf.aabc471bc3c35b752610cfac441f1a9f.jpg",
+   "filename": "vlcsnap-2023-09-13-13h48m49s171_png.rf.aabc471bc3c35b752610cfac441f1a9f.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0.3878,
+    "result": [
+     {
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "original_width": 320,
+      "original_height": 320,
+      "image_rotation": 0,
+      "value": {
+       "x": 33.29460144042969,
+       "y": 12.672586441040039,
+       "width": 10.036430358886719,
+       "height": 5.442609786987305,
+       "rotation": 0,
+       "rectanglelabels": [
+        "Car"
+       ]
+      },
+      "score": 0.3878
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-13-13h48m55s556_png.rf.92ff40ab91fb9aeb63e858b8cc9acaa8.jpg",
+   "filename": "vlcsnap-2023-09-13-13h48m55s556_png.rf.92ff40ab91fb9aeb63e858b8cc9acaa8.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-13-13h49m09s100_png.rf.2aa4fb244e9f566875c532d18629a2ae.jpg",
+   "filename": "vlcsnap-2023-09-13-13h49m09s100_png.rf.2aa4fb244e9f566875c532d18629a2ae.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0.3108,
+    "result": [
+     {
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "original_width": 320,
+      "original_height": 320,
+      "image_rotation": 0,
+      "value": {
+       "x": 33.21444034576416,
+       "y": 12.802345752716064,
+       "width": 10.191731452941895,
+       "height": 5.286624431610107,
+       "rotation": 0,
+       "rectanglelabels": [
+        "bus"
+       ]
+      },
+      "score": 0.3533
+     },
+     {
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "original_width": 320,
+      "original_height": 320,
+      "image_rotation": 0,
+      "value": {
+       "x": 21.21551513671875,
+       "y": 15.322446823120117,
+       "width": 4.110126495361328,
+       "height": 4.878809452056885,
+       "rotation": 0,
+       "rectanglelabels": [
+        "bus"
+       ]
+      },
+      "score": 0.2999
+     },
+     {
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "original_width": 320,
+      "original_height": 320,
+      "image_rotation": 0,
+      "value": {
+       "x": 33.1602144241333,
+       "y": 12.777972221374512,
+       "width": 10.130062103271484,
+       "height": 5.298895835876465,
+       "rotation": 0,
+       "rectanglelabels": [
+        "Car"
+       ]
+      },
+      "score": 0.2791
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-13-13h49m38s864_png.rf.32c0b977f6e4b2164648956a1710b28a.jpg",
+   "filename": "vlcsnap-2023-09-13-13h49m38s864_png.rf.32c0b977f6e4b2164648956a1710b28a.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0.4128,
+    "result": [
+     {
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "original_width": 320,
+      "original_height": 320,
+      "image_rotation": 0,
+      "value": {
+       "x": 33.24902057647705,
+       "y": 12.79610276222229,
+       "width": 9.599909782409668,
+       "height": 5.330657958984375,
+       "rotation": 0,
+       "rectanglelabels": [
+        "bus"
+       ]
+      },
+      "score": 0.4829
+     },
+     {
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "original_width": 320,
+      "original_height": 320,
+      "image_rotation": 0,
+      "value": {
+       "x": 44.54201698303223,
+       "y": 14.256367683410645,
+       "width": 11.015510559082031,
+       "height": 11.458907127380371,
+       "rotation": 0,
+       "rectanglelabels": [
+        "Car"
+       ]
+      },
+      "score": 0.3427
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-13-13h49m50s522_png.rf.6fa6a7af4b97e2b3efd5d3fd01df9d16.jpg",
+   "filename": "vlcsnap-2023-09-13-13h49m50s522_png.rf.6fa6a7af4b97e2b3efd5d3fd01df9d16.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0.5065,
+    "result": [
+     {
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "original_width": 320,
+      "original_height": 320,
+      "image_rotation": 0,
+      "value": {
+       "x": 49.12824630737305,
+       "y": 52.38597869873047,
+       "width": 10.417308807373047,
+       "height": 44.695777893066406,
+       "rotation": 0,
+       "rectanglelabels": [
+        "pedestrian"
+       ]
+      },
+      "score": 0.7586
+     },
+     {
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "original_width": 320,
+      "original_height": 320,
+      "image_rotation": 0,
+      "value": {
+       "x": 33.17295551300049,
+       "y": 13.189482688903809,
+       "width": 9.9896240234375,
+       "height": 4.943342208862305,
+       "rotation": 0,
+       "rectanglelabels": [
+        "bus"
+       ]
+      },
+      "score": 0.2543
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-13-13h50m21s665_png.rf.87bdb8f3622b1a06619821ec7ee9f8f9.jpg",
+   "filename": "vlcsnap-2023-09-13-13h50m21s665_png.rf.87bdb8f3622b1a06619821ec7ee9f8f9.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-27-10h11m28s931_png.rf.7ed02f845701ee87f5373faa378fdfb7.jpg",
+   "filename": "vlcsnap-2023-09-27-10h11m28s931_png.rf.7ed02f845701ee87f5373faa378fdfb7.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0.4711,
+    "result": [
+     {
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "original_width": 320,
+      "original_height": 320,
+      "image_rotation": 0,
+      "value": {
+       "x": 21.081364154815674,
+       "y": 48.09133529663086,
+       "width": 16.37648582458496,
+       "height": 14.825773239135742,
+       "rotation": 0,
+       "rectanglelabels": [
+        "truck"
+       ]
+      },
+      "score": 0.4711
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-27-10h12m26s865_png.rf.51d8a5f1c15aa58e7a93c9159715d749.jpg",
+   "filename": "vlcsnap-2023-09-27-10h12m26s865_png.rf.51d8a5f1c15aa58e7a93c9159715d749.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0.4199,
+    "result": [
+     {
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "original_width": 320,
+      "original_height": 320,
+      "image_rotation": 0,
+      "value": {
+       "x": 65.0628137588501,
+       "y": 43.73746395111084,
+       "width": 11.757898330688477,
+       "height": 13.786430358886719,
+       "rotation": 0,
+       "rectanglelabels": [
+        "truck"
+       ]
+      },
+      "score": 0.5637
+     },
+     {
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "original_width": 320,
+      "original_height": 320,
+      "image_rotation": 0,
+      "value": {
+       "x": 7.528436779975891,
+       "y": 54.53483581542969,
+       "width": 5.74943482875824,
+       "height": 4.436674118041992,
+       "rotation": 0,
+       "rectanglelabels": [
+        "Car"
+       ]
+      },
+      "score": 0.2761
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-27-10h44m25s064_png.rf.f6492a30d04bd3de75f372d07c237329.jpg",
+   "filename": "vlcsnap-2023-09-27-10h44m25s064_png.rf.f6492a30d04bd3de75f372d07c237329.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0.4121,
+    "result": [
+     {
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "original_width": 320,
+      "original_height": 320,
+      "image_rotation": 0,
+      "value": {
+       "x": 24.61174964904785,
+       "y": 8.132820129394531,
+       "width": 10.707864761352539,
+       "height": 14.198713302612305,
+       "rotation": 0,
+       "rectanglelabels": [
+        "Car"
+       ]
+      },
+      "score": 0.4453
+     },
+     {
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "original_width": 320,
+      "original_height": 320,
+      "image_rotation": 0,
+      "value": {
+       "x": 48.59236240386963,
+       "y": 6.0688042640686035,
+       "width": 6.344671249389648,
+       "height": 3.3576250076293945,
+       "rotation": 0,
+       "rectanglelabels": [
+        "Car"
+       ]
+      },
+      "score": 0.3788
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-27-10h50m03s700_png.rf.0df91ee8b151de77a9622165cf110199.jpg",
+   "filename": "vlcsnap-2023-09-27-10h50m03s700_png.rf.0df91ee8b151de77a9622165cf110199.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-27-11h32m10s116_png.rf.672b26ecadd227d97c2b868392cdc030.jpg",
+   "filename": "vlcsnap-2023-09-27-11h32m10s116_png.rf.672b26ecadd227d97c2b868392cdc030.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0.9006,
+    "result": [
+     {
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "original_width": 320,
+      "original_height": 320,
+      "image_rotation": 0,
+      "value": {
+       "x": 39.82938766479492,
+       "y": 0.026578903198242188,
+       "width": 27.783536911010742,
+       "height": 27.550790309906006,
+       "rotation": 0,
+       "rectanglelabels": [
+        "Car"
+       ]
+      },
+      "score": 0.9006
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-27-11h32m56s405_png.rf.2a3b6779674cebd6e46bdc0373257069.jpg",
+   "filename": "vlcsnap-2023-09-27-11h32m56s405_png.rf.2a3b6779674cebd6e46bdc0373257069.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0.5705,
+    "result": [
+     {
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "original_width": 320,
+      "original_height": 320,
+      "image_rotation": 0,
+      "value": {
+       "x": 36.64360046386719,
+       "y": 0.07282018661499023,
+       "width": 23.30089569091797,
+       "height": 30.455307960510254,
+       "rotation": 0,
+       "rectanglelabels": [
+        "motorcycle"
+       ]
+      },
+      "score": 0.4716
+     },
+     {
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "original_width": 320,
+      "original_height": 320,
+      "image_rotation": 0,
+      "value": {
+       "x": 5.48248291015625,
+       "y": 0.0,
+       "width": 35.651493072509766,
+       "height": 41.23580455780029,
+       "rotation": 0,
+       "rectanglelabels": [
+        "Car"
+       ]
+      },
+      "score": 0.6693
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-27-11h35m22s278_png.rf.28b5be7804aca268919180108051ffa3.jpg",
+   "filename": "vlcsnap-2023-09-27-11h35m22s278_png.rf.28b5be7804aca268919180108051ffa3.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0.4058,
+    "result": [
+     {
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "original_width": 320,
+      "original_height": 320,
+      "image_rotation": 0,
+      "value": {
+       "x": 49.06002998352051,
+       "y": 30.804080963134766,
+       "width": 23.869285583496094,
+       "height": 50.10470390319824,
+       "rotation": 0,
+       "rectanglelabels": [
+        "pedestrian"
+       ]
+      },
+      "score": 0.4058
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-27-11h35m26s744_png.rf.1adb4a6e8d63b3f96b6baf54cde82b61.jpg",
+   "filename": "vlcsnap-2023-09-27-11h35m26s744_png.rf.1adb4a6e8d63b3f96b6baf54cde82b61.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0.4978,
+    "result": [
+     {
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "original_width": 320,
+      "original_height": 320,
+      "image_rotation": 0,
+      "value": {
+       "x": 38.11107158660889,
+       "y": 4.791626930236816,
+       "width": 19.230985641479492,
+       "height": 55.901055335998535,
+       "rotation": 0,
+       "rectanglelabels": [
+        "pedestrian"
+       ]
+      },
+      "score": 0.4978
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-27-11h45m00s194_png.rf.01f8cef28e5d17af61d7fd399c4b87b2.jpg",
+   "filename": "vlcsnap-2023-09-27-11h45m00s194_png.rf.01f8cef28e5d17af61d7fd399c4b87b2.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0.5954,
+    "result": [
+     {
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "original_width": 320,
+      "original_height": 320,
+      "image_rotation": 0,
+      "value": {
+       "x": 74.70583915710449,
+       "y": 58.51219177246094,
+       "width": 25.014095306396484,
+       "height": 41.04583740234375,
+       "rotation": 0,
+       "rectanglelabels": [
+        "Car"
+       ]
+      },
+      "score": 0.8507
+     },
+     {
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "original_width": 320,
+      "original_height": 320,
+      "image_rotation": 0,
+      "value": {
+       "x": 27.539658546447754,
+       "y": 57.32032775878906,
+       "width": 9.690570831298828,
+       "height": 13.262863159179688,
+       "rotation": 0,
+       "rectanglelabels": [
+        "truck"
+       ]
+      },
+      "score": 0.3401
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-27-11h45m23s446_png.rf.396bf83af98dc3e95376749bcdff984e.jpg",
+   "filename": "vlcsnap-2023-09-27-11h45m23s446_png.rf.396bf83af98dc3e95376749bcdff984e.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0.9048,
+    "result": [
+     {
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "original_width": 320,
+      "original_height": 320,
+      "image_rotation": 0,
+      "value": {
+       "x": 64.80415344238281,
+       "y": 52.89130210876465,
+       "width": 18.717174530029297,
+       "height": 21.548376083374023,
+       "rotation": 0,
+       "rectanglelabels": [
+        "bus"
+       ]
+      },
+      "score": 0.9048
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-27-11h47m15s492_png.rf.1b9c3d4298ce35fa8d11431b1b3b3f83.jpg",
+   "filename": "vlcsnap-2023-09-27-11h47m15s492_png.rf.1b9c3d4298ce35fa8d11431b1b3b3f83.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0.5169,
+    "result": [
+     {
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "original_width": 320,
+      "original_height": 320,
+      "image_rotation": 0,
+      "value": {
+       "x": 0.3341484069824219,
+       "y": 0.1723957061767578,
+       "width": 97.77469635009766,
+       "height": 99.09969329833984,
+       "rotation": 0,
+       "rectanglelabels": [
+        "pedestrian"
+       ]
+      },
+      "score": 0.5169
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-27-11h47m18s000_png.rf.c0f643eba564c5a0dd3651ca7446fa43.jpg",
+   "filename": "vlcsnap-2023-09-27-11h47m18s000_png.rf.c0f643eba564c5a0dd3651ca7446fa43.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0.5363,
+    "result": [
+     {
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "original_width": 320,
+      "original_height": 320,
+      "image_rotation": 0,
+      "value": {
+       "x": 0.5167770385742188,
+       "y": 0.0,
+       "width": 97.63044357299805,
+       "height": 97.83695220947266,
+       "rotation": 0,
+       "rectanglelabels": [
+        "pedestrian"
+       ]
+      },
+      "score": 0.5363
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-27-11h51m57s633_png.rf.94d459a21dcafed26f6e936d7be816f4.jpg",
+   "filename": "vlcsnap-2023-09-27-11h51m57s633_png.rf.94d459a21dcafed26f6e936d7be816f4.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0.7207,
+    "result": [
+     {
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "original_width": 320,
+      "original_height": 320,
+      "image_rotation": 0,
+      "value": {
+       "x": 6.820915341377258,
+       "y": 56.12139701843262,
+       "width": 17.563104033470154,
+       "height": 21.497373580932617,
+       "rotation": 0,
+       "rectanglelabels": [
+        "Car"
+       ]
+      },
+      "score": 0.8238
+     },
+     {
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "original_width": 320,
+      "original_height": 320,
+      "image_rotation": 0,
+      "value": {
+       "x": 23.733222484588623,
+       "y": 56.21500492095947,
+       "width": 8.40585708618164,
+       "height": 10.990715026855469,
+       "rotation": 0,
+       "rectanglelabels": [
+        "Car"
+       ]
+      },
+      "score": 0.7949
+     },
+     {
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "original_width": 320,
+      "original_height": 320,
+      "image_rotation": 0,
+      "value": {
+       "x": 36.38434410095215,
+       "y": 53.90460968017578,
+       "width": 8.408899307250977,
+       "height": 10.900115966796875,
+       "rotation": 0,
+       "rectanglelabels": [
+        "Car"
+       ]
+      },
+      "score": 0.7565
+     },
+     {
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "original_width": 320,
+      "original_height": 320,
+      "image_rotation": 0,
+      "value": {
+       "x": 44.25894737243652,
+       "y": 49.2840576171875,
+       "width": 4.098501205444336,
+       "height": 7.939109802246094,
+       "rotation": 0,
+       "rectanglelabels": [
+        "bus"
+       ]
+      },
+      "score": 0.5075
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-27-11h52m01s839_png.rf.85e3ad13a1c9eb75f3158c773aad26ee.jpg",
+   "filename": "vlcsnap-2023-09-27-11h52m01s839_png.rf.85e3ad13a1c9eb75f3158c773aad26ee.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0.5503,
+    "result": [
+     {
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "original_width": 320,
+      "original_height": 320,
+      "image_rotation": 0,
+      "value": {
+       "x": 8.81685495376587,
+       "y": 59.91371154785156,
+       "width": 12.666339874267578,
+       "height": 16.802043914794922,
+       "rotation": 0,
+       "rectanglelabels": [
+        "Car"
+       ]
+      },
+      "score": 0.6551
+     },
+     {
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "original_width": 320,
+      "original_height": 320,
+      "image_rotation": 0,
+      "value": {
+       "x": 16.530742645263672,
+       "y": 58.38573455810547,
+       "width": 20.61495304107666,
+       "height": 26.94965362548828,
+       "rotation": 0,
+       "rectanglelabels": [
+        "Car"
+       ]
+      },
+      "score": 0.654
+     },
+     {
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "original_width": 320,
+      "original_height": 320,
+      "image_rotation": 0,
+      "value": {
+       "x": 39.12715435028076,
+       "y": 49.735422134399414,
+       "width": 7.856683731079102,
+       "height": 13.05551528930664,
+       "rotation": 0,
+       "rectanglelabels": [
+        "bus"
+       ]
+      },
+      "score": 0.6332
+     },
+     {
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "original_width": 320,
+      "original_height": 320,
+      "image_rotation": 0,
+      "value": {
+       "x": 46.10506534576416,
+       "y": 49.59135055541992,
+       "width": 3.8111400604248047,
+       "height": 5.99212646484375,
+       "rotation": 0,
+       "rectanglelabels": [
+        "bus"
+       ]
+      },
+      "score": 0.5352
+     },
+     {
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "original_width": 320,
+      "original_height": 320,
+      "image_rotation": 0,
+      "value": {
+       "x": 32.50141620635986,
+       "y": 53.12407970428467,
+       "width": 6.1794233322143555,
+       "height": 8.430509567260742,
+       "rotation": 0,
+       "rectanglelabels": [
+        "bus"
+       ]
+      },
+      "score": 0.2742
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-27-11h52m16s029_png.rf.ebe5776f13aba39801ee6e0918c7fada.jpg",
+   "filename": "vlcsnap-2023-09-27-11h52m16s029_png.rf.ebe5776f13aba39801ee6e0918c7fada.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0.5826,
+    "result": [
+     {
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "original_width": 320,
+      "original_height": 320,
+      "image_rotation": 0,
+      "value": {
+       "x": 21.47477626800537,
+       "y": 42.265377044677734,
+       "width": 19.910221099853516,
+       "height": 24.236984252929688,
+       "rotation": 0,
+       "rectanglelabels": [
+        "truck"
+       ]
+      },
+      "score": 0.5826
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-27-11h53m44s982_png.rf.c9eb39451a916df4bbb73b5db01313ac.jpg",
+   "filename": "vlcsnap-2023-09-27-11h53m44s982_png.rf.c9eb39451a916df4bbb73b5db01313ac.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-27-11h56m41s775_png.rf.ceb91592d3da1a47dbe59550d548b786.jpg",
+   "filename": "vlcsnap-2023-09-27-11h56m41s775_png.rf.ceb91592d3da1a47dbe59550d548b786.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0.2619,
+    "result": [
+     {
+      "from_name": "label",
+      "to_name": "image",
+      "type": "rectanglelabels",
+      "original_width": 320,
+      "original_height": 320,
+      "image_rotation": 0,
+      "value": {
+       "x": 14.722118377685547,
+       "y": 0.0,
+       "width": 39.331560134887695,
+       "height": 43.71802806854248,
+       "rotation": 0,
+       "rectanglelabels": [
+        "Car"
+       ]
+      },
+      "score": 0.2619
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-27-11h57m44s193_png.rf.0010f86c1acd06aa7e4c84513601779b.jpg",
+   "filename": "vlcsnap-2023-09-27-11h57m44s193_png.rf.0010f86c1acd06aa7e4c84513601779b.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ },
+ {
+  "data": {
+   "image": "/data/local-files/?d=daimler/images/vlcsnap-2023-09-27-12h54m01s860_png.rf.97f06c9d1ba60320f4fd5a31c7253b3f.jpg",
+   "filename": "vlcsnap-2023-09-27-12h54m01s860_png.rf.97f06c9d1ba60320f4fd5a31c7253b3f.jpg"
+  },
+  "predictions": [
+   {
+    "model_version": "yolov8n-coco",
+    "score": 0,
+    "result": []
+   }
+  ]
+ }
+]
