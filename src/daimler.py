@@ -9,8 +9,11 @@ WORK = ROOT / "data/daimler"
 MANUAL = WORK / "manual-50.json"
 PRELABELS = WORK / "prelabels-249.json"
 
-# Same names and order as the RectangleLabels in the Label Studio project.
-CLASSES = ("Car", "truck", "bus", "van", "pedestrian", "cyclist", "motorcycle")
+# Project classes. Vans and passenger cars form one class "Car": COCO only knows "car",
+# and the hand-labelled images contain 25 vans but a single passenger car.
+CLASSES = ("Car", "truck", "bus", "pedestrian", "cyclist", "motorcycle")
+# Labels that still exist in the Label Studio project but are merged on reading.
+MERGED = {"van": "Car"}
 
 # Label Studio serves local files relative to LABEL_STUDIO_LOCAL_FILES_DOCUMENT_ROOT,
 # which points at data/raw (see the label-studio alias in ~/.zshrc).
@@ -43,10 +46,42 @@ def to_label_studio(label, box, width, height, score=None):
 
 
 def from_label_studio(result):
-    """Convert a Label Studio rectangle result into (label, pixel box)."""
+    """Convert a Label Studio rectangle result into (project class, pixel box)."""
     v, w, h = result["value"], result["original_width"], result["original_height"]
+    label = v["rectanglelabels"][0]
     x1, y1 = v["x"] * w / 100, v["y"] * h / 100
-    return v["rectanglelabels"][0], (x1, y1, x1 + v["width"] * w / 100, y1 + v["height"] * h / 100)
+    return MERGED.get(label, label), (x1, y1, x1 + v["width"] * w / 100, y1 + v["height"] * h / 100)
+
+
+def iou(a, b):
+    width = min(a[2], b[2]) - max(a[0], b[0])
+    height = min(a[3], b[3]) - max(a[1], b[1])
+    if width <= 0 or height <= 0:
+        return 0.0
+    inter = width * height
+    return inter / ((a[2] - a[0]) * (a[3] - a[1]) + (b[2] - b[0]) * (b[3] - b[1]) - inter)
+
+
+def match(predicted, reference, threshold=0.5):
+    """Greedily pair predicted and reference (label, box) objects by IoU, ignoring the class.
+
+    Returns the matched index pairs, the unmatched predictions (false positives)
+    and the unmatched references (missed objects).
+    """
+    pairs = sorted(((iou(p[1], r[1]), i, j) for i, p in enumerate(predicted)
+                    for j, r in enumerate(reference)), reverse=True)
+    used_p, used_r, matched = set(), set(), []
+    for value, i, j in pairs:
+        if value < threshold:
+            break
+        if i in used_p or j in used_r:
+            continue
+        used_p.add(i)
+        used_r.add(j)
+        matched.append((i, j))
+    false_positives = [i for i in range(len(predicted)) if i not in used_p]
+    missed = [j for j in range(len(reference)) if j not in used_r]
+    return matched, false_positives, missed
 
 
 def slim_export(path):
