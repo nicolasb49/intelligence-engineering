@@ -1,0 +1,5 @@
+outs:
+- md5: ae60d24ad7e4f63c0869bdbf651a0338
+  size: 3146273
+  hash: md5
+  path: kitti-yolo-labels.zip

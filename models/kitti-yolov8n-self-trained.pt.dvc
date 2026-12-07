@@ -1,0 +1,5 @@
+outs:
+- md5: 80b6f667a064af51466e922f7fd2c9a6
+  size: 6465258
+  hash: md5
+  path: kitti-yolov8n-self-trained.pt
