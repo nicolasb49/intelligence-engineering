@@ -1,6 +1,7 @@
 """Paths, classes and Label Studio conversions for the Daimler truck self-training task."""
 import json
 import re
+import sqlite3
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -8,6 +9,7 @@ IMAGES = ROOT / "data/raw/daimler/images"
 WORK = ROOT / "data/daimler"
 MANUAL = WORK / "manual-50.json"
 PRELABELS = WORK / "prelabels-249.json"
+CORRECTED = WORK / "corrected-249.json"
 
 # Project classes. Vans and passenger cars form one class "Car": COCO only knows "car",
 # and the hand-labelled images contain 25 vans but a single passenger car.
@@ -94,5 +96,30 @@ def slim_export(path):
             "labels": [r for r in annotation["result"] if r["type"] == "rectanglelabels"],
             "predictions": [r for p in task.get("predictions", []) for r in p["result"]],
             "lead_time_s": annotation["lead_time"],
+        })
+    return sorted(tasks, key=lambda t: t["filename"])
+
+
+def slim_database(db_path, project_id=1):
+    """Same as slim_export, but read straight from the Label Studio SQLite database (read-only)."""
+    db = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)
+    rows = db.execute(
+        "SELECT t.id, t.data, f.file, c.result, c.lead_time FROM task t"
+        " JOIN task_completion c ON c.task_id = t.id AND c.was_cancelled = 0"
+        " LEFT JOIN data_import_fileupload f ON f.id = t.file_upload_id"
+        " WHERE t.project_id = ? ORDER BY t.id", (project_id,)).fetchall()
+    predictions = {}
+    for task_id, result in db.execute(
+            "SELECT task_id, result FROM prediction WHERE project_id = ?", (project_id,)):
+        predictions.setdefault(task_id, []).extend(json.loads(result))
+    db.close()
+    tasks = []
+    for task_id, data, upload, result, lead_time in rows:
+        task = {"data": json.loads(data), "file_upload": upload or ""}
+        tasks.append({
+            "filename": original_name(task),
+            "labels": [r for r in json.loads(result) if r["type"] == "rectanglelabels"],
+            "predictions": predictions.get(task_id, []),
+            "lead_time_s": lead_time,
         })
     return sorted(tasks, key=lambda t: t["filename"])
