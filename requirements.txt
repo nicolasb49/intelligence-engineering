@@ -1,4 +1,4 @@
-dvc==3.67.1
+dvc[grive]==3.67.1
 ultralytics==8.4.216
 torchmetrics[detection]==1.9.0
 pandas==3.1.1
