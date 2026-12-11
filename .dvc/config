@@ -3,4 +3,4 @@
 [cache]
     dir = cache
 ['remote "storage"']
-    url = ../../intelligence-engineering-dvc-storage
+    url = gdrive://1jltvSsYdVsBDqX2fDhmevntsbTvp0UL-
