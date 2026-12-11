@@ -6,3 +6,9 @@ runs/
 *.pt
 *.onnx
 .DS_Store
+
+# MLflow (lokaler Server) und daraus gebaute YOLO-Datensätze
+mlflow.db
+mlartifacts/
+mlruns/
+data/mlflow-datasets/
