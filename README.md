@@ -41,7 +41,6 @@ Voraussetzungen pro Teammitglied für `dvc pull`:
 
 ## Notebooks & Training
 
-- **`TRAIN_SSD`** in [results/kitti_cnn_ssd.ipynb](results/kitti_cnn_ssd.ipynb) trainiert alle SSD-Stufen direkt aus `data/raw/kitti`. Checkpoints (`*.pt`, gitignoriert), Validierungsverläufe und Messungen landen unter `runs/kitti/adas/` bzw. lokal unter `models/`.
-- **`EVALUATE_HOLDOUT`** und **`RESOLUTION_STUDY`** werten die trainierten Modelle auf Validierung bzw. 1.701 Holdout-Bildern aus (benötigen lokale Checkpoints aus einem Trainingslauf).
-- Das [Faster-R-CNN-Notebook](nick.ipynb) aus `main` verwendet denselben [KITTI-Datenlader](src/kitti.py), dieselben [Auswertungsfunktionen](src/evaluation.py) und seinen eigenen Split mit 768 Trainingsbildern.
-- Das [YOLO-Modul](src/yolo.py) enthält den Vergleichsdetektor und das Training (`python -m src.yolo`).
+- **[results/kitti_cnn_ssd.ipynb](results/kitti_cnn_ssd.ipynb)** bündelt die gesamte Auswertung und Geschichte (Daten-Splits, Top-down-SSD, YOLOv8n-Vergleich und Self-Training) inklusive aller Modell-Checkpoints (`models/*.pt`) und Ergebnisse direkt in den Cell Outputs. Über die Schalter am Notebook-Anfang (`TRAIN_SSD`, `TRAIN_YOLO`, `EXPORT_PSEUDO_LABELS`, `RETRAIN_STUDENT`, `RUN_FULL_EVALUATION`) lassen sich Trainings- und Komplettauswertungen bei Bedarf erneut anstoßen.
+- **Gemeinsame Basismodule:** [src/kitti.py](src/kitti.py) und [src/evaluation.py](src/evaluation.py) stellen Datenlader, fahrtgetrennte Splits und Metriken bereit.
+- **Team-Notebook:** [nick.ipynb](nick.ipynb) enthält das Faster-R-CNN-Experiment auf dem eigenen Split (`data/splits/kitti-faster-rcnn-split.csv`) und nutzt dieselben Basismodule aus `src/`.
