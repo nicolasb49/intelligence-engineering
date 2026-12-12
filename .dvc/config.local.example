@@ -1,0 +1,7 @@
+# Vorlage für lokale Google-Drive-OAuth-Zugangsdaten (NICHT mit Secrets committen).
+# Kopiere diese Datei nach .dvc/config.local (durch .gitignore geschützt) oder führe aus:
+#   dvc remote modify --local gdrive gdrive_client_id "<CLIENT_ID>"
+#   dvc remote modify --local gdrive gdrive_client_secret "<CLIENT_SECRET>"
+['remote "gdrive"']
+    gdrive_client_id = <DEINE_CLIENT_ID>
+    gdrive_client_secret = <DEIN_CLIENT_SECRET>

@@ -2,7 +2,5 @@
     remote = gdrive
 [cache]
     dir = cache
-['remote "storage"']
-    url = gdrive://1jltvSsYdVsBDqX2fDhmevntsbTvp0UL-
 ['remote "gdrive"']
     url = gdrive://13YZlQc2IxvzMt009ZtTBZfzJZBr8eDLG

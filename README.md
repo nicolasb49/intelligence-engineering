@@ -1,8 +1,8 @@
 # KITTI · CNN/SSD und YOLOv8n für ADAS
 
-Im [CNN-Notebook](results/kitti_cnn_ssd.ipynb) stehen der Aufbau des SSD, die Trainingsschleife, die Auswahl der Gewichte und die Inferenz in ausführbaren Zellen. Der Standardlauf lädt den veröffentlichten SSD und zeichnet seine Vorhersagen für ein KITTI-Bild. Die eingebetteten Ergebnisse des Modellvergleichs lassen sich auch ohne Daten oder Kernel lesen.
+Im [CNN-Notebook](results/kitti_cnn_ssd.ipynb) stehen der Aufbau des SSD, die Trainingsschleife, die Auswahl der Gewichte und die Inferenz in ausführbaren Zellen. Die eingebetteten Ergebnisse des Modellvergleichs lassen sich auch ohne Daten oder Kernel lesen.
 
-## Notebook ausführen
+## Setup & DVC-Zugriff im Team (Google Drive)
 
 Im Projektstamm mit Python 3.13 ausführen.
 
@@ -10,26 +10,38 @@ Im Projektstamm mit Python 3.13 ausführen.
 python3.13 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
-dvc pull data/raw/kitti.dvc models/kitti-ssd-resolution.pt.dvc
+```
+
+Anschließend einmalig die privat geteilten Google-OAuth-Zugangsdaten des GCP-Projekts lokal hinterlegen (sie landen ausschließlich in [.dvc/config.local](.dvc/config.local) und sind über `.gitignore` und `.dvc/.gitignore` vor Git-Commits geschützt — siehe [.dvc/config.local.example](.dvc/config.local.example)):
+
+```bash
+dvc remote modify --local gdrive gdrive_client_id "<CLIENT_ID>"
+dvc remote modify --local gdrive gdrive_client_secret "<CLIENT_SECRET>"
+```
+
+Danach den KITTI-Datensatz laden und das Notebook starten:
+
+```bash
+dvc pull data/raw/kitti.dvc
 jupyter lab results/kitti_cnn_ssd.ipynb
 ```
 
-Der vollständige Vergleich und das erneute Training lassen sich unabhängig voneinander in der ersten Codezelle einschalten.
+Voraussetzungen pro Teammitglied für `dvc pull`:
+1. Das verwendete Google-Konto hat Lese-/Schreibrechte auf dem Drive-Ordner des Remotes `gdrive`.
+2. Solange die OAuth-App in der Google Cloud Console im Testmodus läuft, ist das jeweilige Google-Konto dort als **Testnutzer** eingetragen (Refresh-Tokens laufen im Testmodus nach 7 Tagen ab, danach öffnet `dvc pull` den Login erneut).
+3. `gdrive_client_id` und `gdrive_client_secret` werden nur privat geteilt und **niemals** in Git eingecheckt.
 
-- **`EVALUATE_HOLDOUT`** berechnet die AP des SSD, seines Vorgängers und von YOLOv8n auf 1.701 Bildern. Für die beiden finalen Modelle misst das Notebook zusätzlich die CPU-Laufzeit und erzeugt annotierte Beispielbilder. Vorher `dvc pull models/kitti-ssd-pyramid.pt.dvc models/kitti-yolov8n-full.pt.dvc` ausführen.
-- **`TRAIN_SSD`** trainiert alle SSD-Stufen aus den Rohdaten. Jede Stufe verwendet den im selben Lauf gewählten Vorgänger. Checkpoints, Validierungsverläufe und neue Messungen liegen unter `runs/kitti/adas/`.
-- **`RESOLUTION_STUDY`** vergleicht drei Kombinationen von Auflösung und Ankergröße auf der Validierung. Dafür wird zusätzlich `models/kitti-ssd-pyramid.pt.dvc` benötigt.
-- Das [Faster-R-CNN-Notebook](nick.ipynb) aus `main` verwendet seinen eigenen Split mit 768 Trainingsbildern. Beide Notebooks nutzen denselben [KITTI-Datenlader](src/kitti.py) und dieselben [Auswertungsfunktionen](src/evaluation.py). Das [YOLO-Modul](src/yolo.py) enthält den Vergleichsdetektor und sein optionales Training (`python -m src.yolo`).
+## Was liegt in DVC?
 
-## Welche DVC-Artefakte werden gebraucht?
-
-| DVC-Ziel | Verwendung |
+| DVC-Ziel | Inhalt |
 | --- | --- |
-| `data/raw/kitti.dvc` | Straßenbilder und Annotationen für beide Notebooks |
-| `data/task1/kitti.dvc` | Wiederhergestellter Stand mit 7.000 Bild-Label-Paaren für Aufgabe 1 |
-| `models/kitti-ssd-resolution.pt.dvc` | Finaler SSD mit 960 × 288 Pixeln und kalibrierter Zwei-Ansichten-Inferenz |
-| `models/kitti-ssd-pyramid.pt.dvc` | Veröffentlichter Vorgänger mit 640 × 192 Pixeln für den SSD-Vergleich |
-| `models/kitti-yolov8n-full.pt.dvc` | Auf KITTI trainiertes YOLOv8n für den Holdout-Vergleich |
-| `models/yolov8n-coco.pt.dvc` | COCO-Startgewichte für erneutes YOLO-Training |
+| `data/raw/kitti.dvc` | Vollständiger KITTI-Datensatz (`training/image_2` mit 7.481 Bildern, `training/label_2` mit 7.481 Annotationen und `testing/image_2` mit 7.518 Bildern, ca. 12,57 GB) |
 
-`dvc pull` lädt alle sechs Ziele. DVC erwartet den konfigurierten Remote `storage` im Nachbarordner `../intelligence-engineering-dvc-storage`. Mit `dvc status` prüft man den Arbeitsstand, mit `dvc status -c` den Abgleich von Cache und Remote. Die [Split-Manifeste](data/splits/) sind mit Git versioniert.
+`dvc pull` lädt genau diesen KITTI-Datensatz vom Standard-Remote `gdrive` (Google Drive). Mit `dvc status` prüft man den lokalen Stand, mit `dvc status -c` den Abgleich mit dem Remote. Die [Split-Manifeste](data/splits/) sind mit Git versioniert.
+
+## Notebooks & Training
+
+- **`TRAIN_SSD`** in [results/kitti_cnn_ssd.ipynb](results/kitti_cnn_ssd.ipynb) trainiert alle SSD-Stufen direkt aus `data/raw/kitti`. Checkpoints (`*.pt`, gitignoriert), Validierungsverläufe und Messungen landen unter `runs/kitti/adas/` bzw. lokal unter `models/`.
+- **`EVALUATE_HOLDOUT`** und **`RESOLUTION_STUDY`** werten die trainierten Modelle auf Validierung bzw. 1.701 Holdout-Bildern aus (benötigen lokale Checkpoints aus einem Trainingslauf).
+- Das [Faster-R-CNN-Notebook](nick.ipynb) aus `main` verwendet denselben [KITTI-Datenlader](src/kitti.py), dieselben [Auswertungsfunktionen](src/evaluation.py) und seinen eigenen Split mit 768 Trainingsbildern.
+- Das [YOLO-Modul](src/yolo.py) enthält den Vergleichsdetektor und das Training (`python -m src.yolo`).

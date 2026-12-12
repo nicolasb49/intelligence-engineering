@@ -1,5 +1,0 @@
-outs:
-- md5: e087777f54b7174ab46feede784ae6d9
-  size: 2777207
-  hash: md5
-  path: kitti-ssd-pyramid.pt
