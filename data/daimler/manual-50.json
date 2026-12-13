@@ -195,10 +195,10 @@
     "original_height": 320,
     "image_rotation": 0,
     "value": {
-     "x": 7.3510773130545,
-     "y": 8.365019011406844,
-     "width": 10.26615969581749,
-     "height": 16.730038022813687,
+     "x": 7.351077313054498,
+     "y": 8.36501901140684,
+     "width": 10.266159695817487,
+     "height": 16.983523447401776,
      "rotation": 0,
      "rectanglelabels": [
       "truck"
@@ -369,7 +369,7 @@
      "height": 15.335868187579216,
      "rotation": 0,
      "rectanglelabels": [
-      "van"
+      "Car"
      ]
     },
     "id": "GYPE3ygGLL",
@@ -443,7 +443,7 @@
      "height": 8.111533586818744,
      "rotation": 0,
      "rectanglelabels": [
-      "van"
+      "Car"
      ]
     },
     "id": "4UWJL4aaD-",
@@ -490,7 +490,7 @@
      "height": 14.321926489226852,
      "rotation": 0,
      "rectanglelabels": [
-      "van"
+      "Car"
      ]
     },
     "id": "Wy0C95Xv6p",
@@ -692,7 +692,7 @@
      "height": 19.771863117870723,
      "rotation": 0,
      "rectanglelabels": [
-      "van"
+      "Car"
      ]
     },
     "id": "jHh65IiRc3",
@@ -739,7 +739,7 @@
      "height": 16.85678073510769,
      "rotation": 0,
      "rectanglelabels": [
-      "van"
+      "Car"
      ]
     },
     "id": "Bmpnhw-Mvf",
@@ -806,7 +806,7 @@
      "height": 14.44866920152092,
      "rotation": 0,
      "rectanglelabels": [
-      "van"
+      "Car"
      ]
     },
     "id": "fAgyabXBgO",
@@ -873,7 +873,7 @@
      "height": 16.60329531051965,
      "rotation": 0,
      "rectanglelabels": [
-      "van"
+      "Car"
      ]
     },
     "id": "XC5Z2IrSpS",
@@ -940,7 +940,7 @@
      "height": 16.73003802281371,
      "rotation": 0,
      "rectanglelabels": [
-      "van"
+      "Car"
      ]
     },
     "id": "teXvPu1bvP",
@@ -1007,7 +1007,7 @@
      "height": 16.476552598225584,
      "rotation": 0,
      "rectanglelabels": [
-      "van"
+      "Car"
      ]
     },
     "id": "aLEOmwIARL",
@@ -1229,7 +1229,7 @@
      "height": 16.60329531051965,
      "rotation": 0,
      "rectanglelabels": [
-      "van"
+      "Car"
      ]
     },
     "id": "ceP1kRPQOv",
@@ -1296,7 +1296,7 @@
      "height": 16.476552598225602,
      "rotation": 0,
      "rectanglelabels": [
-      "van"
+      "Car"
      ]
     },
     "id": "chlkSRdpHv",
@@ -1347,6 +1347,26 @@
      ]
     },
     "id": "_hhJczNX4H",
+    "from_name": "label",
+    "to_name": "image",
+    "type": "rectanglelabels",
+    "origin": "manual"
+   },
+   {
+    "original_width": 320,
+    "original_height": 320,
+    "image_rotation": 0,
+    "value": {
+     "x": 85.29784537389101,
+     "y": 19.64512040557668,
+     "width": 12.927756653992367,
+     "height": 16.856780735107733,
+     "rotation": 0,
+     "rectanglelabels": [
+      "Car"
+     ]
+    },
+    "id": "IyOuRMmy1X",
     "from_name": "label",
     "to_name": "image",
     "type": "rectanglelabels",
@@ -1410,7 +1430,7 @@
      "height": 16.856780735107733,
      "rotation": 0,
      "rectanglelabels": [
-      "van"
+      "Car"
      ]
     },
     "id": "OP1EurGb_N",
@@ -1477,7 +1497,7 @@
      "height": 16.22306717363752,
      "rotation": 0,
      "rectanglelabels": [
-      "van"
+      "Car"
      ]
     },
     "id": "RSpEYZ6qWd",
@@ -1544,7 +1564,7 @@
      "height": 16.60329531051965,
      "rotation": 0,
      "rectanglelabels": [
-      "van"
+      "Car"
      ]
     },
     "id": "azYm66W3SJ",
@@ -1611,7 +1631,7 @@
      "height": 16.730038022813684,
      "rotation": 0,
      "rectanglelabels": [
-      "van"
+      "Car"
      ]
     },
     "id": "Zukl1eNJKU",
@@ -1678,7 +1698,7 @@
      "height": 16.983523447401783,
      "rotation": 0,
      "rectanglelabels": [
-      "van"
+      "Car"
      ]
     },
     "id": "ZyrmrD-C-x",
@@ -1745,7 +1765,7 @@
      "height": 16.223067173637514,
      "rotation": 0,
      "rectanglelabels": [
-      "van"
+      "Car"
      ]
     },
     "id": "wBW7_ye25E",
@@ -1812,7 +1832,7 @@
      "height": 17.490494296577936,
      "rotation": 0,
      "rectanglelabels": [
-      "van"
+      "Car"
      ]
     },
     "id": "FvzOCAXN6z",
@@ -1879,7 +1899,7 @@
      "height": 16.856780735107733,
      "rotation": 0,
      "rectanglelabels": [
-      "van"
+      "Car"
      ]
     },
     "id": "yk-bWMGa8_",
@@ -2081,7 +2101,7 @@
      "height": 16.476552598225606,
      "rotation": 0,
      "rectanglelabels": [
-      "van"
+      "Car"
      ]
     },
     "id": "lrSCFY-D7J",
@@ -2148,7 +2168,7 @@
      "height": 16.730038022813634,
      "rotation": 0,
      "rectanglelabels": [
-      "van"
+      "Car"
      ]
     },
     "id": "UrSR90bORT",
@@ -2215,7 +2235,7 @@
      "height": 17.237008871989886,
      "rotation": 0,
      "rectanglelabels": [
-      "van"
+      "Car"
      ]
     },
     "id": "eg6FoAXc11",
@@ -2282,7 +2302,7 @@
      "height": 16.730038022813687,
      "rotation": 0,
      "rectanglelabels": [
-      "van"
+      "Car"
      ]
     },
     "id": "YEFfWk85ig",
@@ -2349,7 +2369,7 @@
      "height": 17.49049429657793,
      "rotation": 0,
      "rectanglelabels": [
-      "van"
+      "Car"
      ]
     },
     "id": "bwPRzTvhQ1",
@@ -2416,7 +2436,7 @@
      "height": 17.237008871989854,
      "rotation": 0,
      "rectanglelabels": [
-      "van"
+      "Car"
      ]
     },
     "id": "_Wk768IGY2",
