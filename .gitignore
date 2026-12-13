@@ -5,4 +5,18 @@ __pycache__/
 runs/
 *.pt
 *.onnx
+data/self-training/*.zip
 .DS_Store
+
+# Secrets & local DVC/OAuth credentials (never commit)
+.dvc/config.local
+*.local
+.env
+.env.*
+!.env.example
+*client_secret*.json
+credentials.json
+token.json
+service_account*.json
+*.pem
+*.key

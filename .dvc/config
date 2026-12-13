@@ -1,6 +1,6 @@
 [core]
-    remote = storage
+    remote = gdrive
 [cache]
     dir = cache
-['remote "storage"']
-    url = ../../intelligence-engineering-dvc-storage
+['remote "gdrive"']
+    url = gdrive://13YZlQc2IxvzMt009ZtTBZfzJZBr8eDLG
