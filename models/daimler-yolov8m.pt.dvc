@@ -1,5 +1,0 @@
-outs:
-- md5: 3d6068fed51fee0cf8bf7f6c96d9258e
-  size: 52035090
-  hash: md5
-  path: daimler-yolov8m.pt
