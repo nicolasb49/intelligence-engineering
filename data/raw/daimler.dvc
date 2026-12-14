@@ -1,0 +1,6 @@
+outs:
+- md5: 8ff63c3ff8c440f37fee46bb4d105bf6.dir
+  size: 4499272
+  nfiles: 299
+  hash: md5
+  path: daimler
