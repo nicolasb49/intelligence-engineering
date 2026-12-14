@@ -1,5 +1,0 @@
-outs:
-- md5: 4fe67191ede8ad104b9b9030d69b101f
-  size: 2781643
-  hash: md5
-  path: kitti-ssd-resolution.pt
