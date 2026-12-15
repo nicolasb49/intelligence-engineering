@@ -123,3 +123,90 @@ def slim_database(db_path, project_id=1):
             "lead_time_s": lead_time,
         })
     return sorted(tasks, key=lambda t: t["filename"])
+
+
+# Settings of the week-3 retraining (runs/daimler/yolov8m-finetune/args.yaml). Experiments A and B
+# reuse them unchanged; warmup_bias_lr=0 keeps the class loss from exploding on Apple MPS.
+RETRAIN_SETTINGS = dict(epochs=30, imgsz=640, batch=8, rect=False, freeze=10, optimizer="AdamW",
+                        lr0=0.001, warmup_epochs=1, warmup_bias_lr=0.0, workers=0, seed=42,
+                        deterministic=True, amp=False)
+# Ultralytics' default augmentation, logged explicitly so the runs document what was used.
+AUGMENTATION = ("hsv_h", "hsv_s", "hsv_v", "degrees", "translate", "scale", "shear", "perspective",
+                "flipud", "fliplr", "bgr", "mosaic", "close_mosaic", "mixup", "cutmix", "copy_paste",
+                "auto_augment", "erasing")
+EXPERIMENT = "daimler-experimente"
+TRACKING_URI = "http://127.0.0.1:5000"  # localhost:5000 hits the macOS AirPlay receiver
+
+
+def train_and_log(run_name, data_yaml, dataset_version, n_train, n_val, *, weights,
+                  experiment=EXPERIMENT, tracking_uri=TRACKING_URI, project=None, **overrides):
+    """Train YOLO with the week-3 settings and log parameters, metrics and artifacts to MLflow.
+
+    Logs the metrics of the last epoch (the model the table reports) and, prefixed with best_,
+    those of best.pt, which Ultralytics selects on the same validation images.
+    """
+    import csv
+    import hashlib
+    from time import perf_counter
+
+    import mlflow
+    import torch
+    from ultralytics import YOLO, settings
+    from ultralytics.cfg import get_cfg
+
+    from .train_mlflow import git_commit, log_epoch
+
+    weights = Path(weights)
+    train_settings = {**RETRAIN_SETTINGS, **overrides, "plots": True}
+    device = "mps" if torch.backends.mps.is_available() else "cpu"
+    defaults = get_cfg()
+    augmentation = {k: train_settings.get(k, getattr(defaults, k)) for k in AUGMENTATION}
+
+    settings.update({"mlflow": False})  # avoid a second run from Ultralytics' own callback
+    mlflow.set_tracking_uri(tracking_uri)
+    mlflow.set_experiment(experiment)
+    with mlflow.start_run(run_name=run_name) as run:
+        mlflow.set_tags({"git_commit": git_commit(), "dataset": "daimler"})
+        mlflow.log_params({
+            "model_version": weights.name,
+            "start_weights_md5": hashlib.md5(weights.read_bytes()).hexdigest(),
+            "dataset_version": dataset_version,
+            "git_commit": git_commit(),
+            "n_train_images": n_train,
+            "n_val_images": n_val,
+            "device": device,
+            **{k: v for k, v in train_settings.items() if k != "plots"},
+            **{f"aug_{k}": v for k, v in augmentation.items()},
+            "augmentation": "YOLO-Default",
+        })
+        mlflow.log_artifact(str(data_yaml), "dataset")
+
+        model = YOLO(weights)
+        model.add_callback("on_fit_epoch_end", log_epoch)
+        start = perf_counter()
+        model.train(data=str(data_yaml), device=device, project=str(project or ROOT / "runs/mlflow"),
+                    name=run_name, exist_ok=True, verbose=False, **train_settings)
+        train_time = perf_counter() - start
+        trainer = model.trainer
+        save_dir = Path(trainer.save_dir)
+
+        with (save_dir / "results.csv").open() as file:
+            last = {k.strip(): float(v) for k, v in list(csv.DictReader(file))[-1].items()}
+        best = trainer.metrics
+        metrics = {"precision": last["metrics/precision(B)"], "recall": last["metrics/recall(B)"],
+                   "mAP50": last["metrics/mAP50(B)"], "mAP50-95": last["metrics/mAP50-95(B)"],
+                   "train_time_s": train_time,
+                   "best_precision": best["metrics/precision(B)"], "best_recall": best["metrics/recall(B)"],
+                   "best_mAP50": best["metrics/mAP50(B)"], "best_mAP50-95": best["metrics/mAP50-95(B)"]}
+        box, names = trainer.validator.metrics.box, trainer.validator.metrics.names
+        for i, class_index in enumerate(box.ap_class_index):
+            metrics[f"best_mAP50_{names[int(class_index)]}"] = float(box.ap50[i])
+        mlflow.log_metrics(metrics)
+
+        for name in ("results.png", "results.csv", "args.yaml", "confusion_matrix.png",
+                     "confusion_matrix_normalized.png", "BoxPR_curve.png", "BoxF1_curve.png"):
+            if (save_dir / name).exists():
+                mlflow.log_artifact(str(save_dir / name), "plots")
+        mlflow.log_artifact(str(trainer.best), "weights")
+    return {"run_id": run.info.run_id, "save_dir": save_dir, "last": Path(trainer.last),
+            "metrics": metrics}
