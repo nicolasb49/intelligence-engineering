@@ -45,6 +45,49 @@ Voraussetzungen pro Teammitglied für `dvc pull`:
 - **Gemeinsame Basismodule:** [src/kitti.py](src/kitti.py) und [src/evaluation.py](src/evaluation.py) stellen Datenlader, fahrtgetrennte Splits und Metriken bereit.
 - **Team-Notebook:** [nick.ipynb](nick.ipynb) enthält das Faster-R-CNN-Experiment auf dem eigenen Split (`data/splits/kitti-faster-rcnn-split.csv`) und nutzt dieselben Basismodule aus `src/`.
 
+## MLflow-Workflow für alle Experimente (`src/mlops`)
+
+Neue Experimente laufen in [experiments.ipynb](experiments.ipynb) nach immer demselben Ablauf, **unabhängig vom Modell** (YOLO, torchvision, selbst geschriebene Netze, einfache Regeln). `src/mlops/` legt fest, wie Daten, Tracking, Evaluation und Vergleich ablaufen; Modell und Training baut ihr selbst.
+
+```python
+from src.mlops import config, datasets, tracking, evaluate, compare
+
+config.connect()                                   # MLflow-Server: mlflow server --port 5000
+BASE = config.base(group="w4-autolabel", classes="daimler", split="data/splits/daimler.csv", seeds=[42, 43])
+EXP  = config.extend(BASE, name="B-autolabels", sources=["daimler_manual", "daimler_corrected"])
+data = datasets.build(EXP)                         # Leakage-Prüfung, dataset_version
+
+for seed in EXP["seeds"]:
+    with tracking.start(EXP, data, seed=seed, model="mein-modell", params=HP) as run:
+        ...                                        # eigenes Modell + Training, run.log_epoch(epoch, loss=...)
+        run.log_model(model)
+        evaluate.detection(detector, data, run=run)   # detector: bild -> (boxes, scores, labels)
+
+compare.table("w4-autolabel")                      # alle Varianten, Mittelwert ± Std über Seeds
+```
+
+| Modul | Aufgabe |
+| --- | --- |
+| `config.py` | Basis-Konfiguration einer Gruppe, `extend` für Abweichungen, Verbindung zu MLflow |
+| `sources.py` | einheitliche Datenquellen (`label_studio`, `yolo_folder`, `autolabel`, `kitti`) und Gruppierung für leakage-freie Splits |
+| `catalog.py` | **alle Datensätze des Projekts**: ein neuer Datensatz ist eine `register(...)`-Zeile |
+| `datasets.py` | Split-Manifeste (`make_split`, `extend_split`), Datensatz bauen, Bootstrap; Ausgabe als `data.torch()`, `data.to_yolo()` oder Bild + Boxen |
+| `tracking.py` | modellunabhängige MLflow-Runs: einheitliche Tags/Params, `log_epoch`, `log_model`, `timer`, Wiederverwendung über `find` |
+| `evaluate.py` | dieselben Metriken für jedes Modell und jedes Ensemble (NMS/WBF): mAP50, mAP50-95, Precision, Recall, AP pro Klasse, Latenz |
+| `compare.py` | Vergleichstabellen, Diagramme, AP pro Klasse, Abstand zur Baseline, Lernkurven, direkt aus MLflow |
+| `adapters/yolo.py`, `adapters/torchvision.py` | optionale Helfer: Training/Logging für ein selbst konfiguriertes YOLO-Modell, Detektor-Wrapper, DataLoader |
+
+**Neuer Datensatz:** in `src/mlops/catalog.py` registrieren, z. B. ungelabelte Bilder mit Auto-Labels:
+
+```python
+register("dt_v2", autolabel, images="data/raw/dt-v2/images", teacher="models/daimler-yolov8m.pt",
+         conf=0.25, group="re:^(.*?)_frame", rename={"van": "Car"})
+```
+
+`group` bestimmt, welche Bilder zusammengehören (Zeitblock, Fahrt, Sequenz) und deshalb nie auf train/val/test verteilt werden. Neue Bilder kommen mit `datasets.extend_split` in ein bestehendes Split-Manifest, ohne dass sich val/test der bisherigen Experimente ändern.
+
+**Jeder Run** trägt die Tags `group`, `experiment`, `variant`, `seed`, `model`, `dataset_version`, `eval_digest`, `fingerprint`, `git_commit`, `git_dirty`. `compare` sucht Runs über `group` und fasst die Seeds einer Variante zusammen. Die bisherigen Skripte (`src/mlflow_data.py`, `src/train_mlflow.py`, `src/compare_mlflow.py`) und `ml-flow.ipynb` bleiben für den KITTI-Testlauf unverändert.
+
 ## Experimente mit MLflow vergleichen
 
 Zwei YOLOv8n-Läufe werden im MLflow-Experiment `adas-objekterkennung` getrackt. Lauf A trainiert mit den KITTI-Referenzlabels. Lauf B nimmt zusätzlich Bilder mit automatisch erzeugten YOLO-Labels (Score ≥ 0,50) dazu. Beide Läufe nutzen dieselben 512 Validierungsbilder und die YOLOv8n-Einstellungen des Vergleichs aus der Vorwoche (früher `train_comparison` in `src/yolo.py`, jetzt im [CNN-Notebook](results/kitti_cnn_ssd.ipynb)). Die Ergebnisse stehen in [docs/mlflow_vergleich.md](docs/mlflow_vergleich.md). Eine ausführliche Erklärung von Vorgehen, Code und Interpretation steht in [docs/mlflow_paper.pdf](docs/mlflow_paper.pdf).

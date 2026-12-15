@@ -5,3 +5,4 @@ mlflow==3.18.1
 torchmetrics[detection]==1.9.0
 pandas==3.1.1
 jupyterlab==4.6.6
+ensemble-boxes==1.0.11

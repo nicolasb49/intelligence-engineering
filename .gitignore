@@ -26,3 +26,5 @@ mlflow.db
 mlartifacts/
 mlruns/
 data/mlflow-datasets/
+# Zwischengespeicherte Auto-Label-Vorhersagen (src/mlops/sources.autolabel)
+data/autolabels/
