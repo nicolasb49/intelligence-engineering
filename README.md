@@ -43,6 +43,7 @@ Voraussetzungen pro Teammitglied für `dvc pull`:
 
 - **[results/kitti_cnn_ssd.ipynb](results/kitti_cnn_ssd.ipynb)** bündelt die gesamte Auswertung und Geschichte (Daten-Splits, Top-down-SSD, YOLOv8n-Vergleich und Self-Training) inklusive aller Modell-Checkpoints (`models/*.pt`) und Ergebnisse direkt in den Cell Outputs. Über die Schalter am Notebook-Anfang (`TRAIN_SSD`, `TRAIN_YOLO`, `EXPORT_PSEUDO_LABELS`, `RETRAIN_STUDENT`, `RUN_FULL_EVALUATION`) lassen sich Trainings- und Komplettauswertungen bei Bedarf erneut anstoßen.
 - **Gemeinsame Basismodule:** [src/kitti.py](src/kitti.py) und [src/evaluation.py](src/evaluation.py) stellen Datenlader, fahrtgetrennte Splits und Metriken bereit.
+- **[results/daimler_prelabeling_experiments.ipynb](results/daimler_prelabeling_experiments.ipynb)** enthält die Arbeit auf dem Daimler-Datensatz (299 Bilder, Bilder per `dvc pull data/raw/daimler.dvc`): Pre-Labeling mit yolov8m, Korrektur in Label Studio, Zeitersparnis und Retraining (Woche 3) sowie die Experimente A (50 Handlabels) und B (+ 193 korrigierte Auto-Labels) mit MLflow (Woche 4).
 - **Team-Notebook:** [nick.ipynb](nick.ipynb) enthält das Faster-R-CNN-Experiment auf dem eigenen Split (`data/splits/kitti-faster-rcnn-split.csv`) und nutzt dieselben Basismodule aus `src/`.
 
 ## Experimente mit MLflow vergleichen
@@ -70,3 +71,7 @@ python -m src.compare_mlflow A-baseline B-autolabels   # Markdown-Tabelle aus ML
   - Artefakte: `results.png`, Confusion Matrix, PR-Kurve, `best.pt`, `data.yaml`, `dataset_info.json`
 - **Datensatzversion:** Sie setzt sich zusammen aus dem DVC-Hash von `data/raw/kitti.dvc`, dem Hash der Split-Manifeste und bei B einem Hash der Auto-Labels.
 - Das Skript schaltet die eingebaute MLflow-Anbindung von Ultralytics ab (`yolo settings mlflow=False`), damit kein zweiter Run entsteht. Die Einstellung bleibt danach in den Ultralytics-Einstellungen gesetzt.
+
+### Daimler · Experimente A und B
+
+Dieselbe Frage auf dem Daimler-Datensatz, im Abschnitt 7 von [results/daimler_prelabeling_experiments.ipynb](results/daimler_prelabeling_experiments.ipynb). Die Läufe `A_baseline` (50 von Hand gelabelte Bilder) und `B_auto_labeled` (dieselben 50 + 193 in Label Studio korrigierte Auto-Labels) liegen im MLflow-Experiment `daimler-experimente`. Beide nutzen dieselben 56 Validierungsbilder und die Retraining-Einstellungen aus Woche 3 (yolov8m, 30 Epochen; `RETRAIN_SETTINGS` in [src/daimler.py](src/daimler.py)). Der Split steht in [data/splits/daimler-ab-split.csv](data/splits/daimler-ab-split.csv). Vergleichstabelle, Lernkurven, Confusion Matrices und Einschätzung sind im Notebook eingebettet.
