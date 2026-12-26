@@ -135,8 +135,8 @@ AUGMENTATION = ("hsv_h", "hsv_s", "hsv_v", "degrees", "translate", "scale", "she
                 "flipud", "fliplr", "bgr", "mosaic", "close_mosaic", "mixup", "cutmix", "copy_paste",
                 "auto_augment", "erasing")
 # Experiment C: stronger than the defaults used in A and B (degrees 0, hsv_v 0.4, scale 0.5).
-# fliplr stays at 0.5, the value with the most variation. The rotation is small because a truck
-# camera hardly tilts and boxes around rotated objects get loose.
+# fliplr stays at 0.5, the value with the most variation. The rotation is small because boxes stay
+# axis-aligned and get loose around rotated objects. Reasons per value: section 8 of the notebook.
 AUGMENTATION_C = dict(degrees=5.0, hsv_v=0.6, scale=0.7)
 EXPERIMENT = "daimler-experimente"
 TRACKING_URI = "http://127.0.0.1:5000"  # localhost:5000 hits the macOS AirPlay receiver
