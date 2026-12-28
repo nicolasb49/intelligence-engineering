@@ -1,0 +1,55 @@
+{
+  "version": "1.0-provisional",
+  "weights": "models/adas-detector.pt",
+  "md5": "ad4950fbf50d0cefc9af218123670bb5",
+  "architecture": "yolov8n",
+  "classes": [
+    "Car",
+    "truck",
+    "bus",
+    "pedestrian",
+    "cyclist",
+    "motorcycle"
+  ],
+  "imgsz": 640,
+  "conf": 0.25,
+  "iou": 0.7,
+  "config": "daimler-kitti-joint",
+  "mlflow_run_id": "14a60e46762744a3a92e48e8762fe774",
+  "mlflow_experiment": "Default",
+  "dataset_version": "daimler-kitti-c0f5857cf2",
+  "results": {
+    "val": {
+      "images": 56,
+      "objects": {
+        "pedestrian": 39,
+        "cyclist": 17,
+        "Car": 32,
+        "truck": 7,
+        "bus": 2,
+        "motorcycle": 7
+      },
+      "mAP50": 0.545,
+      "mAP50-95": 0.4014,
+      "mAP50_core": 0.858,
+      "mAP50-95_core": 0.6274,
+      "precision": 0.8974,
+      "recall": 0.6731
+    },
+    "test": {
+      "images": 46,
+      "objects": {
+        "pedestrian": 35,
+        "Car": 104,
+        "truck": 7,
+        "cyclist": 4
+      },
+      "mAP50": 0.4434,
+      "mAP50-95": 0.2366,
+      "mAP50_core": 0.5912,
+      "mAP50-95_core": 0.3155,
+      "precision": 0.8545,
+      "recall": 0.6267
+    }
+  }
+}

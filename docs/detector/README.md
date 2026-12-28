@@ -2,7 +2,65 @@
 
 Code: [src/detector](../../src/detector), Konfigurationen: [configs/detector](../../configs/detector), Daten-Audit: [dataset_audit.md](dataset_audit.md).
 
-<!-- RESULTS -->
+## Kurzfassung
+
+Das Hauptmodell ist ein **YOLOv8n**, gemeinsam auf Daimler- und KITTI-Bildern feingetunt. Version `1.0-provisional` ist ein **vorläufiger Kandidat**: Für die Projektdaten DT V2 und DT V3 fehlen uns noch Bilder und Labels, und im Training gibt es kein einziges Busbeispiel. Als Warnsystem ist das Modell noch nicht zuverlässig genug.
+
+| | Validierung (56 Bilder) | Test (46 Bilder) |
+| --- | ---: | ---: |
+| mAP50-95 | 0,401 | 0,237 |
+| mAP50 | 0,545 | 0,443 |
+| mAP50-95 Kernklassen (95-%-Intervall) | 0,627 (0,40 bis 0,75) | 0,315 (0,25 bis 0,39) |
+| Precision bei Confidence 0,25 | 0,90 | 0,85 |
+| Recall bei Confidence 0,25 | 0,67 | 0,63 |
+
+Die mAP-Werte beider Spalten sind nicht direkt vergleichbar: Die Validierung enthält sechs Klassen, der Test nur vier (kein Bus, kein Motorrad). Die Latenz liegt auf einem Apple M3 Pro bei 10 ms pro Bild (GPU) und 32 ms (CPU), ohne Dekodieren des Bildes.
+
+## Ergebnisse
+
+### Auswahl auf der Validierung
+
+Mittelwert und Standardabweichung über die Seeds 42, 43 und 44. „Unähnlich“ sind die 26 Validierungsbilder ohne fast gleiches Trainingsbild (Ähnlichkeit höchstens 0,95).
+
+| Rezept | mAP50-95 | Kernklassen | unähnliche Bilder | Precision | Recall |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `daimler-week3-recipe` (30 Epochen, Backbone eingefroren) | 0,326 ± 0,020 | 0,609 ± 0,008 | 0,272 ± 0,023 | 0,80 | 0,70 |
+| `daimler-finetune` (alle Schichten) | 0,334 ± 0,011 | 0,595 ± 0,019 | 0,289 ± 0,012 | 0,82 | 0,64 |
+| `daimler-kitti-init` (Start mit KITTI-Gewichten) | 0,348 ± 0,012 | 0,615 ± 0,009 | 0,295 ± 0,019 | 0,85 | 0,66 |
+| **`daimler-kitti-joint`** (KITTI und Daimler zusammen) | **0,377 ± 0,025** | 0,621 ± 0,010 | **0,329 ± 0,019** | 0,87 | 0,68 |
+
+- Nach der Auswahlregel unten gewinnt `daimler-kitti-joint`, ausgeliefert wird Seed 42.
+- Der Vorsprung kommt fast nur von `truck` (AP50-95 im Mittel 0,25 statt 0). Nur KITTI liefert Trainingsbeispiele für Lkw, in der Validierung sind es sieben Stück. Bei den Kernklassen liegen alle Rezepte innerhalb der Streuung.
+- Bildgröße 320 statt 640 war mit 0,275 klar schlechter (ein Seed).
+
+### Einmalige Auswertung auf dem Testset
+
+Ausgewertet nach der Auswahl. Die beiden Vergleichsmodelle dienen nur der Einordnung.
+
+| Modell | mAP50-95 | Kernklassen | gefunden (von 150) | Fehlalarme |
+| --- | ---: | ---: | ---: | ---: |
+| **Hauptmodell** | 0,237 | 0,315 | 94 | 16 |
+| `daimler-week3-recipe`, bester Seed (44) | 0,236 | 0,315 | 94 | 32 |
+| YOLOv8n mit COCO-Gewichten, ohne Training | 0,176 | 0,232 | 36 | 13 |
+
+- **Fine-Tuning hilft deutlich:** Das Hauptmodell findet 94 statt 36 Objekte.
+- **Das gemeinsame Training bestätigt seinen mAP-Vorsprung nicht.** Es findet gleich viele Objekte wie das Woche-3-Rezept und macht halb so viele Fehlalarme.
+- **Lkw: 0 von 7 gefunden.** Radfahrer: 1 von 4. Fußgänger: 25 von 35, Autos: 68 von 104.
+- Auf den 28 Hofbildern findet das Modell 80 von 121 Objekten (8 Fehlalarme), auf den 18 `frame_*`-Bildern nur 14 von 29 (8 Fehlalarme).
+- Übersehen werden vor allem Lkw, Personen am Bildrand und kleine, dicht stehende Autos, in einem Fall aber auch ein Fußgänger mit Warnweste direkt vor der Kamera. Radfahrer im Spiegelbild hält das Modell teils für Fußgänger.
+
+### Grenzen
+
+- **Wenig Daten:** Das Testset enthält 46 bewusst ausgewählte Bilder und nur vier Radfahrer. Die Intervalle sind grobe Richtwerte.
+- **Ähnliche Szenen:** 30 von 56 Validierungsbildern haben ein fast gleiches Trainingsbild. Im Test ist das bei keinem Bild so, einige `frame_*`-Bilder zeigen aber dasselbe Testgelände wie das Training. Aussagen über völlig neue Orte sind damit nicht möglich.
+- **Seltene Klassen:** Bus hat 0 Trainingsbeispiele, Motorrad 6.
+- **Keine leeren Bilder:** Jedes Daimler-Bild enthält Objekte. Wie oft das Modell auf leerer Straße Fehlalarm gibt, wissen wir nicht.
+- **Labels:** Die korrigierten Labels entstanden aus Modellvorschlägen. Einige Fehler in der Validierung blieben stehen, damit sie mit den Experimenten A bis C übereinstimmt.
+- **MLflow:** Der Run des Hauptmodells (`14a60e46762744a3a92e48e8762fe774`) liegt im Experiment `Default` statt `adas-hauptmodell`, weil zwei Trainings das Experiment gleichzeitig angelegt haben.
+
+### Nächstes Training
+
+Neu trainieren, sobald DT V2 oder V3 mit Fahrtzuordnung und geprüften Labels vorliegt, vor allem mit Bussen, Lkw, Motorrädern und leeren Szenen (Befehl 9). Das jetzige Testset ist für dieses Modell benutzt. Es darf keine Entscheidung beim Training steuern, und neue Testfahrten sind für das endgültige Modell besser.
 
 ## Verfahren
 
@@ -130,7 +188,7 @@ result = detector.predict(await file.read())    # Bytes, Pfad, PIL-Bild oder RGB
 ```
 
 ```json
-{"model": "1.0", "image": {"width": 320, "height": 320}, "inference_ms": 14.2,
+{"model": "1.0-provisional", "image": {"width": 320, "height": 320}, "inference_ms": 14.2,
  "detections": [{"class_id": 0, "class_name": "Car", "confidence": 0.91,
                  "box": {"x1": 12.0, "y1": 40.5, "x2": 88.1, "y2": 97.3}}]}
 ```
