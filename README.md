@@ -12,7 +12,7 @@ source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
 
-Anschließend einmalig die privat geteilten Google-OAuth-Zugangsdaten des GCP-Projekts lokal hinterlegen (sie landen ausschließlich in [.dvc/config.local](.dvc/config.local) und sind über `.gitignore` und `.dvc/.gitignore` vor Git-Commits geschützt — siehe [.dvc/config.local.example](.dvc/config.local.example)):
+Anschließend einmalig die privat geteilten Google-OAuth-Zugangsdaten des GCP-Projekts lokal hinterlegen (sie landen ausschließlich in `.dvc/config.local` und sind über `.gitignore` und `.dvc/.gitignore` vor Git-Commits geschützt — siehe [.dvc/config.local.example](.dvc/config.local.example)):
 
 ```bash
 dvc remote modify --local gdrive gdrive_client_id "<CLIENT_ID>"

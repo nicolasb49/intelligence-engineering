@@ -1,7 +1,7 @@
 """Train YOLOv8n on a prepared dataset and track parameters, metrics and artifacts in MLflow.
 
-The training settings default to the YOLOv8n baseline of the previous week (src/yolo.py,
-train_comparison): COCO start weights, 5 epochs, imgsz 640, rect, batch 16, freeze 10,
+The training settings default to the YOLOv8n baseline of the previous week
+(train_yolo_comparison in results/kitti_cnn_ssd.ipynb): COCO start weights, 5 epochs, imgsz 640, rect, batch 16, freeze 10,
 AdamW, lr0 0.001, warmup 0.5, seed 42. Only plots=True differs, so that results.png and
 the confusion matrix exist.
 

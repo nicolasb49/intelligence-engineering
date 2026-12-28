@@ -1,17 +1,15 @@
-"""Shared KITTI metrics, CPU timing and annotated comparison images."""
-import json
+"""Shared KITTI metrics and CPU timing."""
 from collections import Counter
 from time import perf_counter_ns
 
-import numpy as np
 import pandas as pd
 import torch
-from PIL import Image, ImageDraw
+from PIL import Image
 from torchvision.ops import box_iou
 
 from .kitti import CLASSES, SIZE, annotations, batches, image_path, image_tensor
 
-COLORS = ("#3ce7ff", "#ffae32", "#ee8cff", "#aaff4e")
+COLORS = ("#3ce7ff", "#ffae32", "#ee8cff", "#aaff4e")  # one per class, for the notebooks
 DISPLAY_SCORE = 0.25
 REPEATS = 4
 
@@ -123,48 +121,3 @@ def benchmark(predict, ids, input_sizes=None):
                 ms = (perf_counter_ns() - begin) / 1e6
                 runs.append((name, size, repeat, start, ms))
     return pd.DataFrame(runs, columns=["model", "batch", "repeat", "frame_offset", "ms"])
-
-
-@torch.inference_mode()
-def examples(predict, ids, output, input_sizes=None):
-    if input_sizes is None:
-        input_sizes = dict.fromkeys(predict, SIZE)
-    # Choose the first holdout scene containing each class before inspecting predictions.
-    selected = {}
-    for key in ids:
-        photo = load_rgb(key)
-        for label, _ in annotations(key, *photo.size):
-            selected.setdefault(label, key)
-        if len(selected) == len(CLASSES):
-            break
-    rows = list(dict.fromkeys(selected[c] for c in CLASSES))
-    width, height = SIZE
-    strip = 24
-    canvas = Image.new("RGB", (3 * width, len(rows) * (height + strip)), "#20252a")
-    draw = ImageDraw.Draw(canvas)
-    records = {}
-    for row, key in enumerate(rows):
-        frame = load_rgb(key)
-        scale = np.array([width / frame.width, height / frame.height] * 2)
-        ground = [{"class": label, "box": (scale * box).tolist()}
-                  for label, box in annotations(key, *frame.size)]
-        records[key] = {"KITTI": ground}
-        for name, detect in predict.items():
-            size = input_sizes[name]
-            result = detect([image_tensor(frame, size)])[0]
-            box_scale = torch.tensor([width / size[0], height / size[1]] * 2)
-            boxes = result["boxes"] * box_scale
-            records[key][name] = [{"class": CLASSES[c - 1], "box": b, "score": s}
-                                  for c, b, s in zip(result["labels"].tolist(), boxes.tolist(),
-                                                     result["scores"].tolist())]
-        for col, (name, boxes) in enumerate(records[key].items()):
-            x, y = col * width, row * (height + strip)
-            draw.text((x + 5, y + 4), f"{key}  |  {name}  |  {len(boxes)} boxes", fill="white")
-            tile = frame.resize(SIZE, Image.Resampling.BILINEAR)
-            pen = ImageDraw.Draw(tile)
-            for box in boxes:
-                color = COLORS[CLASSES.index(box["class"])]
-                pen.rectangle(box["box"], outline=color, width=2)
-            canvas.paste(tile, (x, y + strip))
-    canvas.save(output / "examples.jpg", quality=90)
-    (output / "examples.json").write_text(json.dumps(records, indent=2) + "\n")
