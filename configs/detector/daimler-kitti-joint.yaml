@@ -1,0 +1,15 @@
+# Daimler and the KITTI training drives together. KITTI is only used for training.
+base: base.yaml
+name: daimler-kitti-joint
+data:
+  name: daimler-kitti
+  sources:
+    daimler_manual: {repeat: 8}      # otherwise an epoch would hold 20 KITTI images per Daimler image
+    daimler_corrected: {repeat: 8}
+    kitti:
+      type: kitti_reference
+      annotation: reference
+      train_only: true
+      dvc: data/raw/kitti.dvc
+      class_map: {Van: Car, Truck: truck, Pedestrian: pedestrian, Person_sitting: pedestrian, Cyclist: cyclist, Tram: null, Misc: null}
+train: {epochs: 20, patience: 8, batch: 16}

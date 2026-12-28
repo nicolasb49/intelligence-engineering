@@ -1,0 +1,6 @@
+# Transfer COCO -> KITTI -> Daimler, starting from the existing KITTI checkpoint.
+base: base.yaml
+name: daimler-kitti-init
+model:
+  weights: models/kitti-yolov8n-full.pt
+  origin: YOLOv8n fine-tuned on KITTI for 5 epochs with a frozen backbone (results/kitti_cnn_ssd.ipynb)

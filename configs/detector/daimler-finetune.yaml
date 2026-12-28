@@ -1,0 +1,3 @@
+# All layers trainable, longer schedule, cosine learning rate.
+base: base.yaml
+name: daimler-finetune

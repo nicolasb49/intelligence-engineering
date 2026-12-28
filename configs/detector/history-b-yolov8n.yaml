@@ -1,0 +1,12 @@
+# Experiment B with yolov8n instead of yolov8m: same images, labels and settings.
+# Only for the comparison with experiments A-C. It trains on images of the new test split,
+# so this model must never be scored on that split or used as the main model.
+base: daimler-week3-recipe.yaml
+name: history-b-yolov8n
+purpose: comparison
+model: {class_aliases: null}
+data:
+  name: daimler-ab
+  split: data/splits/daimler-ab-split.csv
+  sources:
+    daimler_corrected: {exclude_boxes: []}

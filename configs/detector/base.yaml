@@ -1,0 +1,64 @@
+# Shared settings of the main detector. The other files in this folder only state what differs.
+# Paths are relative to the project root. Single values can be overridden with --set key=value.
+name: main
+purpose: candidate
+device: null            # null: CUDA, then Apple MPS, then CPU
+
+model:
+  name: yolov8n
+  weights: models/yolov8n-coco.pt
+  origin: Ultralytics yolov8n.pt, pretrained on COCO
+  # Ultralytics keeps pretrained class outputs whose names match. COCO calls these classes differently.
+  class_aliases: {person: pedestrian, bicycle: cyclist}
+
+data:
+  name: daimler
+  classes: [Car, truck, bus, pedestrian, cyclist, motorcycle]   # same order as src/daimler.py
+  split: data/splits/daimler-main-split.csv
+  sources:
+    daimler_manual:
+      type: label_studio
+      annotation: manual
+      export: data/daimler/manual-50.json
+      images: data/raw/daimler/images
+      dvc: data/raw/daimler.dvc
+    daimler_corrected:
+      type: label_studio
+      annotation: corrected
+      export: data/daimler/corrected-249.json
+      images: data/raw/daimler/images
+      dvc: data/raw/daimler.dvc
+      # Wrong labels found while checking the images. Validation labels stay as in experiments A-C.
+      exclude_boxes:
+        - {image: vlcsnap-2023-09-27-10h44m25s064_png.rf.f6492a30d04bd3de75f372d07c237329.jpg, box: 3, class: truck, reason: covers the whole frame}
+        - {image: vlcsnap-2023-09-13-13h01m40s745_png.rf.7c2eb42911c3246c326fd69edaa96a60.jpg, box: 2, class: truck, reason: second box on a van labelled Car}
+        - {image: vlcsnap-2023-09-13-13h34m28s446_png.rf.845a3110b7b6c65c9f7633819a907249.jpg, box: 5, class: truck, reason: second box on a vehicle labelled Car}
+        - {image: vlcsnap-2023-09-27-11h45m23s446_png.rf.396bf83af98dc3e95376749bcdff984e.jpg, box: 1, class: Car, reason: second box on the same car}
+
+train:                  # passed to Ultralytics as is; unlisted values keep the Ultralytics default
+  epochs: 100
+  patience: 30
+  imgsz: 640
+  batch: 8
+  optimizer: AdamW
+  lr0: 0.001
+  lrf: 0.01
+  cos_lr: true
+  warmup_epochs: 1
+  warmup_bias_lr: 0.0   # keeps the class loss from exploding on Apple MPS (see src/daimler.py)
+  freeze: 0
+  amp: false
+  workers: 0
+  seed: 42
+  deterministic: true
+
+evaluate:
+  conf: 0.25            # threshold of the application
+  iou: 0.7              # NMS threshold
+  core_classes: [Car, pedestrian, cyclist]   # classes with enough objects for a stable value
+  bootstrap: 1000
+  coco_class_map: {car: Car, person: pedestrian, bicycle: cyclist}
+
+mlflow:
+  tracking_uri: http://127.0.0.1:5000   # localhost:5000 hits the macOS AirPlay receiver
+  experiment: adas-hauptmodell

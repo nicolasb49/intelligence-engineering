@@ -1,0 +1,4 @@
+# Settings of experiment B (src/daimler.RETRAIN_SETTINGS) with yolov8n: frozen backbone, 30 epochs.
+base: base.yaml
+name: daimler-week3-recipe
+train: {epochs: 30, patience: 100, freeze: 10, cos_lr: false}

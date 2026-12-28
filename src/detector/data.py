@@ -1,0 +1,260 @@
+"""Build the YOLO dataset of a config from labelled sources and a split manifest.
+
+The manifest (CSV: key,group,split) decides where an image goes. `key` is the image path relative
+to the project root, `group` is the recording sequence. A group in more than one split is an error.
+Sources marked `train_only` (e.g. KITTI) are not in the manifest and only ever reach training.
+
+    python -m src.detector.data --config configs/detector/<name>.yaml
+"""
+import argparse
+import csv
+import hashlib
+import json
+import os
+import shutil
+from collections import Counter
+from dataclasses import dataclass, replace
+from pathlib import Path
+
+import yaml
+
+from .. import daimler, kitti
+from ..mlflow_data import dvc_md5
+from . import config as cfg
+
+OUT = cfg.ROOT / "data/mlflow-datasets/detector"
+SPLITS = ("train", "val", "test")
+IMAGE_SUFFIXES = {".jpg", ".jpeg", ".png", ".bmp"}
+
+
+@dataclass(frozen=True)
+class Item:
+    path: Path         # image file
+    boxes: tuple       # (class name, x1, y1, x2, y2), relative to the image (0..1), unclipped
+    source: str
+    annotation: str    # manual | corrected | reference | pseudo
+
+    @property
+    def key(self):
+        return cfg.relative(self.path)
+
+
+# ---------------------------------------------------------------- sources
+
+def label_studio(spec):
+    """Slim Label Studio export (src/daimler.slim_export): filename plus rectangle labels."""
+    images = cfg.resolve(spec["images"])
+    items = []
+    for task in json.loads(cfg.resolve(spec["export"]).read_text()):
+        boxes = []
+        for result in task["labels"]:
+            name, (x1, y1, x2, y2) = daimler.from_label_studio(result)
+            w, h = result["original_width"], result["original_height"]
+            boxes.append((name, x1 / w, y1 / h, x2 / w, y2 / h))
+        items.append(Item(images / task["filename"], tuple(boxes), spec["name"], spec["annotation"]))
+    return items
+
+
+def yolo_folder(spec):
+    """images/ and labels/ in YOLO format; `names` lists the classes of these label files.
+
+    A missing label file is an error: an image without objects needs an empty label file.
+    """
+    images, labels, names = cfg.resolve(spec["images"]), cfg.resolve(spec["labels"]), spec["names"]
+    items, missing = [], []
+    for path in sorted(p for p in images.rglob("*") if p.suffix.lower() in IMAGE_SUFFIXES):
+        label = labels / path.relative_to(images).with_suffix(".txt")
+        if not label.exists():
+            missing.append(path.name)
+            continue
+        boxes = []
+        for line in filter(str.strip, label.read_text().splitlines()):
+            c, x, y, w, h = line.split()[:5]
+            x, y, w, h = map(float, (x, y, w, h))
+            boxes.append((names[int(c)], x - w / 2, y - h / 2, x + w / 2, y + h / 2))
+        items.append(Item(path, tuple(boxes), spec["name"], spec["annotation"]))
+    if missing:
+        raise FileNotFoundError(f"{spec['name']}: {len(missing)} images without a label file, e.g. {missing[0]}")
+    return items
+
+
+def kitti_reference(spec):
+    """KITTI training drives with their reference labels, only for train_only use."""
+    from PIL import Image
+
+    base, extension = kitti.read_splits()
+    items = []
+    for image_id in base["train"] + extension["train"]:
+        path = kitti.image_path(image_id)
+        with Image.open(path) as image:
+            width, height = image.size
+        # Read the raw file: kitti.annotations() keeps four classes and would drop vans, which
+        # this project counts as Car. An unlabelled van would teach the model to ignore vans.
+        boxes = []
+        for line in (kitti.TRAINING / "label_2" / f"{image_id}.txt").read_text().splitlines():
+            fields = line.split()
+            x1, y1, x2, y2 = map(float, fields[4:8])
+            if fields[0] != "DontCare":
+                boxes.append((fields[0], x1 / width, y1 / height, x2 / width, y2 / height))
+        items.append(Item(path, tuple(boxes), spec["name"], spec["annotation"]))
+    return items
+
+
+LOADERS = {"label_studio": label_studio, "yolo_folder": yolo_folder, "kitti_reference": kitti_reference}
+
+
+def sources(data):
+    """The source settings with their names; a source set to null in a derived config is left out."""
+    return [{"name": name, **spec} for name, spec in data["sources"].items() if spec]
+
+
+def load_source(spec):
+    """Load a source and apply its class mapping; classes mapped to null are dropped.
+
+    `exclude_boxes` leaves out single wrong labels ({image, box number, class, reason}) without
+    changing the shared label file.
+    """
+    mapping, excluded = spec.get("class_map", {}), {(e["image"], e["box"]): e for e in spec.get("exclude_boxes", ())}
+    items = []
+    for item in LOADERS[spec["type"]](spec):
+        boxes = []
+        for i, (name, *box) in enumerate(item.boxes):
+            entry = excluded.pop((item.path.name, i), None)
+            if entry and entry["class"] != name:
+                raise ValueError(f"exclude_boxes: box {i} of {item.path.name} is {name!r}, not {entry['class']!r}")
+            if not entry and mapping.get(name, name):
+                boxes.append((mapping.get(name, name), *box))
+        items.append(replace(item, boxes=tuple(boxes)))
+    if excluded:
+        raise ValueError(f"exclude_boxes without a matching label: {sorted(excluded)}")
+    return items
+
+
+# ---------------------------------------------------------------- split and labels
+
+def read_manifest(path):
+    with cfg.resolve(path).open(newline="") as handle:
+        rows = list(csv.DictReader(handle))
+    if "subset" in rows[0]:  # format of daimler-ab-split.csv; both training subsets together are experiment B
+        rows = [{"key": cfg.relative(daimler.IMAGES / row["filename"]), "group": row["time_block"],
+                 "split": "val" if row["subset"] == "val" else "train"} for row in rows]
+    splits_of = {}
+    for row in rows:
+        if row["split"] not in SPLITS:
+            raise ValueError(f"{path}: unknown split {row['split']!r}")
+        splits_of.setdefault(row["group"], set()).add(row["split"])
+    shared = [group for group, splits in splits_of.items() if len(splits) > 1]
+    if shared:
+        raise ValueError(f"{path}: groups in more than one split: {shared}")
+    if len({row["key"] for row in rows}) != len(rows):
+        raise ValueError(f"{path}: an image is listed twice")
+    return {row["key"]: row for row in rows}
+
+
+def clip(box):
+    """Clip a relative box to the image; None if nothing is left."""
+    name, x1, y1, x2, y2 = box
+    x1, y1, x2, y2 = (min(max(v, 0.0), 1.0) for v in (x1, y1, x2, y2))
+    return (name, x1, y1, x2, y2) if x2 > x1 and y2 > y1 else None
+
+
+def yolo_text(item, classes):
+    rows = []
+    for box in filter(None, map(clip, item.boxes)):
+        name, x1, y1, x2, y2 = box
+        if name not in classes:
+            raise ValueError(f"{item.key}: class {name!r} is not in {classes}; add it to class_map")
+        rows.append(f"{classes.index(name)} {(x1 + x2) / 2:.6f} {(y1 + y2) / 2:.6f} "
+                    f"{x2 - x1:.6f} {y2 - y1:.6f}\n")
+    return "".join(rows)
+
+
+def assign(data):
+    """Items per split. `repeat` lists the training images of a source several times."""
+    manifest = read_manifest(data["split"])
+    parts, seen = {split: [] for split in SPLITS}, set()
+    for spec in sources(data):
+        for item in load_source(spec):
+            if item.key in seen:
+                raise ValueError(f"{item.key} comes from two sources")
+            seen.add(item.key)
+            row = manifest.get(item.key)
+            if spec.get("train_only"):
+                if row:
+                    raise ValueError(f"{item.key} is train_only but listed in the manifest")
+                split = "train"
+            elif row is None:
+                raise ValueError(f"{item.key} is not in {data['split']}")
+            else:
+                split = row["split"]
+            if not item.path.exists():
+                raise FileNotFoundError(f"{item.key} is missing (dvc pull?)")
+            if split != "train" and item.annotation == "pseudo":
+                raise ValueError(f"{item.key}: pseudo-labels must not be used in {split}")
+            parts[split] += [item] * (spec.get("repeat", 1) if split == "train" else 1)
+    absent = set(manifest) - seen
+    if absent:
+        raise ValueError(f"{len(absent)} manifest images have no source, e.g. {sorted(absent)[0]}")
+    return parts
+
+
+def build(data):
+    """Write the YOLO folder (symlinked images) and return (data.yaml, info). Unchanged data is reused."""
+    classes = list(data["classes"])
+    parts = {split: items for split, items in assign(data).items() if items}
+    hashes, splits, texts = {}, {}, {}
+    for split, items in parts.items():
+        digest, objects = hashlib.sha256(), Counter()
+        for item in sorted(items, key=lambda i: i.key):
+            text = texts.setdefault(item.key, yolo_text(item, classes))
+            digest.update(item.key.encode() + b"\0" + text.encode() + b"\0")
+            objects.update(classes[int(row.split()[0])] for row in text.splitlines())
+        hashes[split] = digest.hexdigest()
+        unique = {item.key: item for item in items}
+        splits[split] = {
+            "images": len(items), "unique_images": len(unique),
+            "background_images": sum(not texts[key] for key in unique),
+            "images_by_source": dict(Counter(i.source for i in unique.values())),
+            "images_by_annotation": dict(Counter(i.annotation for i in unique.values())),
+            "objects": {name: objects[name] for name in classes},
+        }
+    dvc = {spec["dvc"]: dvc_md5(spec["dvc"]) for spec in sources(data) if "dvc" in spec}
+    identity = json.dumps([classes, hashes, dvc], sort_keys=True)
+    version = f"{data['name']}-{hashlib.sha256(identity.encode()).hexdigest()[:10]}"
+    info = {"dataset_version": version, "classes": classes, "split_file": data["split"],
+            "split_sha256": hashlib.sha256(cfg.resolve(data["split"]).read_bytes()).hexdigest(),
+            "label_sha256": hashes, "dvc_md5": dvc, "splits": splits}
+
+    directory = OUT / version
+    if not (directory / "dataset_info.json").exists():
+        # Build beside the target and rename, so an interrupted build is never mistaken for a dataset.
+        partial = OUT / f".{version}-{os.getpid()}"
+        shutil.rmtree(partial, ignore_errors=True)
+        for split, items in parts.items():
+            for kind in ("images", "labels"):
+                (partial / kind / split).mkdir(parents=True)
+            copies = Counter()
+            for item in items:
+                copies[item.key] += 1
+                stem = f"{item.source}__{item.path.stem}__{copies[item.key]}"
+                (partial / "images" / split / f"{stem}{item.path.suffix}").symlink_to(item.path.resolve())
+                (partial / "labels" / split / f"{stem}.txt").write_text(texts[item.key])
+        (partial / "data.yaml").write_text(yaml.safe_dump(
+            {"path": str(directory), **{split: f"images/{split}" for split in parts}, "names": classes},
+            sort_keys=False))
+        (partial / "dataset_info.json").write_text(json.dumps(info, indent=2, ensure_ascii=False) + "\n")
+        partial.rename(directory)
+    return directory / "data.yaml", info
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
+    parser.add_argument("--config", required=True)
+    args = parser.parse_args()
+    path, info = build(cfg.load(args.config)["data"])
+    print(json.dumps(info, indent=2, ensure_ascii=False))
+    print(cfg.relative(path))
+
+
+if __name__ == "__main__":
+    main()
