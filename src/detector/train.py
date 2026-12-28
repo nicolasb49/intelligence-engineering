@@ -7,7 +7,6 @@
 A resumed training continues the same MLflow run. The test split is never touched here.
 """
 import argparse
-import hashlib
 import json
 import platform
 import subprocess
@@ -24,15 +23,12 @@ from ..train_mlflow import git_commit
 from . import config as cfg
 from .data import build
 from .evaluate import default_device, evaluate, flat_metrics
+from .infer import md5
 
 RUNS = cfg.ROOT / "runs/detector"
 PLOTS = ("results.png", "results.csv", "confusion_matrix.png", "confusion_matrix_normalized.png", "BoxPR_curve.png",
          "BoxF1_curve.png", "BoxP_curve.png", "BoxR_curve.png", "labels.jpg", "val_batch0_labels.jpg",
          "val_batch0_pred.jpg", "args.yaml")
-
-
-def md5(path):
-    return hashlib.md5(Path(path).read_bytes()).hexdigest()
 
 
 def hardware():

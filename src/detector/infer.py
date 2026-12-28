@@ -14,6 +14,7 @@ To use another model pass weights=..., set ADAS_MODEL_WEIGHTS, or select it with
     python -m src.detector.infer image.jpg --conf 0.3 --save out.jpg
 """
 import argparse
+import hashlib
 import io
 import json
 import os
@@ -27,6 +28,10 @@ from PIL import Image, ImageDraw, ImageOps
 from . import config as cfg
 
 CARD = cfg.ROOT / "models/adas-detector.json"
+
+
+def md5(path):
+    return hashlib.md5(Path(path).read_bytes()).hexdigest()
 
 
 def load_image(source):
@@ -53,6 +58,8 @@ class ObjectDetector:
         if not self.weights.exists():
             raise FileNotFoundError(f"{cfg.relative(self.weights)} is missing. docs/detector/README.md explains "
                                     "how to get or retrain the model; ADAS_MODEL_WEIGHTS selects another file.")
+        if not chosen and card and md5(self.weights) != card["md5"]:
+            raise ValueError(f"{cfg.relative(self.weights)} is not the checkpoint described in {cfg.relative(CARD)}")
         defaults = {} if chosen else card
         self.conf = conf if conf is not None else defaults.get("conf", 0.25)
         self.iou = iou if iou is not None else defaults.get("iou", 0.7)

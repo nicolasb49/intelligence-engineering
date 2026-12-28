@@ -1,0 +1,286 @@
+{
+  "config": "daimler-kitti-joint",
+  "dataset_version": "daimler-kitti-c0f5857cf2",
+  "dvc_md5": {
+    "data/raw/daimler.dvc": "8ff63c3ff8c440f37fee46bb4d105bf6",
+    "data/raw/kitti.dvc": "d56edd9d29aee68d1d88e11a658ed7a1"
+  },
+  "sources": {
+    "daimler_manual": {
+      "annotation": "manual",
+      "images": 50,
+      "unreadable": 0,
+      "exact_duplicates": 0,
+      "image_sizes": {
+        "320x320": 50
+      },
+      "images_with_objects": 50,
+      "images_without_objects": 0,
+      "objects": {
+        "pedestrian": 45,
+        "Car": 27,
+        "cyclist": 26,
+        "truck": 7
+      },
+      "labels_not_used": 0,
+      "suspicious_labels": [],
+      "excluded_boxes": []
+    },
+    "daimler_corrected": {
+      "annotation": "corrected",
+      "images": 249,
+      "unreadable": 0,
+      "exact_duplicates": 0,
+      "image_sizes": {
+        "320x320": 249
+      },
+      "images_with_objects": 249,
+      "images_without_objects": 0,
+      "objects": {
+        "Car": 183,
+        "pedestrian": 152,
+        "cyclist": 89,
+        "motorcycle": 13,
+        "truck": 7,
+        "bus": 2
+      },
+      "labels_not_used": 4,
+      "suspicious_labels": [
+        [
+          "vlcsnap-2023-09-12-09h17m39s317_png.rf.64bd9a34e88244bde9025f5b15c689aa.jpg",
+          "pedestrian",
+          "tiny box 1.6x3.2 px"
+        ],
+        [
+          "vlcsnap-2023-09-27-11h57m44s193_png.rf.0010f86c1acd06aa7e4c84513601779b.jpg",
+          "motorcycle",
+          "tiny box 2.0x17.4 px"
+        ]
+      ],
+      "excluded_boxes": [
+        {
+          "image": "vlcsnap-2023-09-27-10h44m25s064_png.rf.f6492a30d04bd3de75f372d07c237329.jpg",
+          "box": 3,
+          "class": "truck",
+          "reason": "covers the whole frame"
+        },
+        {
+          "image": "vlcsnap-2023-09-13-13h01m40s745_png.rf.7c2eb42911c3246c326fd69edaa96a60.jpg",
+          "box": 2,
+          "class": "truck",
+          "reason": "second box on a van labelled Car"
+        },
+        {
+          "image": "vlcsnap-2023-09-13-13h34m28s446_png.rf.845a3110b7b6c65c9f7633819a907249.jpg",
+          "box": 5,
+          "class": "truck",
+          "reason": "second box on a vehicle labelled Car"
+        },
+        {
+          "image": "vlcsnap-2023-09-27-11h45m23s446_png.rf.396bf83af98dc3e95376749bcdff984e.jpg",
+          "box": 1,
+          "class": "Car",
+          "reason": "second box on the same car"
+        }
+      ]
+    },
+    "kitti": {
+      "annotation": "reference",
+      "images": 3886,
+      "unreadable": 0,
+      "exact_duplicates": 0,
+      "image_sizes": {
+        "1242x375": 3132,
+        "1224x370": 396,
+        "1238x374": 358
+      },
+      "images_with_objects": 3886,
+      "images_without_objects": 0,
+      "objects": {
+        "Car": 12994,
+        "pedestrian": 3242,
+        "cyclist": 1279,
+        "truck": 671
+      },
+      "labels_not_used": 685,
+      "suspicious_labels": [
+        [
+          "001153.png",
+          "Car",
+          "tiny box 0.5x23.2 px"
+        ],
+        [
+          "001866.png",
+          "truck",
+          "tiny box 2.0x374.0 px"
+        ],
+        [
+          "004569.png",
+          "pedestrian",
+          "tiny box 0.1x13.5 px"
+        ]
+      ],
+      "excluded_boxes": []
+    }
+  },
+  "splits": {
+    "train": {
+      "images": 5462,
+      "unique_images": 4083,
+      "background_images": 0,
+      "images_by_source": {
+        "daimler_manual": 32,
+        "daimler_corrected": 165,
+        "kitti": 3886
+      },
+      "images_by_annotation": {
+        "manual": 32,
+        "corrected": 165,
+        "reference": 3886
+      },
+      "objects": {
+        "Car": 13586,
+        "truck": 671,
+        "bus": 0,
+        "pedestrian": 4226,
+        "cyclist": 2031,
+        "motorcycle": 48
+      },
+      "groups": 19,
+      "object_sizes": {
+        "pedestrian": {
+          "medium": 1391,
+          "large": 1891,
+          "small": 83
+        },
+        "Car": {
+          "large": 7794,
+          "medium": 5169,
+          "small": 105
+        },
+        "cyclist": {
+          "medium": 620,
+          "large": 711,
+          "small": 42
+        },
+        "motorcycle": {
+          "medium": 2,
+          "large": 4
+        },
+        "truck": {
+          "medium": 329,
+          "large": 342
+        }
+      }
+    },
+    "val": {
+      "images": 56,
+      "unique_images": 56,
+      "background_images": 0,
+      "images_by_source": {
+        "daimler_corrected": 56
+      },
+      "images_by_annotation": {
+        "corrected": 56
+      },
+      "objects": {
+        "Car": 32,
+        "truck": 7,
+        "bus": 2,
+        "pedestrian": 39,
+        "cyclist": 17,
+        "motorcycle": 7
+      },
+      "groups": 6,
+      "object_sizes": {
+        "pedestrian": {
+          "medium": 16,
+          "large": 20,
+          "small": 3
+        },
+        "cyclist": {
+          "large": 9,
+          "medium": 7,
+          "small": 1
+        },
+        "Car": {
+          "medium": 14,
+          "large": 10,
+          "small": 8
+        },
+        "truck": {
+          "large": 3,
+          "small": 2,
+          "medium": 2
+        },
+        "bus": {
+          "medium": 1,
+          "small": 1
+        },
+        "motorcycle": {
+          "large": 4,
+          "medium": 2,
+          "small": 1
+        }
+      }
+    },
+    "test": {
+      "images": 46,
+      "unique_images": 46,
+      "background_images": 0,
+      "images_by_source": {
+        "daimler_manual": 18,
+        "daimler_corrected": 28
+      },
+      "images_by_annotation": {
+        "manual": 18,
+        "corrected": 28
+      },
+      "objects": {
+        "Car": 104,
+        "truck": 7,
+        "bus": 0,
+        "pedestrian": 35,
+        "cyclist": 4,
+        "motorcycle": 0
+      },
+      "groups": 13,
+      "object_sizes": {
+        "pedestrian": {
+          "large": 20,
+          "medium": 15
+        },
+        "Car": {
+          "small": 13,
+          "medium": 85,
+          "large": 6
+        },
+        "truck": {
+          "small": 2,
+          "medium": 2,
+          "large": 3
+        },
+        "cyclist": {
+          "large": 4
+        }
+      }
+    }
+  },
+  "identical_images_across_splits": 0,
+  "similarity_to_training": {
+    "val": {
+      "images": 56,
+      "median": 0.951,
+      "max": 0.997,
+      "above_0.95": 30,
+      "above_0.9": 39
+    },
+    "test": {
+      "images": 46,
+      "median": 0.636,
+      "max": 0.801,
+      "above_0.95": 0,
+      "above_0.9": 0
+    }
+  }
+}
