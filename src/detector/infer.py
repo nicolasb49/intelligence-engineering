@@ -28,6 +28,8 @@ from PIL import Image, ImageDraw, ImageOps
 from . import config as cfg
 
 CARD = cfg.ROOT / "models/adas-detector.json"
+FORMATS = ("JPEG", "PNG", "WEBP", "BMP")
+MAX_PIXELS = 50_000_000
 
 
 def md5(path):
@@ -35,13 +37,26 @@ def md5(path):
 
 
 def load_image(source):
-    """RGB PIL image from a path, encoded bytes, a PIL image or an RGB array (H x W x 3, uint8)."""
+    """RGB PIL image from a path, encoded bytes, a PIL image or an RGB array (H x W x 3, uint8).
+
+    Raises ValueError for anything that is not a usable image, so a backend can answer with 4xx.
+    """
     if isinstance(source, np.ndarray):
-        return Image.fromarray(source).convert("RGB")
+        if source.dtype != np.uint8 or source.ndim != 3 or source.shape[2] != 3 or not source.size:
+            raise ValueError(f"Expected a non-empty H x W x 3 uint8 array, got {source.shape} {source.dtype}")
+        source = Image.fromarray(source)
     if isinstance(source, (bytes, bytearray)):
         source = io.BytesIO(source)
-    image = source if isinstance(source, Image.Image) else Image.open(source)
-    return ImageOps.exif_transpose(image).convert("RGB")
+    try:
+        image = source if isinstance(source, Image.Image) else Image.open(source, formats=FORMATS)
+        if not 0 < image.width * image.height <= MAX_PIXELS:  # known before the pixels are decoded
+            raise ValueError(f"Image size {image.width} x {image.height} is not supported")
+        return ImageOps.exif_transpose(image).convert("RGB")
+    except FileNotFoundError:
+        raise
+    except (OSError, SyntaxError, ModuleNotFoundError, Image.DecompressionBombError) as error:
+        # ModuleNotFoundError: Ultralytics replaces Image.open and asks for pi-heif if no format fits
+        raise ValueError(f"Not a readable image ({', '.join(FORMATS)})") from error
 
 
 class ObjectDetector:

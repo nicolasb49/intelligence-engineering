@@ -69,8 +69,9 @@ def parameters(config, info, weights, device):
 
 def log_epoch(trainer):
     """Curves of each finished epoch as epoch/..., apart from the final metrics of best.pt."""
-    if trainer.epoch >= trainer.epochs:  # Ultralytics calls this again for the final best.pt check
+    if getattr(trainer, "curves_complete", False):  # Ultralytics calls this again for the final best.pt check
         return
+    trainer.curves_complete = bool(trainer.stop)
     values = {**trainer.label_loss_items(trainer.tloss, prefix="train"), **trainer.metrics, **trainer.lr}
     values = {k.replace("metrics/", "val/").replace("(B)", ""): float(v) for k, v in values.items()}
     mlflow.log_metrics({f"epoch/{k}": v for k, v in values.items()}, step=trainer.epoch + 1)
@@ -101,20 +102,37 @@ def finish(config, trainer, seconds):
     return report
 
 
+def check_resumable(folder, data_yaml):
+    """Ultralytics silently starts a new training from a finished checkpoint, so refuse it here."""
+    last = folder / "weights/last.pt"
+    if not last.exists():
+        raise FileNotFoundError(f"{cfg.relative(last)} is missing: no epoch was finished, start a new run")
+    checkpoint = torch.load(last, map_location="cpu", weights_only=False)
+    if checkpoint.get("epoch", -1) < 0 or checkpoint.get("optimizer") is None:
+        raise ValueError(f"{cfg.relative(folder)} has finished training; there is nothing to resume")
+    arguments = checkpoint["train_args"]
+    if Path(arguments["data"]) != data_yaml or Path(arguments["project"]) / arguments["name"] != folder:
+        raise ValueError(f"{cfg.relative(folder)} was moved, or its dataset was; start a new run instead")
+
+
 def run(config, resume=None):
     """Train (or resume) one model. Returns the MLflow run id, the run folder and the val report."""
     settings.update({"mlflow": False})  # this module logs; the built-in callback would open a second run
     mlflow.set_tracking_uri(config["mlflow"]["tracking_uri"])
-    mlflow.set_experiment(config["mlflow"]["experiment"])
+    experiment = mlflow.set_experiment(config["mlflow"]["experiment"])
     data_yaml, info = build(config["data"])
 
     if resume:
         state = json.loads((resume / "mlflow_run.json").read_text())
         if state["dataset_version"] != info["dataset_version"]:
             raise ValueError("The dataset changed since this training started; start a new run instead")
+        check_resumable(resume, data_yaml)
         save_dir, active = resume, {"run_id": state["run_id"]}
     else:
-        save_dir, active = RUNS / config["name"], {"run_name": config["name"]}
+        # The explicit id matters: if two trainings create the experiment at the same moment, MLflow
+        # does not activate it for one of them and its run would end up in "Default".
+        save_dir = RUNS / config["name"]
+        active = {"run_name": config["name"], "experiment_id": experiment.experiment_id}
         if save_dir.exists():
             raise FileExistsError(f"{cfg.relative(save_dir)} exists: choose another name, --resume it or remove it")
 

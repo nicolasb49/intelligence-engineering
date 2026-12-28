@@ -87,10 +87,9 @@ def audit(config):
     with ThreadPoolExecutor() as pool:
         images = dict(zip(everything, pool.map(lambda i: inspect(i.path), everything.values())))
     _, info = build(data)
-    groups, split_of = defaultdict(set), {}
-    for key, row in read_manifest(data["split"]).items():
-        groups[row["split"]].add(row["group"])
-        split_of[key] = row["split"]
+    manifest = read_manifest(data["split"])
+    groups = {split: {manifest[i.key]["group"] if i.key in manifest else (i.source, i.group) for i in items}
+              for split, items in parts.items()}
     owners = defaultdict(set)
     for split, items in parts.items():
         for item in items:
@@ -114,17 +113,18 @@ def audit(config):
 
 
 def markdown(report):
-    classes = list(next(iter(report["splits"].values()))["objects"])
+    classes = list(next(iter(report["splits"].values()))["unique_objects"])
     lines = [f"Dataset version `{report['dataset_version']}`, created by `python -m src.detector.audit`.", "",
              "| Source | Annotation | Images | Unreadable | Duplicates | Without objects | Suspicious labels | Excluded |",
              "| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |"]
     for name, s in report["sources"].items():
         lines.append(f"| {name} | {s['annotation']} | {s['images']} | {s['unreadable']} | {s['exact_duplicates']} | "
                      f"{s['images_without_objects']} | {len(s['suspicious_labels'])} | {len(s['excluded_boxes'])} |")
-    lines += ["", "| Split | Images | Groups | " + " | ".join(classes) + " |", "| --- |" + " ---: |" * (len(classes) + 2)]
+    lines += ["", "Every image counted once, also if training repeats it within an epoch:", "",
+              "| Split | Images | Recordings | " + " | ".join(classes) + " |", "| --- |" + " ---: |" * (len(classes) + 2)]
     for split, s in report["splits"].items():
         lines.append(f"| {split} | {s['unique_images']} | {s['groups']} | "
-                     + " | ".join(str(s["objects"][c]) for c in classes) + " |")
+                     + " | ".join(str(s["unique_objects"][c]) for c in classes) + " |")
     lines += ["", f"Identical images in more than one split: {report['identical_images_across_splits']}.", "",
               f"| Evaluation split | Images | Similar training image (> {SIMILAR}) | > 0.9 | Median similarity |",
               "| --- | ---: | ---: | ---: | ---: |"]

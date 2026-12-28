@@ -5,14 +5,17 @@ matching as in Ultralytics, and precision/recall at the application's confidence
 Intervals come from resampling whole recording groups, because neighbouring frames are not
 independent observations.
 
-    python -m src.detector.evaluate --config configs/detector/<name>.yaml --weights best.pt --split val
+    python -m src.detector.evaluate --run runs/detector/<name>          # its config and best.pt
+    python -m src.detector.evaluate --config configs/detector/<name>.yaml --weights other.pt
 
-The test split is for the finally selected model only. It needs --final.
+The test split is for the finally selected model only. It needs --final. A run that was trained on
+images of the split is refused.
 """
 import argparse
 import json
 import statistics
 from collections import Counter, defaultdict
+from fnmatch import fnmatch
 from pathlib import Path
 from time import perf_counter
 
@@ -25,6 +28,7 @@ from ultralytics.utils.metrics import ap_per_class
 
 from . import config as cfg
 from .data import assign, clip, read_manifest
+from .infer import md5
 
 IOU_THRESHOLDS = np.linspace(0.5, 0.95, 10)
 SIZE_LIMITS = (("small", 16), ("medium", 48), ("large", float("inf")))  # sqrt(box area) in image pixels
@@ -120,7 +124,7 @@ def operating_point(records, classes, conf):
     """Counts at the confidence threshold the application uses, IoU 0.5."""
     total, by_class, by_size, errors = Counter(), defaultdict(Counter), defaultdict(Counter), []
     for record in records:
-        keep = record["conf"] >= conf
+        keep = record["conf"] > conf  # like Ultralytics in the application
         boxes, labels = record["pred_boxes"][keep], record["pred_cls"][keep]
         matched = match(boxes, labels, record["true_boxes"], record["true_cls"], [0.5])[:, 0]
         found = set(matched[matched >= 0].tolist())
@@ -158,6 +162,8 @@ def intervals(records, groups, classes, core, samples=1000, seed=0):
     for record in records:
         by_group[groups[record["key"]]].append(record)
     needed = {classes.index(c) for c in core} & {int(c) for r in records for c in r["true_cls"]}
+    if not needed:
+        return {"groups": len(by_group), "samples": 0}
     names, rng, values = sorted(by_group), np.random.default_rng(seed), defaultdict(list)
     for _ in range(samples):
         drawn = [r for g in rng.choice(names, len(names)) for r in by_group[g]]
@@ -199,6 +205,28 @@ def draw_errors(errors, classes, path, limit=12, columns=4, tile=360):
     return True
 
 
+def subset_scores(records, patterns, classes, settings):
+    """The same scores for parts of the split, chosen by file name (evaluate.subsets: {name: pattern})."""
+    result = {}
+    for name, pattern in patterns.items():
+        part = [r for r in records if fnmatch(r["path"].name, pattern)]
+        if part:
+            point, _ = operating_point(part, classes, settings["conf"])
+            result[name] = {"images": len(part), "objects": dict(Counter(classes[c] for r in part for c in r["true_cls"])),
+                            "metrics": average_precision(part, classes, settings["core_classes"]),
+                            "operating_point": {k: point[k] for k in ("tp", "fp", "fn", "precision", "recall")}}
+    return result
+
+
+def refuse_seen_images(weights, items, split):
+    """Stop if the run these weights come from was trained on images of the split."""
+    saved = Path(weights).parent.parent / "config.yaml"
+    if saved.exists():
+        seen = {i.key for i in assign(cfg.load(saved)["data"])["train"]} & {i.key for i in items}
+        if seen:
+            raise ValueError(f"{cfg.relative(weights)} was trained on {len(seen)} images of the {split} split")
+
+
 def evaluate(config, weights, split="val", device=None, class_map=None, output=None, imgsz=None):
     """Score one checkpoint. Returns a JSON-serialisable report; writes errors.jpg into output."""
     data, settings = config["data"], config["evaluate"]
@@ -206,6 +234,7 @@ def evaluate(config, weights, split="val", device=None, class_map=None, output=N
     items = assign(data)[split]
     if not items:
         raise ValueError(f"The split {split!r} is empty")
+    refuse_seen_images(weights, items, split)
     groups = {key: row["group"] for key, row in read_manifest(data["split"]).items()}
     device = device or default_device()
     imgsz = imgsz or config["train"]["imgsz"]
@@ -213,11 +242,14 @@ def evaluate(config, weights, split="val", device=None, class_map=None, output=N
     records = predict(model, items, classes, imgsz=imgsz, device=device, nms_iou=settings["iou"], class_map=class_map)
     point, errors = operating_point(records, classes, settings["conf"])
     report = {
-        "weights": cfg.relative(weights), "split": split, "images": len(items), "imgsz": imgsz,
+        "weights": cfg.relative(weights), "weights_md5": md5(weights), "config": config["name"],
+        "split": split, "split_file": data["split"], "split_md5": md5(cfg.resolve(data["split"])),
+        "images": len(items), "imgsz": imgsz, "nms_iou": settings["iou"],
         "objects": dict(Counter(classes[c] for r in records for c in r["true_cls"])),
         "metrics": average_precision(records, classes, settings["core_classes"]),
         "interval_95": intervals(records, groups, classes, settings["core_classes"], settings["bootstrap"]),
         "operating_point": point,
+        "subsets": subset_scores(records, settings.get("subsets") or {}, classes, settings),
         "latency_ms": {"device": str(device), "median": statistics.median(r["ms"] for r in records),
                        "p95": float(np.percentile([r["ms"] for r in records], 95))},
     }
@@ -232,9 +264,10 @@ def evaluate(config, weights, split="val", device=None, class_map=None, output=N
 def flat_metrics(report):
     """The report as MLflow metrics, prefixed with the split like the other experiments."""
     split, point = report["split"], report["operating_point"]
-    metrics = {f"{split}/{k}": v for k, v in report["metrics"].items()}
+    metrics = {f"{split}/{k}": v for k, v in (report["metrics"] or {}).items()}
     for key in ("mAP50_core", "mAP50-95_core"):
-        metrics[f"{split}/{key}_low"], metrics[f"{split}/{key}_high"] = report["interval_95"][key]
+        if key in report["interval_95"]:
+            metrics[f"{split}/{key}_low"], metrics[f"{split}/{key}_high"] = report["interval_95"][key]
     metrics.update({f"{split}/op_{k}": point[k] for k in ("precision", "recall", "F1", "tp", "fp", "fn")})
     for name, counts in point["recall_by_size"].items():
         if counts["total"]:
@@ -245,8 +278,9 @@ def flat_metrics(report):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
-    parser.add_argument("--config", required=True)
-    parser.add_argument("--weights", required=True)
+    parser.add_argument("--run", help="run folder of src.detector.train; replaces --config, --weights and --output")
+    parser.add_argument("--config")
+    parser.add_argument("--weights")
     parser.add_argument("--split", choices=("val", "test"), default="val")
     parser.add_argument("--final", action="store_true", help="confirm that model selection is finished")
     parser.add_argument("--device")
@@ -258,9 +292,13 @@ def main():
     args = parser.parse_args()
     if args.split == "test" and not args.final:
         parser.error("the test split is reserved for the selected model: add --final")
-    config = cfg.load(args.config, args.set)
-    weights = cfg.resolve(args.weights)
-    output = cfg.resolve(args.output or f"runs/detector/evaluation/{weights.parent.parent.name}-{weights.stem}")
+    if bool(args.run) == bool(args.config and args.weights) or args.run and (args.config or args.weights):
+        parser.error("give either --run or both --config and --weights")
+    folder = cfg.resolve(args.run) if args.run else None
+    config = cfg.load(folder / "config.yaml" if folder else args.config, args.set)
+    weights = folder / "weights/best.pt" if folder else cfg.resolve(args.weights)
+    output = (cfg.resolve(args.output) if args.output else folder / "evaluation" if folder
+              else cfg.ROOT / f"runs/detector/evaluation/{weights.parent.parent.name}-{weights.stem}")
     report = evaluate(config, weights, args.split, args.device,
                       config["evaluate"]["coco_class_map"] if args.coco else None, output, args.imgsz)
     print(json.dumps(report, indent=2))

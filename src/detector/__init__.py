@@ -8,3 +8,7 @@
 
 Everything that may change between runs is in configs/detector/*.yaml.
 """
+import os
+
+# Ultralytics installs missing packages while running, e.g. pi-heif when an upload is not an image.
+os.environ.setdefault("YOLO_AUTOINSTALL", "False")

@@ -5,7 +5,7 @@ purpose: candidate
 device: null            # null: CUDA, then Apple MPS, then CPU
 
 model:
-  name: yolov8n
+  name: yolov8n         # only a label for MLflow and the model card; the weights decide the architecture
   weights: models/yolov8n-coco.pt
   origin: Ultralytics yolov8n.pt, pretrained on COCO
   # Ultralytics keeps pretrained class outputs whose names match. COCO calls these classes differently.
@@ -57,6 +57,7 @@ evaluate:
   iou: 0.7              # NMS threshold
   core_classes: [Car, pedestrian, cyclist]   # classes with enough objects for a stable value
   bootstrap: 1000
+  subsets: {yard_or_road: "vlcsnap-*", frames: "frame_*"}   # extra scores for parts of a split, by file name
   coco_class_map: {car: Car, person: pedestrian, bicycle: cyclist}
 
 mlflow:

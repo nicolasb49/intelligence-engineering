@@ -62,6 +62,21 @@ class Evaluation(unittest.TestCase):
         self.assertAlmostEqual(ours["mAP50_core"], ours["mAP50_Car"])
 
 
+    def test_split_without_core_classes_has_no_interval(self):
+        box = (0, 0, 10, 10)
+        report = evaluate.intervals([record([(1, .9, box)], [(1, box)])], {"a": "drive1"}, CLASSES, ["Car"])
+        self.assertEqual(report, {"groups": 1, "samples": 0})
+
+    def test_weights_trained_on_the_split_are_refused(self):
+        run = cfg.ROOT / "runs/detector/history-b-yolov8n"
+        if not run.exists():
+            self.skipTest("needs the comparison run")
+        items = data.assign(cfg.load("configs/detector/base.yaml")["data"])
+        evaluate.refuse_seen_images(run / "weights/best.pt", items["val"], "val")
+        with self.assertRaisesRegex(ValueError, "trained on 46 images"):
+            evaluate.refuse_seen_images(run / "weights/best.pt", items["test"], "test")
+
+
 class Data(unittest.TestCase):
     def manifest(self, rows):
         path = Path(tempfile.mkdtemp()) / "split.csv"
@@ -96,9 +111,35 @@ class Data(unittest.TestCase):
             data.assign(setting)
         setting["split"] = self.manifest([f"{key},drive1,train"])
         self.assertEqual(len(data.assign(setting)["train"]), 1)
+        for text, message in (("-1 0.5 0.5 0.2 0.2", "class 0-0"), ("0 nan 0.5 0.2 0.2", "not finite"), ("0 0.5 0.5", "expected")):
+            (folder / "labels/a.txt").write_text(text)
+            with self.assertRaisesRegex(ValueError, message):
+                data.assign(setting)
+        with self.assertRaisesRegex(ValueError, "repeat"):
+            data.assign({**setting, "sources": {"dt": {**source, "repeat": 0}}})
         (folder / "labels/a.txt").unlink()
         with self.assertRaisesRegex(FileNotFoundError, "without a label file"):
             data.assign(setting)
+
+    def test_build_separates_equal_names_and_notices_changed_images(self):
+        folder = Path(tempfile.mkdtemp())
+        for drive in ("drive1", "drive2"):
+            for kind in ("images", "labels"):
+                (folder / kind / drive).mkdir(parents=True)
+            Image.new("RGB", (32, 32)).save(folder / f"images/{drive}/123.png")
+            (folder / f"labels/{drive}/123.txt").write_text("0 0.5 0.5 0.2 0.2\n")
+        rows = [f"{cfg.relative(folder / f'images/{d}/123.png')},{d},train" for d in ("drive1", "drive2")]
+        setting = {"name": "t", "classes": ["Car"], "split": str(self.manifest(rows)), "sources": {"dt": {
+            "type": "yolo_folder", "annotation": "manual", "images": str(folder / "images"),
+            "labels": str(folder / "labels"), "names": ["Car"], "repeat": 2}}}
+        with patch.object(data, "OUT", folder / "out"):
+            path, info = data.build(setting)
+            self.assertEqual(len(list((path.parent / "images/train").iterdir())), 4)
+            train = info["splits"]["train"]
+            self.assertEqual((train["objects"]["Car"], train["unique_objects"]["Car"]), (4, 2))
+            self.assertEqual(data.build(setting)[1], info)
+            Image.new("RGB", (32, 32), "red").save(folder / "images/drive1/123.png")
+            self.assertNotEqual(data.build(setting)[1]["dataset_version"], info["dataset_version"])
 
     def test_exclusion_must_match_the_label(self):
         base = cfg.load("configs/detector/base.yaml")["data"]
@@ -115,6 +156,20 @@ class Config(unittest.TestCase):
         config = cfg.load("configs/detector/daimler-kitti-joint.yaml", ["train.epochs=5", "model.weights=x.pt"])
         self.assertEqual((config["train"]["epochs"], config["train"]["imgsz"], config["model"]["weights"]), (5, 640, "x.pt"))
         self.assertEqual(config["data"]["sources"]["daimler_manual"]["repeat"], 8)
+
+
+class Images(unittest.TestCase):
+    def test_unusable_input_is_a_value_error(self):
+        buffer = io.BytesIO()
+        Image.new("RGB", (64, 64), "red").save(buffer, "JPEG")
+        broken = [b"", b"no image", buffer.getvalue()[:200], np.zeros((4, 4, 3)), np.zeros((0, 4, 3), np.uint8),
+                  np.zeros((4, 4), np.uint8)]
+        for source in broken:
+            with self.assertRaises(ValueError):
+                infer.load_image(source)
+        with patch.object(infer, "MAX_PIXELS", 100), self.assertRaisesRegex(ValueError, "not supported"):
+            infer.load_image(buffer.getvalue())
+        self.assertEqual(infer.load_image(buffer.getvalue()).size, (64, 64))
 
 
 @unittest.skipUnless(WEIGHTS.exists(), "models/yolov8n-coco.pt is missing")

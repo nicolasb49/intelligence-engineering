@@ -10,6 +10,8 @@ import argparse
 import json
 import shutil
 
+import mlflow
+
 from . import config as cfg
 from .infer import CARD, md5
 
@@ -25,22 +27,31 @@ def main():
     if config["purpose"] != "candidate":
         parser.error(f"{args.run} was trained with purpose={config['purpose']!r}, not as a candidate")
     source, target = folder / "weights/best.pt", cfg.ROOT / "models/adas-detector.pt"
-    results = {}
+    conf = args.conf if args.conf is not None else config["evaluate"]["conf"]
+    results, checksum = {}, md5(source)
     for split in ("val", "test"):
         path = folder / f"evaluation/evaluation_{split}.json"
         if path.exists():
             report = json.loads(path.read_text())
-            if report["weights"] != cfg.relative(source):
-                raise SystemExit(f"{cfg.relative(path)} belongs to {report['weights']}")
+            expected = {"weights_md5": checksum, "imgsz": config["train"]["imgsz"], "nms_iou": config["evaluate"]["iou"]}
+            wrong = [k for k, v in expected.items() if report.get(k) != v]
+            if wrong or report["operating_point"]["conf"] != conf:
+                raise SystemExit(f"{cfg.relative(path)} does not describe this checkpoint with these settings "
+                                 f"({', '.join(wrong) or 'conf'}): repeat src.detector.evaluate --run {args.run}")
             results[split] = {"images": report["images"], "objects": report["objects"],
                               **{k: round(report["metrics"][k], 4) for k in
-                                 ("mAP50", "mAP50-95", "mAP50_core", "mAP50-95_core")}}
+                                 ("mAP50", "mAP50-95", "mAP50_core", "mAP50-95_core")},
+                              **{k: round(report["operating_point"][k], 4) for k in ("precision", "recall")}}
+    if "val" not in results:
+        raise SystemExit(f"No validation result: run src.detector.evaluate --run {args.run}")
+    mlflow.set_tracking_uri(config["mlflow"]["tracking_uri"])
+    experiment = mlflow.get_experiment(mlflow.get_run(state["run_id"]).info.experiment_id).name
     shutil.copyfile(source, target)
-    card = {"version": args.version, "weights": cfg.relative(target), "md5": md5(target),
+    card = {"version": args.version, "weights": cfg.relative(target), "md5": checksum,
             "architecture": config["model"]["name"], "classes": config["data"]["classes"],
-            "imgsz": config["train"]["imgsz"], "conf": args.conf or config["evaluate"]["conf"],
+            "imgsz": config["train"]["imgsz"], "conf": conf,
             "iou": config["evaluate"]["iou"], "config": config["name"], "mlflow_run_id": state["run_id"],
-            "mlflow_experiment": config["mlflow"]["experiment"], "dataset_version": state["dataset_version"],
+            "mlflow_experiment": experiment, "dataset_version": state["dataset_version"],
             "results": results}
     CARD.write_text(json.dumps(card, indent=2) + "\n")
     print(json.dumps(card, indent=2))

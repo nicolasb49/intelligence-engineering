@@ -8,9 +8,11 @@ Dataset version `daimler-kitti-c0f5857cf2`, created by `python -m src.detector.a
 | daimler_corrected | corrected | 249 | 0 | 0 | 0 | 2 | 4 |
 | kitti | reference | 3886 | 0 | 0 | 0 | 3 | 0 |
 
-| Split | Images | Groups | Car | truck | bus | pedestrian | cyclist | motorcycle |
+Every image counted once, also if training repeats it within an epoch:
+
+| Split | Images | Recordings | Car | truck | bus | pedestrian | cyclist | motorcycle |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| train | 4083 | 19 | 13586 | 671 | 0 | 4226 | 2031 | 48 |
+| train | 4083 | 86 | 13068 | 671 | 0 | 3365 | 1373 | 6 |
 | val | 56 | 6 | 32 | 7 | 2 | 39 | 17 | 7 |
 | test | 46 | 13 | 104 | 7 | 0 | 35 | 4 | 0 |
 

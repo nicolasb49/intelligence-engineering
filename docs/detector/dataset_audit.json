@@ -146,7 +146,15 @@
         "cyclist": 2031,
         "motorcycle": 48
       },
-      "groups": 19,
+      "unique_objects": {
+        "Car": 13068,
+        "truck": 671,
+        "bus": 0,
+        "pedestrian": 3365,
+        "cyclist": 1373,
+        "motorcycle": 6
+      },
+      "groups": 86,
       "object_sizes": {
         "pedestrian": {
           "medium": 1391,
@@ -184,6 +192,14 @@
         "corrected": 56
       },
       "objects": {
+        "Car": 32,
+        "truck": 7,
+        "bus": 2,
+        "pedestrian": 39,
+        "cyclist": 17,
+        "motorcycle": 7
+      },
+      "unique_objects": {
         "Car": 32,
         "truck": 7,
         "bus": 2,
@@ -237,6 +253,14 @@
         "corrected": 28
       },
       "objects": {
+        "Car": 104,
+        "truck": 7,
+        "bus": 0,
+        "pedestrian": 35,
+        "cyclist": 4,
+        "motorcycle": 0
+      },
+      "unique_objects": {
         "Car": 104,
         "truck": 7,
         "bus": 0,

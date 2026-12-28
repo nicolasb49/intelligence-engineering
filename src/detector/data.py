@@ -10,6 +10,7 @@ import argparse
 import csv
 import hashlib
 import json
+import math
 import os
 import shutil
 from collections import Counter
@@ -21,6 +22,7 @@ import yaml
 from .. import daimler, kitti
 from ..mlflow_data import dvc_md5
 from . import config as cfg
+from .infer import md5
 
 OUT = cfg.ROOT / "data/mlflow-datasets/detector"
 SPLITS = ("train", "val", "test")
@@ -33,6 +35,7 @@ class Item:
     boxes: tuple       # (class name, x1, y1, x2, y2), relative to the image (0..1), unclipped
     source: str
     annotation: str    # manual | corrected | reference | pseudo
+    group: str = None  # recording, for train_only sources; the manifest names it for all others
 
     @property
     def key(self):
@@ -68,10 +71,16 @@ def yolo_folder(spec):
             missing.append(path.name)
             continue
         boxes = []
-        for line in filter(str.strip, label.read_text().splitlines()):
-            c, x, y, w, h = line.split()[:5]
-            x, y, w, h = map(float, (x, y, w, h))
-            boxes.append((names[int(c)], x - w / 2, y - h / 2, x + w / 2, y + h / 2))
+        for number, line in enumerate(label.read_text().splitlines(), 1):
+            if not line.strip():
+                continue
+            fields = line.split()
+            if len(fields) != 5 or not fields[0].isdigit() or int(fields[0]) >= len(names):
+                raise ValueError(f"{label}:{number}: expected 'class x y w h' with class 0-{len(names) - 1}: {line!r}")
+            x, y, w, h = map(float, fields[1:])
+            if not all(map(math.isfinite, (x, y, w, h))):
+                raise ValueError(f"{label}:{number}: {line!r} is not finite")
+            boxes.append((names[int(fields[0])], x - w / 2, y - h / 2, x + w / 2, y + h / 2))
         items.append(Item(path, tuple(boxes), spec["name"], spec["annotation"]))
     if missing:
         raise FileNotFoundError(f"{spec['name']}: {len(missing)} images without a label file, e.g. {missing[0]}")
@@ -83,6 +92,10 @@ def kitti_reference(spec):
     from PIL import Image
 
     base, extension = kitti.read_splits()
+    drives = {}
+    for name in ("kitti-cnn-split.csv", "kitti-cnn-extension.csv"):
+        with (kitti.SPLITS_DIR / name).open(newline="") as handle:
+            drives.update((row["image_id"], row["drive"]) for row in csv.DictReader(handle))
     items = []
     for image_id in base["train"] + extension["train"]:
         path = kitti.image_path(image_id)
@@ -96,7 +109,7 @@ def kitti_reference(spec):
             x1, y1, x2, y2 = map(float, fields[4:8])
             if fields[0] != "DontCare":
                 boxes.append((fields[0], x1 / width, y1 / height, x2 / width, y2 / height))
-        items.append(Item(path, tuple(boxes), spec["name"], spec["annotation"]))
+        items.append(Item(path, tuple(boxes), spec["name"], spec["annotation"], drives[image_id]))
     return items
 
 
@@ -174,6 +187,9 @@ def assign(data):
     manifest = read_manifest(data["split"])
     parts, seen = {split: [] for split in SPLITS}, set()
     for spec in sources(data):
+        repeat = spec.get("repeat", 1)
+        if type(repeat) is not int or repeat < 1:
+            raise ValueError(f"{spec['name']}: repeat must be a positive whole number, not {repeat!r}")
         for item in load_source(spec):
             if item.key in seen:
                 raise ValueError(f"{item.key} comes from two sources")
@@ -191,7 +207,7 @@ def assign(data):
                 raise FileNotFoundError(f"{item.key} is missing (dvc pull?)")
             if split != "train" and item.annotation == "pseudo":
                 raise ValueError(f"{item.key}: pseudo-labels must not be used in {split}")
-            parts[split] += [item] * (spec.get("repeat", 1) if split == "train" else 1)
+            parts[split] += [item] * (repeat if split == "train" else 1)
     absent = set(manifest) - seen
     if absent:
         raise ValueError(f"{len(absent)} manifest images have no source, e.g. {sorted(absent)[0]}")
@@ -199,7 +215,11 @@ def assign(data):
 
 
 def build(data):
-    """Write the YOLO folder (symlinked images) and return (data.yaml, info). Unchanged data is reused."""
+    """Write the YOLO folder (symlinked images) and return (data.yaml, info). Unchanged data is reused.
+
+    The version covers image names, labels, split and the images themselves: by their DVC hash, or
+    by their content for a source without `dvc`. `dvc status` shows local changes to DVC data.
+    """
     classes = list(data["classes"])
     parts = {split: items for split, items in assign(data).items() if items}
     hashes, splits, texts = {}, {}, {}
@@ -211,14 +231,19 @@ def build(data):
             objects.update(classes[int(row.split()[0])] for row in text.splitlines())
         hashes[split] = digest.hexdigest()
         unique = {item.key: item for item in items}
+        once = Counter(classes[int(row.split()[0])] for key in unique for row in texts[key].splitlines())
         splits[split] = {
             "images": len(items), "unique_images": len(unique),
             "background_images": sum(not texts[key] for key in unique),
             "images_by_source": dict(Counter(i.source for i in unique.values())),
             "images_by_annotation": dict(Counter(i.annotation for i in unique.values())),
-            "objects": {name: objects[name] for name in classes},
+            "objects": {name: objects[name] for name in classes},  # per epoch, with repeated images
+            "unique_objects": {name: once[name] for name in classes},
         }
     dvc = {spec["dvc"]: dvc_md5(spec["dvc"]) for spec in sources(data) if "dvc" in spec}
+    for name in (spec["name"] for spec in sources(data) if "dvc" not in spec):
+        images = {i.key: i.path for items in parts.values() for i in items if i.source == name}
+        dvc[name] = hashlib.md5("".join(md5(images[key]) for key in sorted(images)).encode()).hexdigest()
     identity = json.dumps([classes, hashes, dvc], sort_keys=True)
     version = f"{data['name']}-{hashlib.sha256(identity.encode()).hexdigest()[:10]}"
     info = {"dataset_version": version, "classes": classes, "split_file": data["split"],
@@ -226,23 +251,31 @@ def build(data):
             "label_sha256": hashes, "dvc_md5": dvc, "splits": splits}
 
     directory = OUT / version
-    if not (directory / "dataset_info.json").exists():
+    text = json.dumps(info, indent=2, ensure_ascii=False) + "\n"
+    if (directory / "dataset_info.json").exists():
+        if (directory / "dataset_info.json").read_text() != text:  # e.g. recordings regrouped in the manifest
+            (directory / "dataset_info.json").write_text(text)
+    else:
         # Build beside the target and rename, so an interrupted build is never mistaken for a dataset.
         partial = OUT / f".{version}-{os.getpid()}"
         shutil.rmtree(partial, ignore_errors=True)
+        same_name = Counter((i.source, i.path.stem) for i in {i.key: i for p in parts.values() for i in p}.values())
         for split, items in parts.items():
             for kind in ("images", "labels"):
                 (partial / kind / split).mkdir(parents=True)
             copies = Counter()
             for item in items:
                 copies[item.key] += 1
-                stem = f"{item.source}__{item.path.stem}__{copies[item.key]}"
+                name = item.path.stem
+                if same_name[item.source, name] > 1:  # the same file name in two recording folders
+                    name += "_" + hashlib.md5(item.key.encode()).hexdigest()[:8]
+                stem = f"{item.source}__{name}__{copies[item.key]}"
                 (partial / "images" / split / f"{stem}{item.path.suffix}").symlink_to(item.path.resolve())
                 (partial / "labels" / split / f"{stem}.txt").write_text(texts[item.key])
         (partial / "data.yaml").write_text(yaml.safe_dump(
             {"path": str(directory), **{split: f"images/{split}" for split in parts}, "names": classes},
             sort_keys=False))
-        (partial / "dataset_info.json").write_text(json.dumps(info, indent=2, ensure_ascii=False) + "\n")
+        (partial / "dataset_info.json").write_text(text)
         partial.rename(directory)
     return directory / "data.yaml", info
 
