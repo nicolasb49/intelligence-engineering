@@ -28,7 +28,7 @@ from ultralytics.utils.metrics import ap_per_class
 
 from . import config as cfg
 from .data import assign, clip, read_manifest
-from .infer import default_device, md5
+from .infer import CLASS_NAMES, default_device, md5
 
 IOU_THRESHOLDS = np.linspace(0.5, 0.95, 10)
 SIZE_LIMITS = (("small", 16), ("medium", 48), ("large", float("inf")))  # sqrt(box area) in image pixels
@@ -59,15 +59,15 @@ def size_of(box):
     return next(name for name, limit in SIZE_LIMITS if side < limit)
 
 
-def class_index(names, classes, class_map):
+def class_index(names, classes):
     """Model class id -> project class index; model classes without a project class are left out."""
-    return {i: classes.index(class_map.get(name, name)) for i, name in names.items()
-            if class_map.get(name, name) in classes}
+    names = {i: CLASS_NAMES.get(name, name) for i, name in names.items()}
+    return {i: classes.index(name) for i, name in names.items() if name in classes}
 
 
-def predict(model, items, classes, *, imgsz, device, nms_iou, class_map):
+def predict(model, items, classes, *, imgsz, device, nms_iou):
     """Run the model image by image and match against the reference labels."""
-    to_index = class_index(model.names, classes, class_map)
+    to_index = class_index(model.names, classes)
     if not to_index:
         raise ValueError(f"No model class matches {classes}: {model.names}")
     options = dict(imgsz=imgsz, conf=AP_CONFIDENCE, iou=nms_iou, max_det=MAX_DETECTIONS, device=device, verbose=False)
@@ -236,9 +236,9 @@ def evaluate(config, weights, split="val", device=None, output=None, imgsz=None)
     groups = {key: row["group"] for key, row in read_manifest(data["split"]).items()}
     device = device or default_device()
     imgsz = imgsz or config["train"]["imgsz"]
-    model, class_map = YOLO(str(weights)), settings.get("class_map", {})
-    records = predict(model, items, classes, imgsz=imgsz, device=device, nms_iou=settings["iou"], class_map=class_map)
-    known = set(class_index(model.names, classes, class_map).values())
+    model = YOLO(str(weights))
+    records = predict(model, items, classes, imgsz=imgsz, device=device, nms_iou=settings["iou"])
+    known = set(class_index(model.names, classes).values())
     point, errors = operating_point(records, classes, settings["conf"])
     report = {
         "weights": cfg.relative(weights), "weights_md5": md5(weights), "config": config["name"],

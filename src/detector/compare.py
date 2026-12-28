@@ -37,7 +37,7 @@ def dissimilar(data, parts):
 def score(folder, config, items, subset, device):
     classes, settings = config["data"]["classes"], config["evaluate"]
     records = predict(YOLO(str(folder / "weights/best.pt")), items, classes, imgsz=config["train"]["imgsz"],
-                      device=device, nms_iou=settings["iou"], class_map=settings.get("class_map", {}))
+                      device=device, nms_iou=settings["iou"])
     row = {}
     for label, part in (("all", records), ("dissimilar", [r for r in records if r["key"] in subset])):
         if not part:

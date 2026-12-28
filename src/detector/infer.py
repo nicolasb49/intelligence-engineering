@@ -28,6 +28,10 @@ from PIL import Image, ImageDraw, ImageOps
 from . import config as cfg
 
 CARD = cfg.ROOT / "models/adas-detector.json"
+# Class names of COCO and KITTI checkpoints -> project classes. A COCO bicycle box is only the bicycle,
+# a cyclist here is rider and bicycle, so COCO models score too low on cyclist.
+CLASS_NAMES = {"car": "Car", "person": "pedestrian", "bicycle": "cyclist",
+               "Truck": "truck", "Pedestrian": "pedestrian", "Cyclist": "cyclist"}
 FORMATS = ("JPEG", "PNG", "WEBP", "BMP")
 MAX_PIXELS = 50_000_000
 
@@ -88,7 +92,8 @@ class ObjectDetector:
         self.imgsz = imgsz or defaults.get("imgsz") or (self.model.ckpt or {}).get("train_args", {}).get("imgsz", 640)
         self.device = device or default_device()
         self.version = self.weights.stem if chosen else card.get("version", self.weights.stem)
-        self.class_names = {int(i): name for i, name in self.model.names.items()}
+        # The same names for every checkpoint, so that statistics per class stay comparable.
+        self.class_names = {int(i): CLASS_NAMES.get(name, name) for i, name in self.model.names.items()}
         self._lock = Lock()  # an Ultralytics predictor keeps state between calls
 
     def predict(self, source, conf=None, iou=None):

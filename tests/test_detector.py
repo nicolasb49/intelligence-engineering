@@ -63,13 +63,12 @@ class Evaluation(unittest.TestCase):
 
 
     def test_class_names_of_coco_and_kitti_models_are_mapped(self):
-        settings = cfg.load("configs/detector/base.yaml")
-        classes, names = settings["data"]["classes"], settings["evaluate"]["class_map"]
-        kitti = evaluate.class_index({0: "Car", 1: "Truck", 2: "Cyclist", 3: "Pedestrian"}, classes, names)
+        classes = cfg.load("configs/detector/base.yaml")["data"]["classes"]
+        kitti = evaluate.class_index({0: "Car", 1: "Truck", 2: "Cyclist", 3: "Pedestrian"}, classes)
         self.assertEqual([classes[i] for i in kitti.values()], ["Car", "truck", "cyclist", "pedestrian"])
-        coco = evaluate.class_index({0: "person", 1: "bicycle", 2: "car", 7: "truck", 16: "dog"}, classes, names)
+        coco = evaluate.class_index({0: "person", 1: "bicycle", 2: "car", 7: "truck", 16: "dog"}, classes)
         self.assertEqual([classes[i] for i in coco.values()], ["pedestrian", "cyclist", "Car", "truck"])
-        self.assertEqual(evaluate.class_index(dict(enumerate(classes)), classes, names), dict(enumerate(range(6))))
+        self.assertEqual(evaluate.class_index(dict(enumerate(classes)), classes), dict(enumerate(range(6))))
 
     def test_split_without_core_classes_has_no_interval(self):
         box = (0, 0, 10, 10)
@@ -172,8 +171,9 @@ class Config(unittest.TestCase):
     def test_training_cannot_validate_on_the_test_split(self):
         from src.detector import train
 
-        with self.assertRaisesRegex(ValueError, "train.split"):
-            train.run(cfg.load("configs/detector/base.yaml", ["train.split=test"]))
+        for override in ("train.split=test", "train.data=x.yaml", "train.cfg=x.yaml"):
+            with self.assertRaisesRegex(ValueError, "not allowed"):
+                train.run(cfg.load("configs/detector/base.yaml", [override]))
 
     def test_overrides_and_base(self):
         config = cfg.load("configs/detector/daimler-kitti-joint.yaml", ["train.epochs=5", "model.weights=x.pt"])
@@ -209,6 +209,7 @@ class Inference(unittest.TestCase):
         self.assertTrue(all(r == results[0] for r in results))
         full = detector.predict(image)
         self.assertEqual(full["image"], {"width": 200, "height": 120})
+        self.assertEqual([detector.class_names[i] for i in (0, 1, 2, 7)], ["pedestrian", "cyclist", "Car", "truck"])
         self.assertEqual(detector.predict(image, conf=.999)["detections"], [])
         for found in full["detections"]:
             self.assertEqual(set(found), {"class_id", "class_name", "confidence", "box"})
