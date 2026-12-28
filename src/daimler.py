@@ -130,10 +130,14 @@ def slim_database(db_path, project_id=1):
 RETRAIN_SETTINGS = dict(epochs=30, imgsz=640, batch=8, rect=False, freeze=10, optimizer="AdamW",
                         lr0=0.001, warmup_epochs=1, warmup_bias_lr=0.0, workers=0, seed=42,
                         deterministic=True, amp=False)
-# Ultralytics' default augmentation, logged explicitly so the runs document what was used.
+# Ultralytics' augmentation arguments, logged explicitly so the runs document what was used.
 AUGMENTATION = ("hsv_h", "hsv_s", "hsv_v", "degrees", "translate", "scale", "shear", "perspective",
                 "flipud", "fliplr", "bgr", "mosaic", "close_mosaic", "mixup", "cutmix", "copy_paste",
                 "auto_augment", "erasing")
+# Experiment C: stronger than the defaults used in A and B (degrees 0, hsv_v 0.4, scale 0.5).
+# fliplr stays at 0.5, the value with the most variation. The rotation is small because boxes stay
+# axis-aligned and get loose around rotated objects. Reasons per value: section 8 of the notebook.
+AUGMENTATION_C = dict(degrees=5.0, hsv_v=0.6, scale=0.7)
 EXPERIMENT = "daimler-experimente"
 TRACKING_URI = "http://127.0.0.1:5000"  # localhost:5000 hits the macOS AirPlay receiver
 
@@ -141,6 +145,8 @@ TRACKING_URI = "http://127.0.0.1:5000"  # localhost:5000 hits the macOS AirPlay 
 def train_and_log(run_name, data_yaml, dataset_version, n_train, n_val, *, weights,
                   experiment=EXPERIMENT, tracking_uri=TRACKING_URI, project=None, **overrides):
     """Train YOLO with the week-3 settings and log parameters, metrics and artifacts to MLflow.
+
+    overrides replace single training settings, e.g. augmentation values (AUGMENTATION_C).
 
     Logs the metrics of the last epoch (the model the table reports) and, prefixed with best_,
     those of best.pt, which Ultralytics selects on the same validation images.
@@ -161,6 +167,7 @@ def train_and_log(run_name, data_yaml, dataset_version, n_train, n_val, *, weigh
     device = "mps" if torch.backends.mps.is_available() else "cpu"
     defaults = get_cfg()
     augmentation = {k: train_settings.get(k, getattr(defaults, k)) for k in AUGMENTATION}
+    changed = {k: v for k, v in augmentation.items() if v != getattr(defaults, k)}
 
     settings.update({"mlflow": False})  # avoid a second run from Ultralytics' own callback
     mlflow.set_tracking_uri(tracking_uri)
@@ -175,9 +182,9 @@ def train_and_log(run_name, data_yaml, dataset_version, n_train, n_val, *, weigh
             "n_train_images": n_train,
             "n_val_images": n_val,
             "device": device,
-            **{k: v for k, v in train_settings.items() if k != "plots"},
+            **{k: v for k, v in train_settings.items() if k != "plots" and k not in AUGMENTATION},
             **{f"aug_{k}": v for k, v in augmentation.items()},
-            "augmentation": "YOLO-Default",
+            "augmentation": "YOLO-Default" + "".join(f", {k}={v}" for k, v in changed.items()),
         })
         mlflow.log_artifact(str(data_yaml), "dataset")
 
