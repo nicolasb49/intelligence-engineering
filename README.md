@@ -1,4 +1,4 @@
-# KITTI · CNN/SSD und YOLOv8n für ADAS
+# Objekterkennung für die Lkw-MirrorCam (ADAS)
 
 Im [CNN-Notebook](results/kitti_cnn_ssd.ipynb) stehen der Aufbau des SSD, die Trainingsschleife, die Auswahl der Gewichte und die Inferenz in ausführbaren Zellen. Die eingebetteten Ergebnisse des Modellvergleichs lassen sich auch ohne Daten oder Kernel lesen.
 
@@ -42,10 +42,11 @@ Voraussetzungen pro Teammitglied für `dvc pull`:
 
 ## Notebooks & Training
 
-- **[results/kitti_cnn_ssd.ipynb](results/kitti_cnn_ssd.ipynb)** bündelt die gesamte Auswertung und Geschichte (Daten-Splits, Top-down-SSD, YOLOv8n-Vergleich und Self-Training) inklusive aller Modell-Checkpoints (`models/*.pt`) und Ergebnisse direkt in den Cell Outputs. Über die Schalter am Notebook-Anfang (`TRAIN_SSD`, `TRAIN_YOLO`, `EXPORT_PSEUDO_LABELS`, `RETRAIN_STUDENT`, `RUN_FULL_EVALUATION`) lassen sich Trainings- und Komplettauswertungen bei Bedarf erneut anstoßen.
+- **[results/kitti_cnn_ssd.ipynb](results/kitti_cnn_ssd.ipynb)** bündelt die gesamte Auswertung und Geschichte (Daten-Splits, Top-down-SSD, YOLOv8n-Vergleich und Self-Training) mit den Ergebnissen in den Cell Outputs. Die Checkpoints (`models/*.pt`) liegen nicht im Repository, ohne sie laufen nur die Zellen zu Daten und Splits. Über die Schalter am Notebook-Anfang (`TRAIN_SSD`, `TRAIN_YOLO`, `EXPORT_PSEUDO_LABELS`, `RETRAIN_STUDENT`, `RUN_FULL_EVALUATION`) lassen sich Trainings- und Komplettauswertungen bei Bedarf erneut anstoßen.
 - **Gemeinsame Basismodule:** [src/kitti.py](src/kitti.py) und [src/evaluation.py](src/evaluation.py) stellen Datenlader, fahrtgetrennte Splits und Metriken bereit.
 - **[results/daimler_prelabeling_experiments.ipynb](results/daimler_prelabeling_experiments.ipynb)** enthält die Arbeit auf dem Daimler-Datensatz (299 Bilder, Bilder per `dvc pull data/raw/daimler.dvc`): Pre-Labeling mit yolov8m, Korrektur in Label Studio, Zeitersparnis und Retraining (Woche 3) sowie die Experimente A (50 Handlabels), B (+ 193 korrigierte Auto-Labels) und C (wie B, stärkere Augmentation) mit MLflow (Woche 4).
 - **Hauptmodell für die MirrorCam:** [docs/detector](docs/detector/README.md) beschreibt Training, Auswertung und Einbindung des YOLOv8n-Detektors aus [src/detector](src/detector).
+- **Aufgabenstellungen:** [docs/anforderungen.md](docs/anforderungen.md) zeigt, was erfüllt ist, was fehlt und wer zuständig ist.
 - **Team-Notebook:** [nick.ipynb](nick.ipynb) enthält das Faster-R-CNN-Experiment auf dem eigenen Split (`data/splits/kitti-faster-rcnn-split.csv`) und nutzt dieselben Basismodule aus `src/`.
 
 ## Experimente mit MLflow vergleichen

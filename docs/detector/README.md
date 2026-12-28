@@ -1,26 +1,64 @@
 # Hauptmodell: Objekterkennung für die MirrorCam
 
-Code: [src/detector](../../src/detector), Konfigurationen: [configs/detector](../../configs/detector), Daten-Audit: [dataset_audit.md](dataset_audit.md).
+Code: [src/detector](../../src/detector), Konfigurationen: [configs/detector](../../configs/detector), Daten-Audit: [dataset_audit.md](dataset_audit.md), Abgleich mit den Aufgabenstellungen: [anforderungen.md](../anforderungen.md).
 
 ## Kurzfassung
 
-Das Hauptmodell ist ein **YOLOv8n**, gemeinsam auf Daimler- und KITTI-Bildern feingetunt. Version `1.0-provisional` ist ein **vorläufiger Kandidat**: Für die Projektdaten DT V2 und DT V3 fehlen uns noch Bilder und Labels, und im Training gibt es kein einziges Busbeispiel. Als Warnsystem ist das Modell noch nicht zuverlässig genug.
+Das Hauptmodell ist ein **YOLOv8n**, feingetunt auf Daimler- und KITTI-Bildern. Version `1.0-provisional` ist ein **vorläufiger Kandidat**. Autos und Fußgänger erkennt es brauchbar. **Lkw, eine Pflichtklasse der Aufgabe, erkennt es nicht zuverlässig** (0 von 7 im Test), Busse gar nicht. Als Warnsystem ist es nicht geeignet.
 
 | | Validierung (56 Bilder) | Test (46 Bilder) |
 | --- | ---: | ---: |
 | mAP50-95 | 0,401 | 0,237 |
 | mAP50 | 0,545 | 0,443 |
-| mAP50-95 Kernklassen (95-%-Intervall) | 0,627 (0,40 bis 0,75) | 0,315 (0,25 bis 0,39) |
+| mAP50-95 Kernklassen (Car, pedestrian, cyclist) | 0,627 | 0,315 |
 | Precision bei Confidence 0,25 | 0,90 | 0,85 |
 | Recall bei Confidence 0,25 | 0,67 | 0,63 |
 
-Die mAP-Werte beider Spalten sind nicht direkt vergleichbar: Die Validierung enthält sechs Klassen, der Test nur vier (kein Bus, kein Motorrad). Die Latenz liegt auf einem Apple M3 Pro bei 10 ms pro Bild (GPU) und 32 ms (CPU), ohne Dekodieren des Bildes.
+Die mAP-Werte der beiden Spalten sind nicht direkt vergleichbar: Die Validierung enthält sechs Klassen, der Test vier (kein Bus, kein Motorrad). Ein Bild dauert auf einem Apple M3 Pro 10 ms (GPU) oder 32 ms (CPU), ohne Dekodieren.
+
+## Verfahren
+
+**Architektur:** YOLOv8n mit COCO-Gewichten, alle Schichten weitertrainiert. Das Modell muss im Fahrzeug schnell laufen, und es gibt nur 197 gelabelte Daimler-Trainingsbilder. Im [KITTI-Vergleich](../../results/kitti_cnn_ssd.ipynb) war YOLOv8n doppelt so gut wie das eigene CNN/SSD (29,2 statt 14,1 % mAP) und doppelt so schnell. Das SSD bleibt als selbst gebaute Vergleichsbasis im Projekt. Dass YOLOv8n besser ist als andere YOLO-Größen, haben wir nicht gezeigt.
+
+**Begriffe.** Die Vorlesung nennt den Ablauf „vortrainiertes YOLO labelt Bilder, Menschen korrigieren, danach neu trainieren“ *Self-Training* (Folien 40 bis 43). Die Fachliteratur trennt genauer:
+
+| Begriff | Bedeutung | Im Projekt |
+| --- | --- | --- |
+| Transfer Learning, Fine-Tuning | vortrainierte Gewichte mit eigenen Labels weitertrainieren | ja, Hauptmodell |
+| Self-Training im Sinn der Vorlesung | Modellvorschläge korrigieren und damit trainieren | ja: YOLOv8m schlug Labels für 249 Daimler-Bilder vor, 165 davon trainieren das Hauptmodell |
+| Self-Training mit Pseudo-Labels | ein Modell (Lehrer) erzeugt Labels, die ungeprüft ins Training eines Schülers gehen | nur auf KITTI mit 131 Bildern, siehe CNN-Notebook. Im Hauptmodell nicht |
+| Knowledge Distillation | ein kleines Modell lernt die Ausgaben oder Merkmale eines größeren | nein, von keiner Aufgabe verlangt |
+
+Distillation lohnt sich erst mit vielen ungelabelten Fahrszenen und einem Lehrer, der auf unabhängig gelabelten Bildern besser ist. Die Modelle aus den Experimenten A bis C scheiden als Lehrer aus, wenn das jetzige Testset gelten soll, denn B und C wurden mit diesen Bildern trainiert.
+
+**Klassen:** `Car` (mit Transportern), `truck`, `bus`, `pedestrian`, `cyclist`, `motorcycle`. Die Aufgabe nennt „bicycle“. Wir labeln Person und Rad zusammen als `cyclist`. **Abgestellte Fahrräder sind nicht gelabelt und werden nicht erkannt.** Ob das genügt, müssen wir mit dem Dozenten klären.
+
+**Daten**
+
+| | Bilder | Herkunft |
+| --- | ---: | --- |
+| Training | 197 Daimler (je Epoche achtmal), 3.886 KITTI | 32 von Hand gelabelt, 165 korrigierte Vorschläge, KITTI-Referenz |
+| Validierung | 56 Daimler | korrigierte Vorschläge, dieselben Bilder wie in A bis C |
+| Test | 46 Daimler | 18 von Hand gelabelt, 28 korrigierte Vorschläge |
+
+- **Fahrsequenzen sind unbekannt.** Die Zeit in `vlcsnap-<Zeit>` ist der Moment des Screenshots, nicht der Aufnahme. Der Split hält nur Blöcke von zehn Minuten Screenshot-Zeit zusammen. Zwischen Training und Validierung liegt deshalb wahrscheinlich dieselbe Sequenz: 30 von 56 Validierungsbildern haben ein fast gleiches Trainingsbild (Ähnlichkeit bis 0,997).
+- **Testset:** die Hofbilder (Screenshots vom 13.09.2023 ab 13:20 Uhr) und alle `frame_*`-Bilder. Kein Testbild hat ein fast gleiches Trainingsbild (höchstens 0,80), einige zeigen aber dasselbe Testgelände. Der Preis: **Alle sieben handgelabelten Lkw liegen im Test**, im Daimler-Training ist kein einziger.
+- Vier falsche Boxen sind über die Konfiguration ausgeschlossen, die gemeinsame Label-Datei bleibt unverändert.
+
+**Auswahlregel** (festgelegt, bevor alle Läufe fertig waren und bevor das Testset benutzt wurde):
+
+1. Es gewinnt das Rezept mit der höchsten mittleren mAP50-95 auf der Validierung über drei Seeds. Der Vorsprung muss auch auf den Validierungsbildern ohne fast gleiches Trainingsbild bestehen, und die Kernklassen dürfen nicht schlechter werden als die Streuung der Seeds.
+2. Ausgeliefert wird der Seed mit der höchsten mAP50-95 auf der Validierung.
+3. Die Schwelle bleibt bei Confidence 0,25.
+4. Erst danach wird das Testset einmal ausgewertet. Das Ergebnis ändert die Auswahl nicht mehr.
+
+**Messung:** [evaluate.py](../../src/detector/evaluate.py) bewertet alle Modelle gleich. Die eingebaute Ultralytics-Validierung liefert meist etwas höhere Werte, weil sie mehrere Klassen pro Box zulässt und Bilder anders auffüllt. Die Reihenfolge der vier Rezepte ist in beiden gleich. MLflow enthält beide (`val/...` und `ultralytics/...`). `val/precision` und `val/recall` gelten am Punkt mit dem besten F1, `val/op_...` bei der Schwelle der Anwendung.
 
 ## Ergebnisse
 
 ### Auswahl auf der Validierung
 
-Mittelwert und Standardabweichung über die Seeds 42, 43 und 44. „Unähnlich“ sind die 26 Validierungsbilder ohne fast gleiches Trainingsbild (Ähnlichkeit höchstens 0,95).
+Mittelwert und Standardabweichung über die Seeds 42, 43 und 44. „Unähnlich“ sind die 26 Bilder mit einer Ähnlichkeit von höchstens 0,95.
 
 | Rezept | mAP50-95 | Kernklassen | unähnliche Bilder | Precision | Recall |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -29,9 +67,22 @@ Mittelwert und Standardabweichung über die Seeds 42, 43 und 44. „Unähnlich�
 | `daimler-kitti-init` (Start mit KITTI-Gewichten) | 0,348 ± 0,012 | 0,615 ± 0,009 | 0,295 ± 0,019 | 0,85 | 0,66 |
 | **`daimler-kitti-joint`** (KITTI und Daimler zusammen) | **0,377 ± 0,025** | 0,621 ± 0,010 | **0,329 ± 0,019** | 0,87 | 0,68 |
 
-- Nach der Auswahlregel unten gewinnt `daimler-kitti-joint`, ausgeliefert wird Seed 42.
-- Der Vorsprung kommt fast nur von `truck` (AP50-95 im Mittel 0,25 statt 0). Nur KITTI liefert Trainingsbeispiele für Lkw, in der Validierung sind es sieben Stück. Bei den Kernklassen liegen alle Rezepte innerhalb der Streuung.
+- Nach der Regel gewinnt `daimler-kitti-joint`, ausgeliefert wird Seed 42. **Überlegen ist das Rezept damit nicht bewiesen:** Der Abstand zum zweiten ist etwa so groß wie die Streuung der Seeds und kommt nur von `truck`. Ohne `truck` und `bus` liegt `daimler-kitti-init` leicht vorn (0,522 statt 0,502).
+- **Der Vergleich zeigt nicht, dass KITTI hilft.** Das Rezept unterscheidet sich auch in Batchgröße, Wiederholung und Trainingsdauer (rund 1.800 statt 320 Gewichtsupdates).
 - Bildgröße 320 statt 640 war mit 0,275 klar schlechter (ein Seed).
+
+### Vergleich mit Modellen ohne unser Training
+
+Validierung, Confidence 0,25, richtige Klasse. 137 der 450 korrigierten Boxen sind unveränderte Vorschläge von YOLOv8m, in der Validierung 28 von 104. Auf ihnen sind COCO-Modelle im Vorteil, deshalb die Trennung.
+
+| Modell | gefunden: von Hand gezeichnet | gefunden: übernommener Vorschlag | davon Lkw |
+| --- | ---: | ---: | ---: |
+| YOLOv8n, COCO | 7 von 76 | 8 von 28 | 3 von 7 |
+| YOLOv8m, COCO | 14 von 76 | 22 von 28 | 3 von 7 |
+| **Hauptmodell** | **54 von 76** | 16 von 28 | 1 von 7 |
+
+- **Das Fine-Tuning wirkt deutlich.** Radfahrer sind für COCO-Modelle schwerer, weil COCO nur das Rad ohne Person kennt.
+- **Bei Lkw ist das Hauptmodell auf der Validierung schlechter als das Startmodell.** Alle Lkw-Treffer der COCO-Modelle liegen aber auf übernommenen Vorschlägen. Die drei von Hand gezeichneten Lkw findet kein Modell. Ob das Training die Klasse verschlechtert hat, lässt sich mit sieben Lkw nicht entscheiden.
 
 ### Einmalige Auswertung auf dem Testset
 
@@ -41,51 +92,30 @@ Ausgewertet nach der Auswahl. Die beiden Vergleichsmodelle dienen nur der Einord
 | --- | ---: | ---: | ---: | ---: |
 | **Hauptmodell** | 0,237 | 0,315 | 94 | 16 |
 | `daimler-week3-recipe`, bester Seed (44) | 0,236 | 0,315 | 94 | 32 |
-| YOLOv8n mit COCO-Gewichten, ohne Training | 0,176 | 0,232 | 36 | 13 |
+| YOLOv8n, COCO | 0,176 | 0,232 | 36 | 13 |
 
-- **Fine-Tuning hilft deutlich:** Das Hauptmodell findet 94 statt 36 Objekte.
-- **Das gemeinsame Training bestätigt seinen mAP-Vorsprung nicht.** Es findet gleich viele Objekte wie das Woche-3-Rezept und macht halb so viele Fehlalarme.
-- **Lkw: 0 von 7 gefunden.** Radfahrer: 1 von 4. Fußgänger: 25 von 35, Autos: 68 von 104.
-- Auf den 28 Hofbildern findet das Modell 80 von 121 Objekten (8 Fehlalarme), auf den 18 `frame_*`-Bildern nur 14 von 29 (8 Fehlalarme).
-- Übersehen werden vor allem Lkw, Personen am Bildrand und kleine, dicht stehende Autos, in einem Fall aber auch ein Fußgänger mit Warnweste direkt vor der Kamera. Radfahrer im Spiegelbild hält das Modell teils für Fußgänger.
+- **Den mAP-Vorsprung aus der Validierung bestätigt der Test nicht.** Das Hauptmodell findet gleich viele Objekte wie das einfachere Woche-3-Rezept, macht aber halb so viele Fehlalarme. Weniger Fehlalarme sind das Ziel der Kameraerkennung (Projektfolie 4).
+- **Pro Klasse gefunden:** Auto 68 von 104, Fußgänger 25 von 35, Radfahrer 1 von 4, **Lkw 0 von 7**. Auch die Vergleichsmodelle finden keinen Lkw.
+- Auf den 28 Hofbildern findet das Modell 80 von 121 Objekten, auf den 18 `frame_*`-Bildern nur 14 von 29 (je 8 Fehlalarme).
+- Übersehen werden Lkw, Personen am Bildrand und kleine, dicht stehende Autos, in einem Fall auch ein Fußgänger mit Warnweste direkt vor der Kamera.
 
 ### Grenzen
 
-- **Wenig Daten:** Das Testset enthält 46 bewusst ausgewählte Bilder und nur vier Radfahrer. Die Intervalle sind grobe Richtwerte.
-- **Ähnliche Szenen:** 30 von 56 Validierungsbildern haben ein fast gleiches Trainingsbild. Im Test ist das bei keinem Bild so, einige `frame_*`-Bilder zeigen aber dasselbe Testgelände wie das Training. Aussagen über völlig neue Orte sind damit nicht möglich.
-- **Seltene Klassen:** Bus hat 0 Trainingsbeispiele, Motorrad 6.
-- **Keine leeren Bilder:** Jedes Daimler-Bild enthält Objekte. Wie oft das Modell auf leerer Straße Fehlalarm gibt, wissen wir nicht.
-- **Labels:** Die korrigierten Labels entstanden aus Modellvorschlägen. Einige Fehler in der Validierung blieben stehen, damit sie mit den Experimenten A bis C übereinstimmt.
-- **MLflow:** Der Run des Hauptmodells (`14a60e46762744a3a92e48e8762fe774`) liegt im Experiment `Default` statt `adas-hauptmodell`, weil zwei Trainings das Experiment gleichzeitig angelegt haben.
+- **Kleine, ausgewählte Auswertung.** Der Test hat 46 Bilder und vier Radfahrer. Das Bootstrap-Intervall der Kernklassen (0,25 bis 0,39) setzt unabhängige Bildgruppen voraus, die wir nicht belegen können. Aussagen über neue Strecken sind nicht möglich.
+- **Seltene Klassen:** Im Daimler-Training gibt es 0 Lkw, 0 Busse und 6 Motorräder.
+- **Keine leeren Bilder:** Wie oft das Modell auf leerer Straße Fehlalarm gibt, wissen wir nicht. Nacht, Regen und Schmutz fehlen ebenfalls.
+- **Labels:** Die Validierung enthält bekannte Fehler, die für den Vergleich mit A bis C stehen blieben.
+- **Nachvollziehbarkeit:** Acht der 13 Vergleichsläufe, darunter das Hauptmodell, liefen mit uncommitteten Änderungen (`git_dirty=true`). Konfiguration, Datensatzversion und Prüfsummen sind gespeichert, der genaue Code dieser Läufe nicht. Der Run des Hauptmodells (`14a60e46762744a3a92e48e8762fe774`) liegt im MLflow-Experiment `Default` statt `adas-hauptmodell`.
 
 ### Nächstes Training
 
-Neu trainieren, sobald DT V2 oder V3 mit Fahrtzuordnung und geprüften Labels vorliegt, vor allem mit Bussen, Lkw, Motorrädern und leeren Szenen (Befehl 9). Das jetzige Testset ist für dieses Modell benutzt. Es darf keine Entscheidung beim Training steuern, und neue Testfahrten sind für das endgültige Modell besser.
+Neu trainieren, sobald DT V2 oder V3 mit bekannten Fahrsequenzen und geprüften Labels vorliegt (Befehl 9). Vorher festlegen und nicht mehr ändern:
 
-## Verfahren
+- Validierung und Test aus ganzen, neuen Fahrsequenzen, mit Lkw, Radfahrern und leeren Szenen, gelabelt ohne Modellvorschläge
+- Mindest-Recall je Pflichtklasse bei fester Schwelle, erlaubter Verlust bei den Kernklassen und Latenzgrenze
+- für die Frage, ob KITTI hilft: Vergleichsläufe mit gleich vielen Gewichtsupdates
 
-**Entscheidung: YOLOv8n mit Fine-Tuning, kein Teacher-Student-Training.** Das Modell soll in der MirrorCam schnell laufen, und es gibt nur 197 gelabelte Daimler-Trainingsbilder. Das kleinste YOLOv8 startet mit COCO-Gewichten und wird auf unsere sechs Klassen weitertrainiert. YOLOv8m aus Jonas' Experiment B kam auf denselben Daten zu ähnlichen Werten wie unser YOLOv8n (Ultralytics-Validierung der letzten Epoche: mAP50 0,572 und 0,567, je ein Lauf). Das beweist keine Gleichwertigkeit, liefert aber auch keinen Lehrer, der nachweislich besser ist.
-
-| Begriff | Bedeutung | Hier verwendet? |
-| --- | --- | --- |
-| Transfer Learning | Gewichte aus einer anderen Aufgabe als Startpunkt | ja, COCO |
-| Fine-Tuning | diese Gewichte mit eigenen Labels weitertrainieren | ja, alle Schichten |
-| Pseudo-Labeling | ein Modell erzeugt Labels für ungelabelte Bilder | nein. Die 249 Labels stammen aus Pre-Labeling, wurden aber von Menschen korrigiert |
-| Self-Training | ein Modell lernt aus seinen eigenen Pseudo-Labels | nein, siehe KITTI-Versuch im CNN-Notebook |
-| Knowledge Distillation | ein kleines Modell lernt zusätzlich die Ausgaben oder Merkmale eines größeren | nein |
-
-**Wann sich Distillation lohnt:** sobald es viele ungelabelte Fahrszenen gibt (DT V2 oder V3) und ein größeres Modell auf ungesehenen Szenen klar vorn liegt. Dieser Lehrer darf die Testbilder nicht gesehen haben. Die Gewichte aus den Experimenten A bis C scheiden deshalb aus. Übernehmen würden wir den Schüler, wenn er über drei Seeds mindestens 2 Prozentpunkte mAP50-95 der Kernklassen gewinnt, bei Fußgängern und Radfahrern nichts verliert und gleich schnell bleibt.
-
-**Daten:** Trainiert wird mit 197 Daimler-Bildern und, je nach Kandidat, zusätzlich mit 3.886 KITTI-Bildern aus den Trainingsfahrten. Die 56 Validierungsbilder sind dieselben wie in den Experimenten A bis C. Neu ist ein Testset aus 46 Bildern, das vorher im Training von B und C lag: die Hofaufnahmen vom 13.09.2023 ab 13:20 Uhr und alle `frame_*`-Bilder. Aufnahmen liegen immer ganz in einem Split. Vier falsche Boxen sind über die Konfiguration ausgeschlossen (drei im Training, eine im Test), die gemeinsame Label-Datei bleibt unverändert.
-
-**Auswahlregel** (festgelegt, bevor alle Läufe fertig waren und bevor das Testset benutzt wurde):
-
-1. Es gewinnt das Rezept mit der höchsten mittleren mAP50-95 auf der Validierung über drei Seeds. Der Vorsprung muss auch auf den Validierungsbildern ohne fast gleiches Trainingsbild bestehen, und die Kernklassen (Car, pedestrian, cyclist) dürfen nicht schlechter werden als die Streuung der Seeds.
-2. Ausgeliefert wird der Seed mit der höchsten mAP50-95 auf der Validierung.
-3. Die Schwelle bleibt bei Confidence 0,25.
-4. Erst danach wird das Testset einmal ausgewertet. Das Ergebnis ändert die Auswahl nicht mehr.
-
-**Messung:** [evaluate.py](../../src/detector/evaluate.py) bewertet alle Modelle gleich. Die Werte liegen etwas unter denen der eingebauten Ultralytics-Validierung, weil diese mehrere Klassen pro Box zulässt und Bilder anders auffüllt. MLflow enthält beide (`val/...` und `ultralytics/...`). `val/precision` und `val/recall` gelten am Punkt mit dem besten F1, `val/op_...` bei der Schwelle der Anwendung.
+Das jetzige Testset ist benutzt und darf keine weitere Auswahl steuern.
 
 ## Befehle
 
@@ -168,7 +198,7 @@ data:
       dvc: data/raw/dt-v2.dvc
 ```
 
-Das neue Manifest enthält alle bisherigen Zeilen unverändert und dazu die neuen Bilder. Der Bau bricht ab, wenn eine Sequenz in zwei Splits liegt, Pseudo-Labels in Validierung oder Test landen oder ein Bild keine Label-Datei hat. Bilder ohne Objekte brauchen eine leere Label-Datei. `group` muss wirklich die Fahrt sein, sonst sieht das Modell fast gleiche Bilder in Training und Auswertung. Das Manifestformat ist dasselbe wie in Nicks `src/mlops`.
+Das neue Manifest enthält alle bisherigen Zeilen unverändert und dazu die neuen Bilder. Der Bau bricht ab, wenn eine Sequenz in zwei Splits liegt, Pseudo-Labels in Validierung oder Test landen oder ein Bild keine Label-Datei hat. Bilder ohne Objekte brauchen eine leere Label-Datei. `group` muss wirklich die Fahrsequenz sein, sonst sieht das Modell fast gleiche Bilder in Training und Auswertung. Das Manifestformat ist dasselbe wie in Nicks `src/mlops`.
 
 **10. Modell austauschen**
 
@@ -197,5 +227,6 @@ result = detector.predict(await file.read())    # Bytes, Pfad, PIL-Bild oder RGB
 - Unlesbare Dateien und falsche Arrays lösen `ValueError` aus, das Backend antwortet darauf am besten mit Status 400. Erlaubt sind JPEG, PNG, WebP und BMP bis 50 Megapixel. Die Dateigröße des Uploads muss das Backend begrenzen.
 - Boxen sind Pixel des Eingabebilds. `conf` und `iou` gelten pro Aufruf (`predict(bild, conf=0.4)`) oder für alle (`ObjectDetector(conf=0.4)`).
 - Ein anderes Modell wählt `ObjectDetector(weights=...)` oder die Umgebungsvariable `ADAS_MODEL_WEIGHTS`. Jeder Ultralytics-Detektor funktioniert.
-- Klassen und Reihenfolge: `Car` (mit Transportern), `truck`, `bus`, `pedestrian`, `cyclist` (Person samt Rad), `motorcycle`.
+- Bitte `class_name` verwenden, nicht `class_id`: Die Namen sind bei jedem Checkpoint gleich (auch COCO und KITTI), die Nummern nicht.
+- `models/adas-detector.pt` liegt nicht im Repository. Die Datei muss man sich im Team geben lassen, die Prüfsumme in der Modellkarte stellt sicher, dass es die richtige ist.
 - AutoML kann `src.detector.train.run(config)` aufrufen. Die Funktion gibt Run-ID, Ordner und Validierungsbericht zurück.

@@ -10,7 +10,7 @@ Dataset version `daimler-kitti-c0f5857cf2`, created by `python -m src.detector.a
 
 Every image counted once, also if training repeats it within an epoch:
 
-| Split | Images | Recordings | Car | truck | bus | pedestrian | cyclist | motorcycle |
+| Split | Images | Groups | Car | truck | bus | pedestrian | cyclist | motorcycle |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | train | 4083 | 86 | 13068 | 671 | 0 | 3365 | 1373 | 6 |
 | val | 56 | 6 | 32 | 7 | 2 | 39 | 17 | 7 |
