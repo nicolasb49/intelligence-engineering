@@ -62,6 +62,15 @@ class Evaluation(unittest.TestCase):
         self.assertAlmostEqual(ours["mAP50_core"], ours["mAP50_Car"])
 
 
+    def test_class_names_of_coco_and_kitti_models_are_mapped(self):
+        settings = cfg.load("configs/detector/base.yaml")
+        classes, names = settings["data"]["classes"], settings["evaluate"]["class_map"]
+        kitti = evaluate.class_index({0: "Car", 1: "Truck", 2: "Cyclist", 3: "Pedestrian"}, classes, names)
+        self.assertEqual([classes[i] for i in kitti.values()], ["Car", "truck", "cyclist", "pedestrian"])
+        coco = evaluate.class_index({0: "person", 1: "bicycle", 2: "car", 7: "truck", 16: "dog"}, classes, names)
+        self.assertEqual([classes[i] for i in coco.values()], ["pedestrian", "cyclist", "Car", "truck"])
+        self.assertEqual(evaluate.class_index(dict(enumerate(classes)), classes, names), dict(enumerate(range(6))))
+
     def test_split_without_core_classes_has_no_interval(self):
         box = (0, 0, 10, 10)
         report = evaluate.intervals([record([(1, .9, box)], [(1, box)])], {"a": "drive1"}, CLASSES, ["Car"])
@@ -115,6 +124,8 @@ class Data(unittest.TestCase):
             (folder / "labels/a.txt").write_text(text)
             with self.assertRaisesRegex(ValueError, message):
                 data.assign(setting)
+        with self.assertRaisesRegex(ValueError, "annotation must be"):  # a typo must not slip past the pseudo check
+            data.assign({**setting, "sources": {"dt": {**source, "annotation": "psuedo"}}})
         with self.assertRaisesRegex(ValueError, "repeat"):
             data.assign({**setting, "sources": {"dt": {**source, "repeat": 0}}})
         (folder / "labels/a.txt").unlink()
@@ -138,6 +149,12 @@ class Data(unittest.TestCase):
             train = info["splits"]["train"]
             self.assertEqual((train["objects"]["Car"], train["unique_objects"]["Car"]), (4, 2))
             self.assertEqual(data.build(setting)[1], info)
+            label = next((path.parent / "labels/train").iterdir())
+            content = label.read_text()
+            label.unlink()
+            with self.assertRaisesRegex(ValueError, "incomplete"):
+                data.build(setting)
+            label.write_text(content)
             Image.new("RGB", (32, 32), "red").save(folder / "images/drive1/123.png")
             self.assertNotEqual(data.build(setting)[1]["dataset_version"], info["dataset_version"])
 
@@ -152,6 +169,12 @@ class Data(unittest.TestCase):
 
 
 class Config(unittest.TestCase):
+    def test_training_cannot_validate_on_the_test_split(self):
+        from src.detector import train
+
+        with self.assertRaisesRegex(ValueError, "train.split"):
+            train.run(cfg.load("configs/detector/base.yaml", ["train.split=test"]))
+
     def test_overrides_and_base(self):
         config = cfg.load("configs/detector/daimler-kitti-joint.yaml", ["train.epochs=5", "model.weights=x.pt"])
         self.assertEqual((config["train"]["epochs"], config["train"]["imgsz"], config["model"]["weights"]), (5, 640, "x.pt"))

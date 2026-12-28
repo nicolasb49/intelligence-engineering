@@ -69,6 +69,7 @@ def audit_source(spec, images):
 
 def similarity(parts, images):
     """For val and test: how many images have a nearly identical training image."""
+    parts = {split: [i for i in items if images[i.key]] for split, items in parts.items()}  # readable ones
     train = np.stack([images[i.key][2] for i in parts["train"]])
     result = {}
     for split in ("val", "test"):
@@ -121,7 +122,7 @@ def markdown(report):
         lines.append(f"| {name} | {s['annotation']} | {s['images']} | {s['unreadable']} | {s['exact_duplicates']} | "
                      f"{s['images_without_objects']} | {len(s['suspicious_labels'])} | {len(s['excluded_boxes'])} |")
     lines += ["", "Every image counted once, also if training repeats it within an epoch:", "",
-              "| Split | Images | Recordings | " + " | ".join(classes) + " |", "| --- |" + " ---: |" * (len(classes) + 2)]
+              "| Split | Images | Groups | " + " | ".join(classes) + " |", "| --- |" + " ---: |" * (len(classes) + 2)]
     for split, s in report["splits"].items():
         lines.append(f"| {split} | {s['unique_images']} | {s['groups']} | "
                      + " | ".join(str(s["unique_objects"][c]) for c in classes) + " |")

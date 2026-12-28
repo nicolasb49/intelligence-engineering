@@ -33,7 +33,8 @@ def main():
         path = folder / f"evaluation/evaluation_{split}.json"
         if path.exists():
             report = json.loads(path.read_text())
-            expected = {"weights_md5": checksum, "imgsz": config["train"]["imgsz"], "nms_iou": config["evaluate"]["iou"]}
+            expected = {"weights_md5": checksum, "imgsz": config["train"]["imgsz"], "nms_iou": config["evaluate"]["iou"],
+                        "config": config["name"], "split": split, "split_md5": md5(cfg.resolve(config["data"]["split"]))}
             wrong = [k for k, v in expected.items() if report.get(k) != v]
             if wrong or report["operating_point"]["conf"] != conf:
                 raise SystemExit(f"{cfg.relative(path)} does not describe this checkpoint with these settings "

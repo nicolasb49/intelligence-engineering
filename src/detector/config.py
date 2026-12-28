@@ -4,7 +4,7 @@ from pathlib import Path
 
 import yaml
 
-from ..kitti import ROOT
+ROOT = Path(__file__).resolve().parents[2]
 
 
 def resolve(path):

@@ -20,7 +20,8 @@ from ultralytics import YOLO
 from . import config as cfg
 from .audit import SIMILAR, inspect
 from .data import assign, sources
-from .evaluate import average_precision, default_device, operating_point, predict
+from .evaluate import average_precision, operating_point, predict
+from .infer import default_device
 
 
 thumbnail = lru_cache(maxsize=None)(lambda path: inspect(path)[2])
@@ -36,9 +37,11 @@ def dissimilar(data, parts):
 def score(folder, config, items, subset, device):
     classes, settings = config["data"]["classes"], config["evaluate"]
     records = predict(YOLO(str(folder / "weights/best.pt")), items, classes, imgsz=config["train"]["imgsz"],
-                      device=device, nms_iou=settings["iou"])
+                      device=device, nms_iou=settings["iou"], class_map=settings.get("class_map", {}))
     row = {}
     for label, part in (("all", records), ("dissimilar", [r for r in records if r["key"] in subset])):
+        if not part:
+            raise SystemExit(f"No {label} validation images left to score")
         metrics = average_precision(part, classes, settings["core_classes"])
         point, _ = operating_point(part, classes, settings["conf"])
         row.update({f"{label} {k}": metrics[k] for k in ("mAP50", "mAP50-95", "mAP50-95_core")})

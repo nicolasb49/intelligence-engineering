@@ -22,8 +22,8 @@ from ultralytics import YOLO, settings
 from ..train_mlflow import git_commit
 from . import config as cfg
 from .data import build
-from .evaluate import default_device, evaluate, flat_metrics
-from .infer import md5
+from .evaluate import evaluate, flat_metrics
+from .infer import default_device, md5
 
 RUNS = cfg.ROOT / "runs/detector"
 PLOTS = ("results.png", "results.csv", "confusion_matrix.png", "confusion_matrix_normalized.png", "BoxPR_curve.png",
@@ -117,6 +117,8 @@ def check_resumable(folder, data_yaml):
 
 def run(config, resume=None):
     """Train (or resume) one model. Returns the MLflow run id, the run folder and the val report."""
+    if {"split", "data"} & set(config["train"]):  # train.split=test would pick best.pt on the test images
+        raise ValueError("train.split and train.data are fixed: the dataset comes from `data`, best.pt from val")
     settings.update({"mlflow": False})  # this module logs; the built-in callback would open a second run
     mlflow.set_tracking_uri(config["mlflow"]["tracking_uri"])
     experiment = mlflow.set_experiment(config["mlflow"]["experiment"])

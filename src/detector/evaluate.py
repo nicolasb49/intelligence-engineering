@@ -2,8 +2,8 @@
 
 All models are scored by the same code: predictions down to score 0.001 for AP, class-aware
 matching as in Ultralytics, and precision/recall at the application's confidence threshold.
-Intervals come from resampling whole recording groups, because neighbouring frames are not
-independent observations.
+Intervals come from resampling whole image groups of the split file, because neighbouring frames
+are not independent observations.
 
     python -m src.detector.evaluate --run runs/detector/<name>          # its config and best.pt
     python -m src.detector.evaluate --config configs/detector/<name>.yaml --weights other.pt
@@ -28,18 +28,12 @@ from ultralytics.utils.metrics import ap_per_class
 
 from . import config as cfg
 from .data import assign, clip, read_manifest
-from .infer import md5
+from .infer import default_device, md5
 
 IOU_THRESHOLDS = np.linspace(0.5, 0.95, 10)
 SIZE_LIMITS = (("small", 16), ("medium", 48), ("large", float("inf")))  # sqrt(box area) in image pixels
 AP_CONFIDENCE = 0.001
 MAX_DETECTIONS = 300
-
-
-def default_device():
-    if torch.cuda.is_available():
-        return "0"
-    return "mps" if torch.backends.mps.is_available() else "cpu"
 
 
 def match(pred_boxes, pred_cls, true_boxes, true_cls, thresholds):
@@ -65,11 +59,15 @@ def size_of(box):
     return next(name for name, limit in SIZE_LIMITS if side < limit)
 
 
-def predict(model, items, classes, *, imgsz, device, nms_iou, class_map=None):
+def class_index(names, classes, class_map):
+    """Model class id -> project class index; model classes without a project class are left out."""
+    return {i: classes.index(class_map.get(name, name)) for i, name in names.items()
+            if class_map.get(name, name) in classes}
+
+
+def predict(model, items, classes, *, imgsz, device, nms_iou, class_map):
     """Run the model image by image and match against the reference labels."""
-    class_map = class_map or {}
-    to_index = {i: classes.index(class_map.get(name, name)) for i, name in model.names.items()
-                if class_map.get(name, name) in classes}
+    to_index = class_index(model.names, classes, class_map)
     if not to_index:
         raise ValueError(f"No model class matches {classes}: {model.names}")
     options = dict(imgsz=imgsz, conf=AP_CONFIDENCE, iou=nms_iou, max_det=MAX_DETECTIONS, device=device, verbose=False)
@@ -152,7 +150,7 @@ def operating_point(records, classes, conf):
 
 
 def intervals(records, groups, classes, core, samples=1000, seed=0):
-    """95 % percentile intervals of the core-class mAP from resampling recording groups.
+    """95 % percentile intervals of the core-class mAP from resampling image groups.
 
     Only the core classes: buses or motorcycles sit in a single group, so many samples would lack
     them and average over other classes. Samples without one of the core classes are skipped.
@@ -227,7 +225,7 @@ def refuse_seen_images(weights, items, split):
             raise ValueError(f"{cfg.relative(weights)} was trained on {len(seen)} images of the {split} split")
 
 
-def evaluate(config, weights, split="val", device=None, class_map=None, output=None, imgsz=None):
+def evaluate(config, weights, split="val", device=None, output=None, imgsz=None):
     """Score one checkpoint. Returns a JSON-serialisable report; writes errors.jpg into output."""
     data, settings = config["data"], config["evaluate"]
     classes = list(data["classes"])
@@ -238,13 +236,15 @@ def evaluate(config, weights, split="val", device=None, class_map=None, output=N
     groups = {key: row["group"] for key, row in read_manifest(data["split"]).items()}
     device = device or default_device()
     imgsz = imgsz or config["train"]["imgsz"]
-    model = YOLO(str(weights))
+    model, class_map = YOLO(str(weights)), settings.get("class_map", {})
     records = predict(model, items, classes, imgsz=imgsz, device=device, nms_iou=settings["iou"], class_map=class_map)
+    known = set(class_index(model.names, classes, class_map).values())
     point, errors = operating_point(records, classes, settings["conf"])
     report = {
         "weights": cfg.relative(weights), "weights_md5": md5(weights), "config": config["name"],
         "split": split, "split_file": data["split"], "split_md5": md5(cfg.resolve(data["split"])),
         "images": len(items), "imgsz": imgsz, "nms_iou": settings["iou"],
+        "classes": classes, "classes_missing_in_model": [c for i, c in enumerate(classes) if i not in known],
         "objects": dict(Counter(classes[c] for r in records for c in r["true_cls"])),
         "metrics": average_precision(records, classes, settings["core_classes"]),
         "interval_95": intervals(records, groups, classes, settings["core_classes"], settings["bootstrap"]),
@@ -285,7 +285,6 @@ def main():
     parser.add_argument("--final", action="store_true", help="confirm that model selection is finished")
     parser.add_argument("--device")
     parser.add_argument("--imgsz", type=int)
-    parser.add_argument("--coco", action="store_true", help="map COCO class names with evaluate.coco_class_map")
     parser.add_argument("--output", help="folder for evaluation_<split>.json and errors_<split>.jpg")
     parser.add_argument("--run-id", help="log the metrics and files to this MLflow run")
     parser.add_argument("--set", nargs="*", default=[], metavar="KEY=VALUE")
@@ -299,8 +298,7 @@ def main():
     weights = folder / "weights/best.pt" if folder else cfg.resolve(args.weights)
     output = (cfg.resolve(args.output) if args.output else folder / "evaluation" if folder
               else cfg.ROOT / f"runs/detector/evaluation/{weights.parent.parent.name}-{weights.stem}")
-    report = evaluate(config, weights, args.split, args.device,
-                      config["evaluate"]["coco_class_map"] if args.coco else None, output, args.imgsz)
+    report = evaluate(config, weights, args.split, args.device, output, args.imgsz)
     print(json.dumps(report, indent=2))
     if args.run_id:
         import mlflow

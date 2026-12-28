@@ -58,7 +58,9 @@ evaluate:
   core_classes: [Car, pedestrian, cyclist]   # classes with enough objects for a stable value
   bootstrap: 1000
   subsets: {yard_or_road: "vlcsnap-*", frames: "frame_*"}   # extra scores for parts of a split, by file name
-  coco_class_map: {car: Car, person: pedestrian, bicycle: cyclist}
+  # Other class names of foreign checkpoints (COCO, KITTI). A COCO bicycle box is only the bicycle,
+  # a cyclist here is rider and bicycle, so COCO models are scored too low on cyclist.
+  class_map: {car: Car, person: pedestrian, bicycle: cyclist, Truck: truck, Pedestrian: pedestrian, Cyclist: cyclist}
 
 mlflow:
   tracking_uri: http://127.0.0.1:5000   # localhost:5000 hits the macOS AirPlay receiver

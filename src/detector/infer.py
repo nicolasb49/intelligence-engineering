@@ -36,6 +36,14 @@ def md5(path):
     return hashlib.md5(Path(path).read_bytes()).hexdigest()
 
 
+def default_device():
+    import torch
+
+    if torch.cuda.is_available():
+        return "0"
+    return "mps" if torch.backends.mps.is_available() else "cpu"
+
+
 def load_image(source):
     """RGB PIL image from a path, encoded bytes, a PIL image or an RGB array (H x W x 3, uint8).
 
@@ -64,8 +72,6 @@ class ObjectDetector:
 
     def __init__(self, weights=None, conf=None, iou=None, imgsz=None, device=None):
         from ultralytics import YOLO
-
-        from .evaluate import default_device
 
         card = json.loads(CARD.read_text()) if CARD.exists() else {}
         chosen = weights or os.environ.get("ADAS_MODEL_WEIGHTS")

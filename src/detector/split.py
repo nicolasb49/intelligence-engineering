@@ -1,13 +1,14 @@
 """Create data/splits/daimler-main-split.csv, the train/val/test split of the main model.
 
 - val: the 56 validation images of experiments A-C (daimler-ab-split.csv), unchanged.
-- test: recordings from places that appear in no other recording: the yard filmed on 2023-09-13 from
-  13:20 on, and the separate frame_* recording (all labelled by hand). Chosen by looking at the
-  scenes, before any training of the main model.
+- test: the yard (screenshots of 2023-09-13 from 13:20 on) and all frame_* images (labelled by hand).
+  Chosen by looking at the scenes, before any training of the main model. They have no near-duplicate
+  in training. The price: all seven hand-labelled trucks are in test, none is left for training.
 - train: the rest.
 
-A random split by time block is not enough here: most recordings show the same test track from the
-same camera positions, on several days. The A-C models were trained on images that are test images
+The driving sequences are unknown: the time in vlcsnap-<time> is when the screenshot was taken, so a
+group is a block of ten minutes of taking screenshots. Neighbouring blocks can show one sequence.
+This happens between train and val (similarity up to 0.997), which experiments A-C fixed before. The A-C models were trained on images that are test images
 here, so they must not be scored on this test split.
 
     python -m src.detector.split

@@ -1,7 +1,8 @@
 """Build the YOLO dataset of a config from labelled sources and a split manifest.
 
 The manifest (CSV: key,group,split) decides where an image goes. `key` is the image path relative
-to the project root, `group` is the recording sequence. A group in more than one split is an error.
+to the project root, `group` keeps images together that belong together, ideally a driving sequence.
+A group in more than one split is an error.
 Sources marked `train_only` (e.g. KITTI) are not in the manifest and only ever reach training.
 
     python -m src.detector.data --config configs/detector/<name>.yaml
@@ -26,6 +27,7 @@ from .infer import md5
 
 OUT = cfg.ROOT / "data/mlflow-datasets/detector"
 SPLITS = ("train", "val", "test")
+ANNOTATIONS = ("manual", "corrected", "reference", "pseudo")
 IMAGE_SUFFIXES = {".jpg", ".jpeg", ".png", ".bmp"}
 
 
@@ -34,8 +36,8 @@ class Item:
     path: Path         # image file
     boxes: tuple       # (class name, x1, y1, x2, y2), relative to the image (0..1), unclipped
     source: str
-    annotation: str    # manual | corrected | reference | pseudo
-    group: str = None  # recording, for train_only sources; the manifest names it for all others
+    annotation: str    # one of ANNOTATIONS
+    group: str = None  # driving sequence, for train_only sources; the manifest names it for all others
 
     @property
     def key(self):
@@ -187,6 +189,8 @@ def assign(data):
     manifest = read_manifest(data["split"])
     parts, seen = {split: [] for split in SPLITS}, set()
     for spec in sources(data):
+        if spec["annotation"] not in ANNOTATIONS:  # a typo would get past the check for pseudo-labels
+            raise ValueError(f"{spec['name']}: annotation must be one of {ANNOTATIONS}, not {spec['annotation']!r}")
         repeat = spec.get("repeat", 1)
         if type(repeat) is not int or repeat < 1:
             raise ValueError(f"{spec['name']}: repeat must be a positive whole number, not {repeat!r}")
@@ -252,8 +256,12 @@ def build(data):
 
     directory = OUT / version
     text = json.dumps(info, indent=2, ensure_ascii=False) + "\n"
+    for split, items in parts.items():
+        if directory.exists() and any(len(list((directory / kind / split).glob(pattern))) != len(items)
+                                      for kind, pattern in (("images", "*"), ("labels", "*.txt"))):
+            raise ValueError(f"{cfg.relative(directory)} is incomplete; delete this folder to build it again")
     if (directory / "dataset_info.json").exists():
-        if (directory / "dataset_info.json").read_text() != text:  # e.g. recordings regrouped in the manifest
+        if (directory / "dataset_info.json").read_text() != text:  # e.g. images regrouped in the manifest
             (directory / "dataset_info.json").write_text(text)
     else:
         # Build beside the target and rename, so an interrupted build is never mistaken for a dataset.
