@@ -18,6 +18,7 @@ from collections import Counter
 from dataclasses import dataclass, replace
 from pathlib import Path
 
+import numpy as np
 import yaml
 
 from .. import daimler, kitti
@@ -64,8 +65,13 @@ def yolo_folder(spec):
     """images/ and labels/ in YOLO format; `names` lists the classes of these label files.
 
     A missing label file is an error: an image without objects needs an empty label file.
+    `reviewed` names a text file with one image file name per line whose labels a person has checked;
+    those images count as `corrected`, the others keep the annotation of the source.
     """
     images, labels, names = cfg.resolve(spec["images"]), cfg.resolve(spec["labels"]), spec["names"]
+    reviewed = set()
+    if spec.get("reviewed") and cfg.resolve(spec["reviewed"]).exists():
+        reviewed = {line.strip() for line in cfg.resolve(spec["reviewed"]).read_text().splitlines() if line.strip()}
     items, missing = [], []
     for path in sorted(p for p in images.rglob("*") if p.suffix.lower() in IMAGE_SUFFIXES):
         label = labels / path.relative_to(images).with_suffix(".txt")
@@ -83,7 +89,8 @@ def yolo_folder(spec):
             if not all(map(math.isfinite, (x, y, w, h))):
                 raise ValueError(f"{label}:{number}: {line!r} is not finite")
             boxes.append((names[int(fields[0])], x - w / 2, y - h / 2, x + w / 2, y + h / 2))
-        items.append(Item(path, tuple(boxes), spec["name"], spec["annotation"]))
+        annotation = "corrected" if path.name in reviewed else spec["annotation"]
+        items.append(Item(path, tuple(boxes), spec["name"], annotation))
     if missing:
         raise FileNotFoundError(f"{spec['name']}: {len(missing)} images without a label file, e.g. {missing[0]}")
     return items
@@ -184,9 +191,30 @@ def yolo_text(item, classes):
     return "".join(rows)
 
 
+def bootstrap(items, spec):
+    """Draw training images with replacement (bagging). spec: {seed, size}; size defaults to the number
+    of distinct training images, so each sample is as large as the original training set."""
+    if not isinstance(spec, dict) or type(spec.get("seed")) is not int:
+        raise ValueError(f"bootstrap needs a whole-number seed, e.g. {{seed: 1}}, not {spec!r}")
+    unique = sorted({item.key: item for item in items}.values(), key=lambda i: i.key)
+    if len(unique) != len(items):
+        raise ValueError("bootstrap and repeat cannot be combined: the sample would no longer be uniform")
+    size = spec.get("size") or len(unique)
+    drawn = np.random.default_rng(spec["seed"]).integers(0, len(unique), size)
+    return [unique[i] for i in sorted(drawn)]
+
+
 def assign(data):
-    """Items per split. `repeat` lists the training images of a source several times."""
+    """Items per split. `repeat` lists the training images of a source several times.
+
+    `bootstrap: {seed, size}` replaces the training images by a sample drawn with replacement.
+    Validation and test are never sampled. `pseudo_eval: {allowed: true, reason: ...}` lets
+    unreviewed labels into val and test; the reason is recorded with the dataset.
+    """
     manifest = read_manifest(data["split"])
+    pseudo_eval = data.get("pseudo_eval") or {}
+    if pseudo_eval.get("allowed") and not pseudo_eval.get("reason"):
+        raise ValueError("pseudo_eval.allowed needs a reason")
     parts, seen = {split: [] for split in SPLITS}, set()
     for spec in sources(data):
         if spec["annotation"] not in ANNOTATIONS:  # a typo would get past the check for pseudo-labels
@@ -209,12 +237,14 @@ def assign(data):
                 split = row["split"]
             if not item.path.exists():
                 raise FileNotFoundError(f"{item.key} is missing (dvc pull?)")
-            if split != "train" and item.annotation == "pseudo":
-                raise ValueError(f"{item.key}: pseudo-labels must not be used in {split}")
+            if split != "train" and item.annotation == "pseudo" and not pseudo_eval.get("allowed"):
+                raise ValueError(f"{item.key}: pseudo-labels must not be used in {split} (see pseudo_eval)")
             parts[split] += [item] * (repeat if split == "train" else 1)
     absent = set(manifest) - seen
     if absent:
         raise ValueError(f"{len(absent)} manifest images have no source, e.g. {sorted(absent)[0]}")
+    if data.get("bootstrap"):
+        parts["train"] = bootstrap(parts["train"], data["bootstrap"])
     return parts
 
 
@@ -253,6 +283,11 @@ def build(data):
     info = {"dataset_version": version, "classes": classes, "split_file": data["split"],
             "split_sha256": hashlib.sha256(cfg.resolve(data["split"]).read_bytes()).hexdigest(),
             "label_sha256": hashes, "dvc_md5": dvc, "splits": splits}
+    if data.get("bootstrap"):
+        info["bootstrap"] = {**data["bootstrap"], "drawn": splits["train"]["images"],
+                             "distinct": splits["train"]["unique_images"]}
+    if (data.get("pseudo_eval") or {}).get("allowed"):
+        info["pseudo_eval"] = data["pseudo_eval"]
 
     directory = OUT / version
     text = json.dumps(info, indent=2, ensure_ascii=False) + "\n"

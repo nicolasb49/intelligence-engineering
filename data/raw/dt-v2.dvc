@@ -1,0 +1,6 @@
+outs:
+- md5: 671600f0b76773cc795d72bccf39aec5.dir
+  size: 41833452
+  nfiles: 5930
+  hash: md5
+  path: dt-v2

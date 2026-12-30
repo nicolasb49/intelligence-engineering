@@ -1,0 +1,5 @@
+outs:
+- md5: b099c6619a2b1d596beb2f9950be84f7
+  size: 22544359
+  hash: md5
+  path: dt-teacher-v1-yolov8s.pt
