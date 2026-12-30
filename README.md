@@ -37,14 +37,17 @@ Voraussetzungen pro Teammitglied für `dvc pull`:
 | --- | --- |
 | `data/raw/kitti.dvc` | Vollständiger KITTI-Datensatz (`training/image_2` mit 7.481 Bildern, `training/label_2` mit 7.481 Annotationen und `testing/image_2` mit 7.518 Bildern, ca. 12,57 GB) |
 | `data/raw/daimler.dvc` | Daimler-Datensatz mit 299 Bildern (320 × 320), Labels unter [data/daimler](data/daimler) |
+| `data/raw/dt-v2.dvc` | DT V2: 2.964 Bilder (988 Frames, je drei Roboflow-Augmentierungen) mit Lehrer-Labels im YOLO-Format, siehe [Experiment D](docs/experiment_d.md) |
+| `data/raw/dt-v3.dvc` | DT V3: 1.130 Bilder einer Fahrt mit sechs Kameras, Lehrer-Labels im YOLO-Format |
 
-`dvc pull` lädt beide Datensätze vom Standard-Remote `gdrive` (Google Drive). Mit `dvc status` prüft man den lokalen Stand, mit `dvc status -c` den Abgleich mit dem Remote. Die [Split-Manifeste](data/splits/) sind mit Git versioniert.
+`dvc pull` lädt alle Datensätze vom Standard-Remote `gdrive` (Google Drive). Mit `dvc status` prüft man den lokalen Stand, mit `dvc status -c` den Abgleich mit dem Remote. Die [Split-Manifeste](data/splits/) sind mit Git versioniert.
 
 ## Notebooks & Training
 
 - **[results/kitti_cnn_ssd.ipynb](results/kitti_cnn_ssd.ipynb)** bündelt die gesamte Auswertung und Geschichte (Daten-Splits, Top-down-SSD, YOLOv8n-Vergleich und Self-Training) mit den Ergebnissen in den Cell Outputs. Die Checkpoints (`models/*.pt`) liegen nicht im Repository, ohne sie laufen nur die Zellen zu Daten und Splits. Über die Schalter am Notebook-Anfang (`TRAIN_SSD`, `TRAIN_YOLO`, `EXPORT_PSEUDO_LABELS`, `RETRAIN_STUDENT`, `RUN_FULL_EVALUATION`) lassen sich Trainings- und Komplettauswertungen bei Bedarf erneut anstoßen.
 - **Gemeinsame Basismodule:** [src/kitti.py](src/kitti.py) und [src/evaluation.py](src/evaluation.py) stellen Datenlader, fahrtgetrennte Splits und Metriken bereit.
 - **[results/daimler_prelabeling_experiments.ipynb](results/daimler_prelabeling_experiments.ipynb)** enthält die Arbeit auf dem Daimler-Datensatz (299 Bilder, Bilder per `dvc pull data/raw/daimler.dvc`): Pre-Labeling mit yolov8m, Korrektur in Label Studio, Zeitersparnis und Retraining (Woche 3) sowie die Experimente A (50 Handlabels), B (+ 193 korrigierte Auto-Labels) und C (wie B, stärkere Augmentation) mit MLflow (Woche 4).
+- **[Experiment D](docs/experiment_d.md) (Woche 5):** DT V2 und V3 importieren, nach Fahrsequenzen aufteilen (70/15/15), mit einem auf V1 nachtrainierten Lehrer labeln, Bagging mit drei YOLOv8n gegen eine Baseline, Zusammenführen per NMS/WBF, alles in MLflow (`experiment-d-bagging`).
 - **Hauptmodell für die MirrorCam:** [docs/detector](docs/detector/README.md) beschreibt Training, Auswertung und Einbindung des YOLOv8n-Detektors aus [src/detector](src/detector).
 - **Aufgabenstellungen:** [docs/anforderungen.md](docs/anforderungen.md) zeigt, was erfüllt ist, was fehlt und wer zuständig ist.
 - **[automl.ipynb](automl.ipynb)** sucht mit Optuna nach besseren Werten für Lernrate, Batchgröße und Helligkeitsänderung und vergleicht das Ergebnis mit einer Baseline (Experiment E, Woche 5).
