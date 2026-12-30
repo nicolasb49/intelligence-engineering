@@ -23,9 +23,10 @@ What the file names tell (checked on all 4,094 images):
   same road, so a group is a run of chunks without a gap; a gap of more than one missing chunk
   (> 200 s) starts a new group (10 groups).
 
-The split keeps every group in one subset, aims at 70/15/15 % of the images, puts both datasets into
-validation and test, and among the assignments closest to the target prefers the one whose
-validation and test contain the most trucks and cyclists (rare classes).
+The split keeps every group in one subset, stays within 3 % of 70/15/15, puts both datasets into
+validation and test with at least 40 trucks and 40 cyclists each, and among those plans takes the one
+with the fewest validation and test images that have a nearly identical training image: different
+drives can repeat the same manoeuvre on the same test track, which grouping by drive cannot catch.
 """
 import argparse
 import csv
@@ -45,7 +46,8 @@ V2_NAME = re.compile(r"^(?P<frame>.+)_(png|jpg|jpeg)\.rf\.[0-9a-f]+\.jpg$")
 V2_DAY = re.compile(r"^vlcsnap-(\d{4}-\d\d-\d\d)-")
 V3_NAME = re.compile(r"^(?P<truck>\w+?)_(?P<date>\d{8})_(?P<chunk>\d{6})_\d+\.(?P<camera>\w+?)_(?P<frame>\d+)\.png$")
 V3_GAP_S = 200
-RARE = ("truck", "cyclist", "bus", "motorcycle")
+MIN_RARE = 40      # trucks and cyclists each, in validation and in test
+SIMILAR = 0.95     # thumbnail correlation of a near-identical image, as in audit.py
 CLASSES = ["Car", "truck", "bus", "pedestrian", "cyclist", "motorcycle"]
 
 
@@ -113,9 +115,33 @@ def plans(names):
     return grid[np.all([(grid == s).any(1) for s in range(3)], axis=0)]
 
 
-def choose(groups, objects, total):
-    """Assign groups to splits: within 3 % of TARGET, every split holds both datasets, and among these
-    the plan with the most trucks and cyclists in the smaller of validation and test wins."""
+def near_duplicates(paths, group, threshold=SIMILAR):
+    """Boolean matrix image x group: the image has a nearly identical image (thumbnail correlation
+    above threshold, as in audit.py) in that other group."""
+    import numpy as np
+    from concurrent.futures import ThreadPoolExecutor
+
+    from .audit import inspect
+
+    with ThreadPoolExecutor(4) as pool:
+        thumbs = np.stack([found[2] for found in pool.map(inspect, paths)])
+    names = sorted(set(group.values()))
+    of = np.array([names.index(group[p]) for p in paths])
+    similar = thumbs @ thumbs.T > threshold
+    near = np.stack([similar[:, of == g].any(1) for g in range(len(names))], 1)
+    near[np.arange(len(paths)), of] = False
+    return names, of, near
+
+
+def choose(groups, objects, total, near=None):
+    """Assign groups to splits.
+
+    1. within 3 % of TARGET, every split holds both datasets;
+    2. at least MIN_RARE trucks and MIN_RARE cyclists in validation and in test (if possible);
+    3. as few validation and test images as possible with a nearly identical training image;
+    4. then more trucks and cyclists, then closer to the target.
+    `near` is (group names, group index per image, image x group matrix) from near_duplicates.
+    """
     import numpy as np
 
     splits = ("train", "val", "test")
@@ -129,19 +155,27 @@ def choose(groups, objects, total):
                          for c in ("truck", "cyclist")], 1)
         parts.append((names, grid, size, rare))
     (n2, g2, size2, rare2), (n3, g3, size3, rare3) = parts
-    best = None
+    candidates = []
     for i in range(len(g2)):
-        size = size2[i] + size3
-        deviation = np.abs(size - want).sum(1) / total
-        rare = rare2[i] + rare3
-        score = rare.min(1) * 10_000 + rare.sum(1) - deviation  # rare objects first, then closeness
-        score[deviation > 0.03] = -np.inf
-        j = int(score.argmax())
-        if np.isfinite(score[j]) and (best is None or score[j] > best[0]):
-            best = (score[j], i, j)
-    if best is None:
+        deviation = np.abs(size2[i] + size3 - want).sum(1) / total
+        for j in np.flatnonzero(deviation <= 0.03):
+            candidates.append((int((rare2[i] + rare3[j]).min()), int((rare2[i] + rare3[j]).sum()), float(deviation[j]), i, j))
+    if not candidates:
         raise SystemExit("No assignment within 3 % of the target")
-    _, i, j = best
+    enough = [c for c in candidates if c[0] >= MIN_RARE] or candidates
+    order = n2 + n3
+
+    def duplicates(candidate):
+        if near is None:
+            return 0
+        names, of, matrix = near
+        split_of = np.empty(len(names), int)
+        split_of[[names.index(g) for g in order]] = np.concatenate([g2[candidate[3]], g3[candidate[4]]])
+        evaluation = split_of[of] > 0
+        return int(matrix[evaluation][:, split_of == 0].any(1).sum())
+
+    best = min(enough, key=lambda c: (duplicates(c), -c[0], -c[1], c[2]))
+    _, _, _, i, j = best
     return {**{g: splits[s] for g, s in zip(n2, g2[i])}, **{g: splits[s] for g, s in zip(n3, g3[j])}}
 
 
@@ -154,7 +188,7 @@ def build_split(out=SPLIT):
     sizes, objects = Counter(group.values()), defaultdict(Counter)
     for p, g in group.items():
         objects[g] += labelled_objects(p)
-    plan = choose(sizes, objects, len(group))
+    plan = choose(sizes, objects, len(group), near_duplicates(list(group), group))
     rows = sorted(({"key": cfg.relative(p), "group": g, "split": plan[g]} for p, g in group.items()),
                   key=lambda r: (r["split"], r["group"], r["key"]))
     out = cfg.resolve(out)

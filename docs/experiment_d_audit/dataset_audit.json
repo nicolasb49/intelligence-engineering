@@ -1,0 +1,432 @@
+{
+  "config": "dt-v2v3",
+  "dataset_version": "dt-v2v3-9b1b4b204b",
+  "dvc_md5": {
+    "data/raw/dt-v2.dvc": "f4e4c0d729713e08b94b0a1f8ed879c0",
+    "data/raw/dt-v3.dvc": "4d47cc9e84b807830c5ef1e513098445"
+  },
+  "sources": {
+    "dt_v2": {
+      "annotation": "pseudo",
+      "images": 2964,
+      "unreadable": 0,
+      "exact_duplicates": 1,
+      "image_sizes": {
+        "320x320": 2964
+      },
+      "images_with_objects": 2595,
+      "images_without_objects": 369,
+      "objects": {
+        "Car": 1926,
+        "pedestrian": 1071,
+        "cyclist": 1064,
+        "truck": 157,
+        "motorcycle": 43,
+        "bus": 37
+      },
+      "labels_not_used": 0,
+      "suspicious_labels": [
+        [
+          "vlcsnap-2023-08-29-13h20m31s261_png.rf.20f86013f90ca6b41f1eeaf94934580e.jpg",
+          "bus",
+          "box covers 95% of the image"
+        ],
+        [
+          "vlcsnap-2023-08-31-10h25m33s416_png.rf.5f7a4c8907d20c051e608df16370e7aa.jpg",
+          "truck",
+          "box covers 91% of the image"
+        ],
+        [
+          "vlcsnap-2023-08-31-10h25m33s416_png.rf.b949c976143f6efb2d616a12a4073d50.jpg",
+          "truck",
+          "box covers 94% of the image"
+        ],
+        [
+          "vlcsnap-2023-08-31-10h25m36s008_png.rf.201a0bb9daa9c97b70e1c48f81c3f073.jpg",
+          "truck",
+          "box covers 94% of the image"
+        ],
+        [
+          "vlcsnap-2023-09-13-11h16m25s458_png.rf.306d0d244bc252587565d06b5a4ba386.jpg",
+          "truck",
+          "box covers 79% of the image"
+        ],
+        [
+          "vlcsnap-2023-09-13-11h16m29s248_png.rf.46dd34eacbfb6f933ef35866be2f47fd.jpg",
+          "truck",
+          "box covers 72% of the image"
+        ],
+        [
+          "vlcsnap-2023-09-13-11h33m38s492_png.rf.3319b0289f1ba569130601bc7e76a785.jpg",
+          "cyclist",
+          "tiny box 2.8x8.2 px"
+        ],
+        [
+          "vlcsnap-2023-09-13-13h38m23s248_png.rf.d455c24bd24413dd4959155b29cf390a.jpg",
+          "bus",
+          "box covers 96% of the image"
+        ]
+      ],
+      "excluded_boxes": []
+    },
+    "dt_v3": {
+      "annotation": "pseudo",
+      "images": 1130,
+      "unreadable": 0,
+      "exact_duplicates": 15,
+      "image_sizes": {
+        "320x320": 1130
+      },
+      "images_with_objects": 637,
+      "images_without_objects": 493,
+      "objects": {
+        "Car": 1658,
+        "truck": 185,
+        "pedestrian": 111,
+        "bus": 109,
+        "motorcycle": 10,
+        "cyclist": 8
+      },
+      "labels_not_used": 0,
+      "suspicious_labels": [
+        [
+          "L963V1480_20250627_070440_0.MF42LFrontNear_64.png",
+          "Car",
+          "box covers 97% of the image"
+        ],
+        [
+          "L963V1480_20250627_070440_0.MF4LFrontNear_64.png",
+          "Car",
+          "box covers 91% of the image"
+        ],
+        [
+          "L963V1480_20250627_072519_0.MF4LFrontNear_366.png",
+          "truck",
+          "box covers 97% of the image"
+        ],
+        [
+          "L963V1480_20250627_072734_0.MF42LFrontNear_373.png",
+          "bus",
+          "box covers 97% of the image"
+        ],
+        [
+          "L963V1480_20250627_072734_0.MF4LeftFront_457.png",
+          "Car",
+          "tiny box 8.9x2.5 px"
+        ],
+        [
+          "L963V1480_20250627_074114_0.MF4LFrontNear_685.png",
+          "truck",
+          "box covers 97% of the image"
+        ],
+        [
+          "L963V1480_20250627_080149_0.MF4LFrontNear_880.png",
+          "truck",
+          "box covers 97% of the image"
+        ],
+        [
+          "L963V1480_20250627_080622_0.MF42LFrontNear_939.png",
+          "truck",
+          "box covers 97% of the image"
+        ],
+        [
+          "L963V1480_20250627_080622_0.MF4LFrontNear_939.png",
+          "truck",
+          "box covers 97% of the image"
+        ],
+        [
+          "L963V1480_20250627_080841_0.MF42LFrontNear_947.png",
+          "truck",
+          "box covers 97% of the image"
+        ],
+        [
+          "L963V1480_20250627_080841_0.MF4LFrontNear_947.png",
+          "truck",
+          "box covers 98% of the image"
+        ],
+        [
+          "L963V1480_20250627_081058_0.MF42LFrontNear_999.png",
+          "truck",
+          "box covers 96% of the image"
+        ],
+        [
+          "L963V1480_20250627_081313_0.MF42LFrontNear_1049.png",
+          "bus",
+          "box covers 97% of the image"
+        ],
+        [
+          "L963V1480_20250627_083138_0.MF4LFrontNear_1184.png",
+          "bus",
+          "box covers 75% of the image"
+        ],
+        [
+          "L963V1480_20250627_083138_0.MF4LFrontNear_1235.png",
+          "truck",
+          "box covers 98% of the image"
+        ],
+        [
+          "L963V1480_20250627_084305_0.MF4LFrontNear_1258.png",
+          "bus",
+          "box covers 97% of the image"
+        ],
+        [
+          "L963V1480_20250627_084523_0.MF42LFrontNear_1275.png",
+          "bus",
+          "box covers 97% of the image"
+        ],
+        [
+          "L963V1480_20250627_084739_0.MF4LFrontNear_1282.png",
+          "Car",
+          "box covers 97% of the image"
+        ],
+        [
+          "L963V1480_20250627_092928_0.MF42LFrontNear_1382.png",
+          "truck",
+          "box covers 97% of the image"
+        ],
+        [
+          "L963V1480_20250627_092928_0.MF4LFrontNear_1375.png",
+          "truck",
+          "box covers 96% of the image"
+        ],
+        [
+          "L963V1480_20250627_092928_0.MF4LFrontNear_1382.png",
+          "truck",
+          "box covers 97% of the image"
+        ],
+        [
+          "L963V1480_20250627_092928_0.MF4LFrontNear_1389.png",
+          "truck",
+          "box covers 97% of the image"
+        ],
+        [
+          "L963V1480_20250627_093843_0.MF42LFrontNear_1590.png",
+          "bus",
+          "box covers 96% of the image"
+        ],
+        [
+          "L963V1480_20250627_094535_0.MF42LFrontNear_1852.png",
+          "truck",
+          "box covers 97% of the image"
+        ],
+        [
+          "L963V1480_20250627_094535_0.MF42LeftFront_1845.png",
+          "Car",
+          "tiny box 6.0x3.0 px"
+        ],
+        [
+          "L963V1480_20250627_094752_0.MF42LeftFront_1900.png",
+          "Car",
+          "tiny box 9.0x2.7 px"
+        ],
+        [
+          "L963V1480_20250627_095010_0.MF42LFrontNear_2045.png",
+          "truck",
+          "box covers 96% of the image"
+        ],
+        [
+          "L963V1480_20250627_095443_0.MF42LeftFront_2106.png",
+          "pedestrian",
+          "box covers 97% of the image"
+        ]
+      ],
+      "excluded_boxes": []
+    }
+  },
+  "splits": {
+    "train": {
+      "images": 2810,
+      "unique_images": 2810,
+      "background_images": 489,
+      "images_by_source": {
+        "dt_v2": 2196,
+        "dt_v3": 614
+      },
+      "images_by_annotation": {
+        "pseudo": 2810
+      },
+      "objects": {
+        "Car": 1888,
+        "truck": 133,
+        "bus": 45,
+        "pedestrian": 951,
+        "cyclist": 977,
+        "motorcycle": 4
+      },
+      "unique_objects": {
+        "Car": 1888,
+        "truck": 133,
+        "bus": 45,
+        "pedestrian": 951,
+        "cyclist": 977,
+        "motorcycle": 4
+      },
+      "groups": 8,
+      "object_sizes": {
+        "Car": {
+          "medium": 1029,
+          "large": 627,
+          "small": 232
+        },
+        "pedestrian": {
+          "large": 469,
+          "medium": 458,
+          "small": 24
+        },
+        "cyclist": {
+          "small": 27,
+          "medium": 362,
+          "large": 588
+        },
+        "bus": {
+          "large": 38,
+          "medium": 3,
+          "small": 4
+        },
+        "truck": {
+          "large": 35,
+          "medium": 84,
+          "small": 14
+        },
+        "motorcycle": {
+          "large": 4
+        }
+      }
+    },
+    "val": {
+      "images": 615,
+      "unique_images": 615,
+      "background_images": 123,
+      "images_by_source": {
+        "dt_v2": 465,
+        "dt_v3": 150
+      },
+      "images_by_annotation": {
+        "pseudo": 615
+      },
+      "objects": {
+        "Car": 952,
+        "truck": 129,
+        "bus": 35,
+        "pedestrian": 78,
+        "cyclist": 51,
+        "motorcycle": 43
+      },
+      "unique_objects": {
+        "Car": 952,
+        "truck": 129,
+        "bus": 35,
+        "pedestrian": 78,
+        "cyclist": 51,
+        "motorcycle": 43
+      },
+      "groups": 4,
+      "object_sizes": {
+        "Car": {
+          "medium": 465,
+          "large": 374,
+          "small": 113
+        },
+        "truck": {
+          "large": 47,
+          "medium": 71,
+          "small": 11
+        },
+        "bus": {
+          "medium": 10,
+          "large": 25
+        },
+        "pedestrian": {
+          "medium": 60,
+          "large": 5,
+          "small": 13
+        },
+        "cyclist": {
+          "medium": 19,
+          "small": 9,
+          "large": 23
+        },
+        "motorcycle": {
+          "large": 40,
+          "medium": 3
+        }
+      }
+    },
+    "test": {
+      "images": 669,
+      "unique_images": 669,
+      "background_images": 250,
+      "images_by_source": {
+        "dt_v2": 303,
+        "dt_v3": 366
+      },
+      "images_by_annotation": {
+        "pseudo": 669
+      },
+      "objects": {
+        "Car": 744,
+        "truck": 80,
+        "bus": 66,
+        "pedestrian": 153,
+        "cyclist": 44,
+        "motorcycle": 6
+      },
+      "unique_objects": {
+        "Car": 744,
+        "truck": 80,
+        "bus": 66,
+        "pedestrian": 153,
+        "cyclist": 44,
+        "motorcycle": 6
+      },
+      "groups": 4,
+      "object_sizes": {
+        "Car": {
+          "medium": 368,
+          "large": 228,
+          "small": 148
+        },
+        "cyclist": {
+          "medium": 28,
+          "small": 4,
+          "large": 12
+        },
+        "truck": {
+          "medium": 39,
+          "large": 40,
+          "small": 1
+        },
+        "pedestrian": {
+          "large": 40,
+          "medium": 83,
+          "small": 30
+        },
+        "bus": {
+          "large": 55,
+          "medium": 11
+        },
+        "motorcycle": {
+          "large": 4,
+          "medium": 2
+        }
+      }
+    }
+  },
+  "identical_images_across_splits": 0,
+  "similarity_to_training": {
+    "val": {
+      "images": 615,
+      "median": 0.681,
+      "max": 0.948,
+      "above_0.95": 0,
+      "above_0.9": 23
+    },
+    "test": {
+      "images": 669,
+      "median": 0.794,
+      "max": 0.991,
+      "above_0.95": 2,
+      "above_0.9": 74
+    }
+  }
+}

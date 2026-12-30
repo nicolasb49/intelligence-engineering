@@ -6,11 +6,15 @@ a person on a bicycle or motorcycle becomes one box of class cyclist or motorcyc
 vehicle together), a bicycle without a rider is dropped (parked bicycles are not labelled), and a
 person left over is a pedestrian.
 
-    # 1. How good is the teacher? Score it on the reviewed Daimler labels (same camera as DT V2)
-    python -m src.detector.autolabel check --teacher yolov8x.pt
+    # 1. How good is a teacher? Score it on reviewed Daimler labels (same camera as DT V2)
+    python -m src.detector.autolabel check --split-file data/splits/daimler-main-split.csv --split val
+    python -m src.detector.autolabel check --teacher yolov8x.pt --split-file ... --split val
 
-    # 2. Label a folder: writes labels/<name>.txt (YOLO format) and autolabel.json (provenance)
+    # 2. Label a folder: writes labels/<name>.txt (YOLO format) and autolabel.json (provenance).
+    #    DT V2: the teacher trained on the reviewed Daimler images, completed by YOLOv8m for truck/bus.
+    #    DT V3 (other camera, real traffic): YOLOv8m alone (see docs/experiment_d.md).
     python -m src.detector.autolabel label --root data/raw/dt-v2
+    python -m src.detector.autolabel label --root data/raw/dt-v3 --teacher yolov8m.pt
 
     # 3. Label Studio import with the proposals as predictions, e.g. to review val and test
     python -m src.detector.autolabel studio --root data/raw/dt-v2 --manifest data/splits/dt-v2v3-split.csv \\
@@ -38,10 +42,18 @@ COCO = {"car": "Car", "truck": "truck", "bus": "bus", "person": "pedestrian",
         "bicycle": "cyclist", "motorcycle": "motorcycle"}
 RIDDEN = ("cyclist", "motorcycle")
 RIDER_OVERLAP = 0.3     # share of the person box that must lie on the bicycle/motorcycle box
-# Score thresholds per class, chosen with `check` on the 299 reviewed Daimler images (best F1, IoU 0.5).
-THRESHOLDS = {"Car": 0.35, "truck": 0.35, "bus": 0.35, "pedestrian": 0.35, "cyclist": 0.30, "motorcycle": 0.30}
+# Score thresholds per class. Project-class teacher: best F1 (IoU 0.5) with `check` on the 56 validation
+# images of daimler-main-split.csv for the classes with enough objects there; truck, bus and motorcycle
+# (7, 2 and 7 objects) keep 0.25, the threshold of the application. COCO teacher: 0.25 for all,
+# which is about where its F1 on the 299 reviewed images peaks for Car and pedestrian.
+THRESHOLDS = {"Car": 0.45, "truck": 0.25, "bus": 0.25, "pedestrian": 0.60, "cyclist": 0.30, "motorcycle": 0.25}
+THRESHOLDS_COCO = dict.fromkeys(THRESHOLDS, 0.25)
 IMGSZ = 640
 IMAGE_SUFFIXES = {".jpg", ".jpeg", ".png"}
+# Default teacher: YOLOv8s trained on the reviewed Daimler training split (docs/experiment_d.md), and
+# YOLOv8m (COCO) for truck and bus, which the reviewed training images do not contain.
+TEACHER = "models/dt-teacher-v1-yolov8s.pt"
+COCO_TEACHER = "yolov8m.pt"
 
 
 def overlap(person, vehicle):
@@ -82,13 +94,14 @@ class Teacher:
 
         from .infer import default_device
 
-        self.model = YOLO(weights)
+        local = cfg.resolve(weights)
+        self.model = YOLO(str(local) if local.exists() else weights)
         self.weights, self.imgsz = Path(self.model.ckpt_path or weights), imgsz
         self.device = device or default_device()
-        self.thresholds = {**THRESHOLDS, **(thresholds or {})}
         names = set(self.model.names.values())
         # A COCO model needs the rider rules; a model trained on the project classes is used as it is.
         self.coco = set(COCO) <= names
+        self.thresholds = {**(THRESHOLDS_COCO if self.coco else THRESHOLDS), **(thresholds or {})}
         if not self.coco and not set(CLASSES) <= names:
             raise ValueError(f"The teacher must know the COCO classes {sorted(COCO)} or the project classes "
                              f"{CLASSES}: {self.model.names}")
@@ -110,6 +123,49 @@ class Teacher:
 
     def accept(self, boxes):
         return [b for b in boxes if b[1] >= self.thresholds[b[0]]]
+
+    def describe(self):
+        return {"weights": cfg.relative(self.weights), "md5": hashlib.md5(self.weights.read_bytes()).hexdigest(),
+                "imgsz": self.imgsz, "mode": "coco" if self.coco else "project classes"}
+
+
+def box_iou(a, b):
+    w = min(a[2], b[2]) - max(a[0], b[0])
+    h = min(a[3], b[3]) - max(a[1], b[1])
+    inter = max(w, 0) * max(h, 0)
+    union = (a[2] - a[0]) * (a[3] - a[1]) + (b[2] - b[0]) * (b[3] - b[1]) - inter
+    return inter / union if union > 0 else 0.0
+
+
+class HybridTeacher:
+    """A teacher trained on the project classes, completed by a COCO teacher for classes it never
+    saw (the reviewed Daimler training images contain no truck and no bus).
+
+    From the COCO teacher only `classes` are taken, and only boxes that do not overlap (IoU >= 0.5) a
+    box the first teacher accepts: a van is a Car in this project, COCO often calls it a truck.
+    """
+
+    def __init__(self, primary, secondary, classes=("truck", "bus"), overlap=0.5):
+        self.primary, self.secondary, self.classes, self.overlap = primary, secondary, set(classes), overlap
+        self.thresholds = primary.thresholds
+        self.imgsz = primary.imgsz
+
+    def detect(self, paths, low=0.05, batch=16):
+        out = []
+        for a, b in zip(self.primary.detect(paths, low, batch), self.secondary.detect(paths, low, batch)):
+            own = [x for x in a["boxes"] if x[0] not in self.classes]
+            accepted = self.primary.accept(own)
+            extra = [x for x in b["boxes"] if x[0] in self.classes
+                     and all(box_iou(x[2], y[2]) < self.overlap for y in accepted)]
+            out.append({"size": a["size"], "boxes": own + extra})
+        return out
+
+    def accept(self, boxes):
+        return [b for b in boxes if b[1] >= self.thresholds[b[0]]]
+
+    def describe(self):
+        return {"primary": self.primary.describe(), "secondary": self.secondary.describe(),
+                "secondary_classes": sorted(self.classes), "overlap": self.overlap}
 
 
 def yolo_lines(boxes, size):
@@ -147,8 +203,7 @@ def label(root, teacher, overwrite=False):
             counts.update(CLASSES[int(line.split()[0])] for line in text.splitlines())
             empty += not text
         print(f"{cfg.relative(root)}: {min(start + 256, len(paths))}/{len(paths)} images", flush=True)
-    info = {"teacher": teacher.weights.name, "teacher_md5": hashlib.md5(teacher.weights.read_bytes()).hexdigest(),
-            "imgsz": teacher.imgsz, "thresholds": teacher.thresholds, "rider_overlap": RIDER_OVERLAP,
+    info = {"teacher": teacher.describe(), "thresholds": teacher.thresholds, "rider_overlap": RIDER_OVERLAP,
             "classes": CLASSES, "images": len(paths), "images_without_objects": empty,
             "objects": {c: counts[c] for c in CLASSES}, "annotation": "pseudo",
             "note": "Unreviewed teacher proposals. Review in Label Studio before using them for val/test."}
@@ -224,7 +279,7 @@ def check(teacher, split_file=None, split=None):
     tp, conf, pred_cls, true_cls = (np.concatenate([r[k] for r in records]) for k in ("tp", "conf", "pred_cls", "true_cls"))
     _, _, _, _, _, ap, present, *_ = ap_per_class(tp, conf, pred_cls, true_cls)
     per_class = {CLASSES[int(c)]: {"AP50": float(ap[i, 0]), "AP50-95": float(ap[i].mean())} for i, c in enumerate(present)}
-    return {"teacher": cfg.relative(teacher.weights), "imgsz": teacher.imgsz, "images": len(records),
+    return {"teacher": teacher.describe(), "images": len(records),
             "evaluated_on": f"{split_file}:{split}" if split_file else "all reviewed Daimler images",
             "mAP50": float(ap[:, 0].mean()), "mAP50-95": float(ap.mean()), "per_class": per_class,
             "best_thresholds": best_thresholds(records)}
@@ -393,8 +448,10 @@ def main():
     sub = parser.add_subparsers(dest="command", required=True)
     for name in ("check", "label"):
         p = sub.add_parser(name)
-        p.add_argument("--teacher", default="yolov8x.pt", help="COCO checkpoint (downloaded by Ultralytics if missing)")
+        p.add_argument("--teacher", default=TEACHER, help="checkpoint: project classes or COCO (downloaded if missing)")
         p.add_argument("--imgsz", type=int, default=IMGSZ)
+        p.add_argument("--coco", default=COCO_TEACHER, help="COCO checkpoint for --coco-classes; 'none' to switch off")
+        p.add_argument("--coco-classes", nargs="*", default=["truck", "bus"])
         p.add_argument("--device")
     sub.choices["label"].add_argument("--root", required=True, help="folder with images/; labels/ is written beside it")
     sub.choices["label"].add_argument("--overwrite", action="store_true")
@@ -418,6 +475,8 @@ def main():
         print(f"{studio(args.root, args.manifest, args.splits, args.out, one_copy=not args.all_copies)} tasks -> {args.out}")
         return
     teacher = Teacher(args.teacher, args.imgsz, args.device)
+    if args.coco != "none" and not teacher.coco:
+        teacher = HybridTeacher(teacher, Teacher(args.coco, args.imgsz, args.device), args.coco_classes)
     if args.command == "label":
         print(json.dumps(label(args.root, teacher, args.overwrite), indent=2))
     else:
