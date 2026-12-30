@@ -63,6 +63,8 @@ def parameters(config, info, weights, device):
         **{f"n_{split}_images": info["splits"].get(split, {}).get("images", 0) for split in ("val", "test")},
         "annotation_sources": json.dumps(train["images_by_annotation"]),
         "train_objects": json.dumps(train["objects"]), "device": device, "hardware": hardware(),
+        "bootstrap_seed": (info.get("bootstrap") or {}).get("seed", "none"),
+        "eval_labels": "pseudo (unreviewed)" if info.get("pseudo_eval") else "reviewed",
         "torch": torch.__version__, "ultralytics": ultralytics.__version__,
     }
 
@@ -146,7 +148,8 @@ def run(config, resume=None):
             device = str(config.get("device") or default_device())
             weights = cfg.resolve(config["model"]["weights"])
             mlflow.set_tags({"git_commit": git_commit(), "git_dirty": str(dirty()).lower(),
-                             "dataset": config["data"]["name"], "purpose": config.get("purpose", "candidate")})
+                             "dataset": config["data"]["name"], "purpose": config.get("purpose", "candidate"),
+                             **{k: str(v) for k, v in (config.get("tags") or {}).items()}})
             mlflow.log_params(parameters(config, info, weights, device))
             mlflow.log_text(yaml.safe_dump(config, sort_keys=False, allow_unicode=True), "config.yaml")
             for path in (data_yaml, data_yaml.with_name("dataset_info.json"), cfg.resolve(info["split_file"])):
