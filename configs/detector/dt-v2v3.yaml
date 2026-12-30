@@ -1,0 +1,44 @@
+# Experiment D (week 5): Daimler Truck datasets V2 and V3, split by driving sequence.
+# Base config of the baseline and the bagging members (src/detector/bagging.py), which differ only
+# in data.bootstrap. Experiment E (AutoML) can start from the same config and split.
+base: base.yaml
+name: dt-v2v3
+purpose: comparison
+
+data:
+  name: dt-v2v3
+  split: data/splits/dt-v2v3-split.csv          # src/detector/dt_data.py; group = driving sequence
+  sources:
+    daimler_manual: null                         # DT V1 is not part of experiment D (see docs/experiment_d.md)
+    daimler_corrected: null
+    dt_v2:
+      type: yolo_folder
+      annotation: pseudo                         # set to corrected once the labels are reviewed
+      images: data/raw/dt-v2/images
+      labels: data/raw/dt-v2/labels
+      names: [Car, truck, bus, pedestrian, cyclist, motorcycle]
+      dvc: data/raw/dt-v2.dvc
+    dt_v3:
+      type: yolo_folder
+      annotation: pseudo
+      images: data/raw/dt-v3/images
+      labels: data/raw/dt-v3/labels
+      names: [Car, truck, bus, pedestrian, cyclist, motorcycle]
+      dvc: data/raw/dt-v3.dvc
+  pseudo_eval:
+    allowed: true
+    reason: >-
+      Nobody has reviewed the 1,200 validation and test images yet. Experiment D compares models on
+      the same labels, so the ranking is meaningful, but absolute values measure agreement with the
+      teacher. Remove this block once val and test are reviewed (annotation: corrected).
+
+train:
+  epochs: 30
+  patience: 10
+  batch: 16
+
+evaluate:
+  subsets: {dt_v2: "*.jpg", dt_v3: "*.png"}       # V2 images are .jpg, V3 images .png
+
+mlflow:
+  experiment: experiment-d-bagging
