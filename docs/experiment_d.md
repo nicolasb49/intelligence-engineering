@@ -79,9 +79,13 @@ python -m src.detector.autolabel studio --root data/raw/dt-v2 --manifest data/sp
 python -m src.detector.autolabel studio --root data/raw/dt-v3 --manifest data/splits/dt-v2v3-split.csv --splits val test --out data/dt-review/dt-v3-val-test.json
 # in Label Studio importieren, Vorschläge korrigieren, als JSON exportieren, dann:
 python -m src.detector.autolabel review export.json
+# Kopien, die sich nicht ausrichten ließen (auf DT V2/V3: 4 von 512), stehen in review-todo.txt:
+python -m src.detector.autolabel studio --root data/raw/dt-v2 --todo --out data/dt-review/dt-v2-todo.json
 ```
 
-`review` schreibt die korrigierten Boxen in die Label-Dateien und die Bildnamen in `data/raw/dt-v*/reviewed.txt`. Diese Bilder zählen dann als `corrected`. Sind alle Validierungs- und Testbilder geprüft, fällt `pseudo_eval` aus der Konfiguration weg. Label Studio braucht dafür `LABEL_STUDIO_LOCAL_FILES_SERVING_ENABLED=true` und `LABEL_STUDIO_LOCAL_FILES_DOCUMENT_ROOT=<Projekt>/data/raw` und diese Label-Konfiguration:
+Von jedem V2-Frame wird nur eine der drei Kopien geprüft, `review` überträgt die Boxen per Bildregistrierung auf die beiden anderen (Median der Übereinstimmung 0,999). Zusammen sind es 256 V2- und 516 V3-Bilder statt 1.284.
+
+`review` schreibt die korrigierten Boxen in die Label-Dateien und die Bildnamen in `data/raw/dt-v*/reviewed.txt` (in der Konfiguration als `reviewed` eingetragen). Diese Bilder zählen dann als `corrected`. Sind alle Validierungs- und Testbilder geprüft, fällt `pseudo_eval` aus der Konfiguration weg; fehlt dann noch ein Bild, meldet `audit` es mit Namen. Label Studio braucht dafür `LABEL_STUDIO_LOCAL_FILES_SERVING_ENABLED=true` und `LABEL_STUDIO_LOCAL_FILES_DOCUMENT_ROOT=<Projekt>/data/raw` und diese Label-Konfiguration:
 
 ```xml
 <View>

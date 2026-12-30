@@ -198,6 +198,26 @@ class CopyTransfer(unittest.TestCase):
         (box,) = autolabel.warp_boxes([("Car", 1.0, (100, 100, 140, 140))], matrix, (320, 320))
         np.testing.assert_allclose(box[2], (120, 110, 160, 150), atol=1)
 
+    def test_unaligned_copies_go_to_the_todo_list(self):
+        import json
+        from unittest.mock import patch
+
+        root = Path(tempfile.mkdtemp())
+        (root / "images").mkdir(), (root / "labels").mkdir()
+        names = ["frame_1_png.rf.aa.jpg", "frame_1_png.rf.bb.jpg"]
+        for n in names:
+            Image.new("RGB", (320, 320)).save(root / "images" / n)
+            (root / "labels" / n.replace(".jpg", ".txt")).write_text("")
+        export = root / "export.json"
+        export.write_text(json.dumps([{"data": {"filename": names[0]}, "annotations": [{"result": []}]}]))
+        with patch.object(autolabel, "register", return_value=(None, 0.2)):
+            autolabel.import_review(export, roots=[root])
+        self.assertEqual((root / "review-todo.txt").read_text(), f"{names[1]}\n")
+        self.assertEqual(autolabel.studio(root, out=root / "todo.json", todo=True), 1)
+        export.write_text(json.dumps([{"data": {"filename": names[1]}, "annotations": [{"result": []}]}]))
+        autolabel.import_review(export, roots=[root], transfer=False)
+        self.assertFalse((root / "review-todo.txt").exists())
+
     def test_copies_are_grouped_by_frame(self):
         names = ["frame_1_png.rf.aa.jpg", "frame_1_png.rf.bb.jpg", "frame_2_png.rf.cc.jpg", "x.png"]
         groups = autolabel.copies_of([Path(n) for n in names])

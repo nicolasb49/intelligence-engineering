@@ -16,6 +16,7 @@ data:
       annotation: pseudo                         # set to corrected once the labels are reviewed
       images: data/raw/dt-v2/images
       labels: data/raw/dt-v2/labels
+      reviewed: data/raw/dt-v2/reviewed.txt      # written by `autolabel review`; listed images count as corrected
       names: [Car, truck, bus, pedestrian, cyclist, motorcycle]
       dvc: data/raw/dt-v2.dvc
     dt_v3:
@@ -23,6 +24,7 @@ data:
       annotation: pseudo
       images: data/raw/dt-v3/images
       labels: data/raw/dt-v3/labels
+      reviewed: data/raw/dt-v3/reviewed.txt
       names: [Car, truck, bus, pedestrian, cyclist, motorcycle]
       dvc: data/raw/dt-v3.dvc
   pseudo_eval:

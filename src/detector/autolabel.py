@@ -353,7 +353,7 @@ def read_labels(path, size):
 
 # ---------------------------------------------------------------- Label Studio review file
 
-def studio(root, manifest=None, splits=(), out=None, url="/data/local-files/?d={}", one_copy=True):
+def studio(root, manifest=None, splits=(), out=None, url="/data/local-files/?d={}", one_copy=True, todo=False):
     """Label Studio tasks with the current labels as predictions, for review. `url` is formatted with
     the image path relative to data/raw (Label Studio's LOCAL_FILES_DOCUMENT_ROOT, see src/daimler.py).
     With one_copy only the first copy of each Roboflow frame is listed; `review` transfers its boxes."""
@@ -368,6 +368,9 @@ def studio(root, manifest=None, splits=(), out=None, url="/data/local-files/?d={
 
         chosen = {key for key, row in read_manifest(manifest).items() if not splits or row["split"] in splits}
     paths = [p for p in images_of(root) if chosen is None or cfg.relative(p) in chosen]
+    if todo:  # only the copies `review` could not align
+        listed = set((root / "review-todo.txt").read_text().split()) if (root / "review-todo.txt").exists() else set()
+        paths, one_copy = [p for p in paths if p.name in listed], False
     if one_copy:
         paths = [group[0] for group in copies_of(paths).values()]
     tasks = []
@@ -433,8 +436,19 @@ def import_review(export, roots=("data/raw/dt-v2", "data/raw/dt-v3"), transfer=T
                 transferred.append(copy.name)
     if transferred:
         print(f"{len(transferred)} copies got the reviewed boxes by registration")
+    for root in roots:  # copies to review by hand: studio --todo exports them
+        todo = root / "review-todo.txt"
+        names = sorted(r.split(" (")[0] for r in refused if (root / "images" / r.split(" (")[0]).exists())
+        old = set(todo.read_text().split()) if todo.exists() else set()
+        reviewed_now = set(done.get(root, []))
+        remaining = sorted((old - reviewed_now) | set(names))
+        if remaining:
+            todo.write_text("".join(f"{n}\n" for n in remaining))
+        elif todo.exists():
+            todo.unlink()
     if refused:
-        print(f"{len(refused)} copies could not be aligned well enough; review them by hand:\n  " + "\n  ".join(refused))
+        print(f"{len(refused)} copies could not be aligned well enough. They are listed in review-todo.txt; export "
+              f"them with: python -m src.detector.autolabel studio --root <folder> --todo --out todo.json")
     for root, names in done.items():
         listed = root / "reviewed.txt"
         old = set(listed.read_text().split()) if listed.exists() else set()
@@ -467,12 +481,13 @@ def main():
     p.add_argument("--splits", nargs="*", default=[])
     p.add_argument("--out", required=True)
     p.add_argument("--all-copies", action="store_true", help="list all three Roboflow copies instead of one")
+    p.add_argument("--todo", action="store_true", help="only the copies listed in review-todo.txt")
     args = parser.parse_args()
     if args.command == "review":
         print(import_review(args.export, transfer=not args.no_transfer))
         return
     if args.command == "studio":
-        print(f"{studio(args.root, args.manifest, args.splits, args.out, one_copy=not args.all_copies)} tasks -> {args.out}")
+        print(f"{studio(args.root, args.manifest, args.splits, args.out, one_copy=not args.all_copies, todo=args.todo)} tasks -> {args.out}")
         return
     teacher = Teacher(args.teacher, args.imgsz, args.device)
     if args.coco != "none" and not teacher.coco:
