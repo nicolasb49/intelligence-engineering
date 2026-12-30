@@ -1,0 +1,37 @@
+# Starts backend and frontend together:  docker compose up --build
+# Page: http://localhost:8501, API: http://localhost:8000/docs
+# Needs models/adas-detector.pt, see docs/detector/README.md.
+
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: app/Dockerfile.backend
+    ports:
+      - "127.0.0.1:8000:8000"   # local only, the API has no login
+    volumes:
+      - ./models:/project/models:ro   # mounted, so a new model needs no new build
+      - monitoring:/project/runs/monitoring   # keeps the data after docker compose down
+    environment:
+      TZ: Europe/Berlin   # otherwise the monitoring shows UTC
+    healthcheck:
+      # Only answers once the model is loaded.
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8000/health')"]
+      interval: 5s
+      timeout: 5s
+      retries: 24
+
+  frontend:
+    build:
+      context: .
+      dockerfile: app/Dockerfile.frontend
+    ports:
+      - "127.0.0.1:8501:8501"
+    environment:
+      ADAS_API_URL: http://backend:8000   # localhost would be the frontend container itself
+    depends_on:
+      backend:
+        condition: service_healthy
+
+volumes:
+  monitoring:

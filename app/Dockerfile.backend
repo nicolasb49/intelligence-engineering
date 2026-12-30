@@ -1,0 +1,29 @@
+# Backend: FastAPI with PyTorch and Ultralytics. Build from the project root:
+#   docker build -f app/Dockerfile.backend .
+
+FROM python:3.12-slim
+
+# OpenCV needs these two, the slim image does not have them.
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends libgl1 libglib2.0-0 \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /project
+
+# Copied before the code, otherwise every code change would reinstall all packages.
+COPY requirements.txt .
+
+# Only what the backend needs, with the versions from requirements.txt.
+RUN grep -E "^(torch|torchvision|ultralytics|fastapi|uvicorn|python-multipart|pyyaml)==" requirements.txt > backend.txt
+
+# CPU build of PyTorch, the default one for Linux comes with several GB of CUDA libraries.
+RUN pip install --no-cache-dir -r backend.txt --extra-index-url https://download.pytorch.org/whl/cpu
+
+# The weights are not copied, docker-compose.yml mounts them.
+COPY app app
+COPY src/detector src/detector
+
+EXPOSE 8000
+
+# With 127.0.0.1 the API could only be reached from inside the container.
+CMD ["uvicorn", "app.backend:app", "--host", "0.0.0.0", "--port", "8000"]
