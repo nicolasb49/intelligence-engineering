@@ -27,12 +27,6 @@ data:
       reviewed: data/raw/dt-v3/reviewed.txt
       names: [Car, truck, bus, pedestrian, cyclist, motorcycle]
       dvc: data/raw/dt-v3.dvc
-  pseudo_eval:
-    allowed: true
-    reason: >-
-      Nobody has reviewed the 1,200 validation and test images yet. Experiment D compares models on
-      the same labels, so the ranking is meaningful, but absolute values measure agreement with the
-      teacher. Remove this block once val and test are reviewed (annotation: corrected).
 
 train:
   epochs: 30
