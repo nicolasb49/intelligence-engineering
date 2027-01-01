@@ -4,7 +4,7 @@ Woche 5, Folien 60 bis 65. Zuständig: Jan. Code: [dt_data.py](../src/detector/d
 
 **Frage der Folie 65:** Rechtfertigt der Gewinn an Erkennungsleistung durch drei YOLO-Modelle die dreifache Rechenzeit in einem Echtzeit-ADAS?
 
-> ⏳ **Offen, bis die vier Läufe mit 30 Epochen fertig sind.** Die Antwort stützt sich auf die Testtabelle unten: mAP50-95 und Recall des Ensembles gegen die Baseline, und dagegen die Latenz (drei Modelle nacheinander kosten rund das Dreifache, siehe [Latenz](#latenz)).
+**Antwort: Nein.** Auf dem Test verbessert das Ensemble mAP50-95 von 0,128 auf 0,140 (NMS) bzw. 0,145 (WBF), also um 9 bis 13 %. Der Abstand bei den Kernklassen liegt innerhalb der Intervalle und ist damit nicht belastbar. Dafür braucht das Ensemble die **3,1-fache Rechenzeit** (7,8 → 24,6 ms pro Bild auf einem Apple M3 Pro), dreimal so viel Speicher und dreimal so viel Training. Bei 30 Bildern pro Sekunde bleiben 33 ms pro Bild, das Ensemble verbraucht davon drei Viertel, ohne Vorverarbeitung, Tracking oder andere Funktionen. Auf einem Fahrzeug-Steuergerät wäre es langsamer als auf dem Laptop. Die Pflicht-Fusion NMS findet zwar mehr Objekte (Recall 0,51 → 0,59), senkt aber die Precision von 0,53 auf 0,40. Für eine Notbremsfunktion wären das deutlich mehr Fehlalarme. Die Rechenzeit ist besser angelegt in geprüfte Trainingslabels (der größte Hebel, siehe [Einordnung](#einordnung)) oder ein größeres Einzelmodell. Soll ein Ensemble eingesetzt werden, dann mit WBF: gleicher Recall wie die Baseline bei höherer Precision (0,63).
 
 ## D1 · Datensatz
 
@@ -28,10 +28,10 @@ Woche 5, Folien 60 bis 65. Zuständig: Jan. Code: [dt_data.py](../src/detector/d
 | Split | Bilder | Anteil | Gruppen | Car | truck | bus | pedestrian | cyclist | motorcycle |
 | --- | ---: | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | train | 2.810 | 68,6 % | V2: 29.08., 31.08., 12.09., 13.09. · V3: 4 Blöcke (06:57, 07:09, 07:32, 09:34) | 1.888 | 133 | 45 | 951 | 977 | 4 |
-| val | 615 | 15,0 % | V2: 27.09. · V3: 3 Blöcke (07:23, 08:29, 09:29) | 952 | 129 | 35 | 78 | 51 | 43 |
-| test | 669 | 16,3 % | V2: `frame_*` (ein Video) · V3: 3 Blöcke (07:41, 07:59, 08:43) | 744 | 80 | 66 | 153 | 44 | 6 |
+| val | 615 | 15,0 % | V2: 27.09. · V3: 3 Blöcke (07:23, 08:29, 09:29) | 1.179 | 267 | 42 | 169 | 47 | 192 |
+| test | 669 | 16,3 % | V2: `frame_*` (ein Video) · V3: 3 Blöcke (07:41, 07:59, 08:43) | 771 | 120 | 12 | 268 | 48 | 7 |
 
-Objekte nach den Lehrer-Labels, jedes Bild einmal gezählt. Geprüft mit `python -m src.detector.audit --config configs/detector/dt-v2v3.yaml --output docs/experiment_d_audit` ([Bericht](experiment_d_audit/dataset_audit.md)): kein Bild in zwei Splits, **kein Validierungsbild und 2 Testbilder mit fast gleichem Trainingsbild** (Ähnlichkeit > 0,95).
+Objekte jedes Bild einmal gezählt: Training nach den Lehrer-Labels, Validierung und Test nach der [Prüfung](#prüfung). Geprüft mit `python -m src.detector.audit --config configs/detector/dt-v2v3.yaml --output docs/experiment_d_audit` ([Bericht](experiment_d_audit/dataset_audit.md)): kein Bild in zwei Splits, **kein Validierungsbild und 2 Testbilder mit fast gleichem Trainingsbild** (Ähnlichkeit > 0,95).
 
 Die Aufteilung wählt [dt_data.py](../src/detector/dt_data.py) automatisch unter allen Zuordnungen der 16 Gruppen: Jede Gruppe liegt ganz in einem Split, die Anteile liegen höchstens 3 % neben 70/15/15, Validierung und Test enthalten beide Datensätze und je mindestens 40 Lkw und 40 Radfahrer. Unter diesen gewinnt die Aufteilung mit den **wenigsten Validierungs- und Testbildern, die ein fast gleiches Trainingsbild haben.** Das war nötig: Die erste Fassung (nur nach seltenen Klassen gewählt) hatte 106 solche Bilder in der Validierung. Verschiedene Fahrten wiederholen dasselbe Manöver auf demselben Testgelände (V2: 29.08. und 12.09.), und V3 fährt um 07:09 und 09:34 dieselbe Strecke. Das erkennt keine Gruppierung nach Fahrten, nur der Bildvergleich. Das Manifest [dt-v2v3-split.csv](../data/splits/dt-v2v3-split.csv) ist in Git, ein Neubau muss dieselbe Datei ergeben. Alle Experimente (D, E und das nächste Hauptmodell) nutzen dieselbe Validierung und denselben Test.
 
@@ -58,7 +58,7 @@ Objekte in diesen 56 Bildern: 32 Car, 7 truck, 2 bus, 39 pedestrian, 17 cyclist,
 - **Ein auf V1 nachtrainierter Lehrer** ([daimler-week3-recipe.yaml](../configs/detector/daimler-week3-recipe.yaml) mit YOLOv8s statt YOLOv8n, 197 geprüfte Trainingsbilder, Backbone eingefroren) erkennt Fußgänger und Radfahrer sehr gut. **Lkw und Busse kennt er nicht**, weil im Daimler-Training keine liegen (alle sieben handgelabelten Lkw sind im Test). Deshalb übernimmt YOLOv8m (COCO) diese beiden Klassen, aber nur dort, wo der nachtrainierte Lehrer nicht schon ein Objekt sieht: Transporter heißen bei uns `Car`, COCO nennt sie oft `truck`.
 - **Geplant waren 30 Epochen.** Das Training auf zwei CPU-Kernen wurde zweimal wegen Speichermangel abgebrochen, wir nehmen den besten Stand nach **Epoche 14** (Ultralytics-Validierung mAP50 0,462, seit Epoche 12 zwischen 0,45 und 0,46). Die Gewichte liegen als `models/dt-teacher-v1-yolov8s.pt` in DVC, Prüfsumme in `autolabel.json`.
 - **Zu optimistisch für den Lehrer:** 30 der 56 Bilder haben ein fast gleiches Trainingsbild des Lehrers ([Hauptmodell-Doku](detector/README.md#verfahren)). Der Abstand zu den COCO-Modellen ist trotzdem bei Fußgängern und Radfahrern so groß, dass die Wahl nicht davon abhängt.
-- **DT V3 bekommt YOLOv8m (COCO) als Lehrer.** V3 zeigt echten Straßenverkehr mit einer anderen Kamera. Auf Stichproben hielt der nachtrainierte Lehrer dort ein Verkehrsschild für einen Radfahrer und übersah ein großes Auto direkt neben der Kamera, das COCO fand. Für V3 gibt es keine geprüften Labels, die Wahl beruht auf diesem Augenschein. Die V3-Labels sind deshalb die unsichersten und sollten zuerst geprüft werden.
+- **DT V3 bekommt YOLOv8m (COCO) als Lehrer.** V3 zeigt echten Straßenverkehr mit einer anderen Kamera. Auf Stichproben hielt der nachtrainierte Lehrer dort ein Verkehrsschild für einen Radfahrer und übersah ein großes Auto direkt neben der Kamera, das COCO fand. Für V3 gab es keine geprüften Labels, die Wahl beruht auf diesem Augenschein.
 - **Schwellen:** nachtrainierter Lehrer Car 0,45, pedestrian 0,60, cyclist 0,30 (beste F1 auf den 56 Bildern), truck, bus, motorcycle 0,25 (zu wenige Objekte zum Einstellen). COCO 0,25 für alle.
 
 **Ergebnis:**
@@ -68,11 +68,25 @@ Objekte in diesen 56 Bildern: 32 Car, 7 truck, 2 bus, 39 pedestrian, 17 cyclist,
 | DT V2 | YOLOv8s nachtrainiert + YOLOv8m für truck/bus | 2.964 | 369 | 1.926 | 157 | 37 | 1.071 | 1.064 | 43 |
 | DT V3 | YOLOv8m (COCO) | 1.130 | 493 | 1.658 | 185 | 109 | 111 | 8 | 10 |
 
-Auf Stichproben sitzen die Boxen meist richtig, typische Fehler sind übersehene Personen am Rand, ferne Lkw ohne Box und vereinzelt Pfosten oder Schilder als Person oder Radfahrer. Motorräder sind praktisch nur im Validierungstag (43 von 53), das Modell kann sie kaum lernen. Motorrad ist keine Pflichtklasse.
+Typische Fehler der Lehrer sind übersehene Personen am Rand, ferne Lkw ohne Box und vereinzelt Pfosten oder Schilder als Person oder Radfahrer.
 
-**Prüfung.** Die Labels sind unkorrigierte Vorschläge (`annotation: pseudo`). Für das Training ist das zulässig, für Validierung und Test eigentlich nicht ([data.py](../src/detector/data.py) lehnt das ab). Experiment D erlaubt es mit `pseudo_eval` und schreibt das in jeden MLflow-Lauf (`eval_labels`). Der Vergleich Baseline gegen Ensemble bleibt fair, weil alle auf denselben Labels gemessen werden. Die absoluten Werte messen aber die Übereinstimmung mit dem Lehrer.
+### Prüfung
 
-Für geprüfte Labels in Validierung und Test (Ziel für das Hauptmodell):
+**Validierung und Test sind von Hand geprüft** (30.12.2026, Jan und ein zweiter Prüfer, Label Studio): 776 Aufgaben (256 V2-Frames, 516 V3-Bilder, 4 Nachzügler). Die Boxen der V2-Frames hat `review` per Bildregistrierung auf die beiden anderen Kopien übertragen, damit haben alle 1.284 Validierungs- und Testbilder geprüfte Labels. `pseudo_eval` ist aus der Konfiguration entfernt, `audit` bestätigt, dass kein Validierungs- oder Testbild mehr unkorrigiert ist. Was die Prüfung geändert hat (Validierung und Test zusammen):
+
+| | Lehrer | geprüft | Änderung |
+| --- | ---: | ---: | ---: |
+| Car | 1.696 | 1.950 | +15 % |
+| truck | 209 | 387 | +85 % |
+| bus | 101 | 54 | −47 % |
+| pedestrian | 231 | 437 | +89 % |
+| cyclist | 95 | 95 | ±0 |
+| motorcycle | 49 | 199 | +306 % |
+| Bilder ohne Objekte (V2 und V3, alle Splits) | 862 | 608 | |
+
+Nach den Zahlen hat der Lehrer also rund die Hälfte der Fußgänger und Lkw und drei Viertel der Motorräder übersehen und Busse erfunden. Radfahrer, die Stärke des nachtrainierten Lehrers, blieben gleich. Diese Fehler stecken in den **Trainingslabels weiterhin**: Die 2.810 Trainingsbilder haben die Lehrer-Labels. Ihre Prüfung ist als nächster Schritt vorbereitet (1.346 Aufgaben in fünf Paketen nach Fahrsequenzen, [Ausblick](#ausblick)).
+
+So wurden die Aufgaben erzeugt und zurückgespielt:
 
 ```bash
 python -m src.detector.autolabel studio --root data/raw/dt-v2 --manifest data/splits/dt-v2v3-split.csv --splits val test --out data/dt-review/dt-v2-val-test.json
@@ -83,9 +97,9 @@ python -m src.detector.autolabel review export.json
 python -m src.detector.autolabel studio --root data/raw/dt-v2 --todo --out data/dt-review/dt-v2-todo.json
 ```
 
-Von jedem V2-Frame wird nur eine der drei Kopien geprüft, `review` überträgt die Boxen per Bildregistrierung auf die beiden anderen (Median der Übereinstimmung 0,999). Zusammen sind es 256 V2- und 516 V3-Bilder statt 1.284.
+Von jedem V2-Frame wird nur eine der drei Kopien geprüft, `review` überträgt die Boxen per Bildregistrierung auf die beiden anderen (Median der Übereinstimmung 0,999). Zusammen sind es 256 V2- und 516 V3-Bilder statt 1.284. Prüfregeln: Transporter sind `Car`, Fahrzeug und Fahrer eine Box, parkende Fahrzeuge ja, abgestellte Fahrräder und Spiegelungen nein, nur klar erkennbare Objekte.
 
-`review` schreibt die korrigierten Boxen in die Label-Dateien und die Bildnamen in `data/raw/dt-v*/reviewed.txt` (in der Konfiguration als `reviewed` eingetragen). Diese Bilder zählen dann als `corrected`. Sind alle Validierungs- und Testbilder geprüft, fällt `pseudo_eval` aus der Konfiguration weg; fehlt dann noch ein Bild, meldet `audit` es mit Namen. Label Studio braucht dafür `LABEL_STUDIO_LOCAL_FILES_SERVING_ENABLED=true` und `LABEL_STUDIO_LOCAL_FILES_DOCUMENT_ROOT=<Projekt>/data/raw` und diese Label-Konfiguration:
+`review` schreibt die korrigierten Boxen in die Label-Dateien und die Bildnamen in `data/raw/dt-v*/reviewed.txt` (in der Konfiguration als `reviewed` eingetragen). Diese Bilder zählen dann als `corrected`. Fehlt ein Validierungs- oder Testbild, meldet `audit` es mit Namen. Label Studio braucht dafür `LABEL_STUDIO_LOCAL_FILES_SERVING_ENABLED=true` und `LABEL_STUDIO_LOCAL_FILES_DOCUMENT_ROOT=<Projekt>/data/raw` und diese Label-Konfiguration:
 
 ```xml
 <View>
@@ -130,48 +144,67 @@ Label-Korrekturen ändern nur einzelne Dateien, `dvc push` lädt dann nur diese 
 
 ### Ergebnisse
 
-> ⏳ Hier die beiden Tabellen eintragen, die `bagging.py` ausgibt (auch unter `runs/detector/ensemble/d/<split>/comparison_<split>.md` und als Artefakt der Ensemble-Läufe in MLflow).
+Lauf vom 01.01.2027 auf einem Apple M3 Pro (MPS), Trainingslabels vom Lehrer, Validierung und Test geprüft. Ein Training dauert dort gut 40 Minuten (`d-bag3`: Early Stopping nach 27 Epochen, 0,66 h, bestes Modell aus Epoche 17). Precision und Recall bei Confidence 0,25 und IoU 0,5, Kernklassen Car, truck, pedestrian, cyclist.
 
-**Validierung** (Auswahl und Fusionseinstellungen):
+**Validierung** (615 Bilder):
 
-_Tabelle aus `comparison_val.md`_
+| Modell | Precision | Recall | mAP50 | mAP50-95 | mAP50-95 Kern [95 %] | ms/Bild |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Baseline | 0,619 | 0,399 | 0,139 | 0,083 | 0,145 [0,144; 0,190] | 7,7 |
+| Mitglied 1 | 0,620 | 0,386 | 0,131 | 0,077 | 0,130 [0,129; 0,248] | 7,6 |
+| Mitglied 2 | 0,624 | 0,348 | 0,151 | 0,086 | 0,130 [0,130; 0,220] | 7,6 |
+| Mitglied 3 | 0,588 | 0,393 | 0,139 | 0,082 | 0,136 [0,135; 0,175] | 7,7 |
+| **Ensemble NMS** | 0,470 | **0,475** | 0,166 | 0,098 | 0,145 [0,144; 0,227] | 23,9 |
+| **Ensemble WBF** | **0,714** | 0,366 | **0,169** | **0,101** | **0,150** [0,149; 0,284] | 24,4 |
 
-**Test** (einmal, nach dem Training, mit `--final`):
+**Test** (669 Bilder, einmal nach dem Training mit `--final`):
 
-_Tabelle aus `comparison_test.md`_
+| Modell | Precision | Recall | mAP50 | mAP50-95 | mAP50-95 Kern [95 %] | ms/Bild |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Baseline | 0,530 | 0,506 | 0,200 | 0,128 | 0,245 [0,147; 0,292] | 7,8 |
+| Mitglied 1 | 0,531 | 0,511 | 0,203 | 0,125 | 0,237 [0,128; 0,291] | 7,8 |
+| Mitglied 2 | 0,524 | 0,480 | 0,196 | 0,124 | 0,230 [0,127; 0,291] | 7,8 |
+| Mitglied 3 | 0,530 | 0,522 | 0,207 | 0,127 | 0,251 [0,150; 0,296] | 7,8 |
+| **Ensemble NMS** | 0,395 | **0,592** | 0,220 | 0,140 | 0,260 [0,154; 0,307] | 24,2 |
+| **Ensemble WBF** | **0,632** | 0,508 | **0,228** | **0,145** | **0,272** [0,150; 0,330] | 24,6 |
+
+MLflow-Experiment `experiment-d-bagging`: Trainingsläufe `d-baseline`, `d-bag1` bis `d-bag3` (mit `test/`-Metriken), Fusionen `d-nms-val`, `d-wbf-val`, `d-nms-test`, `d-wbf-test`. Die Läufe liegen im lokalen MLflow auf Jans Rechner, Screenshots liegen der Abgabe bei.
 
 #### Latenz
 
-Die Latenz hängt nur von Architektur und Bildgröße ab, nicht von den Gewichten. Deshalb ließ sie sich schon vor dem Training messen, mit drei Kopien von YOLOv8n (COCO) als Mitglieder, imgsz 640, 615 Validierungsbilder, zwei CPU-Kerne ohne GPU:
+Median pro Bild, imgsz 640, drei Mitglieder nacheinander plus Fusion:
 
-| | Median ms/Bild |
-| --- | ---: |
-| ein YOLOv8n | 93 bis 109 |
-| Ensemble, NMS | 310 |
-| Ensemble, WBF | 311 |
+| | Apple M3 Pro, GPU (MPS) | 2 CPU-Kerne, ohne GPU |
+| --- | ---: | ---: |
+| ein YOLOv8n | 7,7 bis 7,8 | 93 bis 109 |
+| Ensemble, NMS | 23,9 bis 24,2 | 310 |
+| Ensemble, WBF | 24,4 bis 24,6 | 311 |
 
 - **Das Ensemble kostet das 3,1-Fache**, die Fusion selbst nur 1 bis 3 ms. Dazu kommt der dreifache Speicher für die Gewichte (3 × 6 MB).
-- Auf dem Apple M3 Pro maß Nicolas für YOLOv8n 10 ms (GPU) und 32 ms (CPU) pro Bild ([Hauptmodell](detector/README.md#kurzfassung)). Das Ensemble läge dort bei rund 30 und 100 ms. Bei 30 Bildern pro Sekunde (33 ms pro Bild) passt es nur auf der GPU, und dann ohne Reserve.
+- Bei 30 Bildern pro Sekunde (33 ms pro Bild) passt das Ensemble auf der M3-GPU hinein, verbraucht aber drei Viertel des Budgets. Ohne GPU ist es zehnmal zu langsam. Die CPU-Werte stammen aus einer Messung mit drei Kopien von YOLOv8n (COCO); die Latenz hängt nur von Architektur und Bildgröße ab, nicht von den Gewichten.
 - **Plausibilitätsprüfung der Fusion:** Mit drei identischen Mitgliedern liefert das Ensemble exakt die Werte des Einzelmodells (mAP50 0,141, Precision 0,494, Recall 0,300). NMS und WBF verfälschen also nichts. Nebenbei ist das die Referenz ohne Training: YOLOv8n mit COCO-Gewichten erreicht auf der Validierung mAP50-95 0,099.
-- Mit `--final` misst `bagging.py` die Latenz auf dem eigenen Rechner neu, diese Werte gehören in die Tabelle oben.
 
 #### Einordnung
 
-Beim Ausfüllen beantworten:
+- **Das Ensemble ist besser als jedes einzelne Modell,** auf Validierung und Test, bei beiden Fusionen: mAP50-95 auf dem Test 0,140 (NMS) und 0,145 (WBF) gegen 0,124 bis 0,128 für die Einzelmodelle.
+- **Die Mitglieder sind fast so gut wie die Baseline** (Test 0,124 bis 0,127 gegen 0,128), obwohl jedes nur rund 63 % der Bilder gesehen hat. Ein Grund: Von jedem V2-Frame gibt es drei Kopien, fehlt eine, ist die Szene meist trotzdem dabei.
+- **Nicht belastbar.** Die Intervalle der Kernklassen überlappen stark (Test Baseline [0,147; 0,292], WBF [0,150; 0,330]). Sie beruhen auf nur vier Fahrsequenzen pro Split und sind grob. Es gibt einen Lauf pro Modell.
+- **NMS und WBF verbessern Verschiedenes.** NMS übernimmt alle Boxen der drei Modelle: Der Recall steigt (Test 0,51 → 0,59), aber leicht verschobene Doppelboxen (IoU unter 0,7) bleiben stehen und zählen als Fehlalarme, die Precision fällt auf 0,40. WBF fasst überlappende Boxen zu einer zusammen und senkt die Scores von Boxen, die nur ein Modell sieht: Die Precision steigt auf 0,63 bei gleichem Recall wie die Baseline, und mAP50-95 wird am höchsten.
+- **Der größte Hebel sind die Trainingslabels, nicht das Ensemble.** Die absoluten Werte sind niedrig (mAP50-95 um 0,13), und der Recall aller Modelle liegt bei 0,4 bis 0,5. Die Modelle haben von Lehrer-Labels gelernt, die rund die Hälfte der Fußgänger und Lkw nicht enthalten ([Prüfung](#prüfung)), und übersehen deshalb selbst viel. Ob geprüfte Trainingslabels mehr bringen als das Ensemble, zeigt der zweite Durchgang ([Ausblick](#ausblick)).
 
-- Ist das Ensemble besser als **jedes einzelne Mitglied** und besser als die Baseline? Ein Mitglied hat nur rund 63 % der Bilder gesehen und ist allein meist schlechter als die Baseline. Der Gewinn des Baggings ist der Abstand Ensemble gegen Baseline, nicht Ensemble gegen Mitglied.
-- Liegt der Abstand außerhalb des Intervalls der Kernklassen (Spalte mit eckigen Klammern)? Wenn nicht, ist er nicht belastbar.
-- Wo kommt der Gewinn her: Recall (mehr gefunden) oder Precision (weniger Fehlalarme)? NMS erhöht meist den Recall und lässt mehr Fehlalarme durch; WBF glättet die Boxen und verbessert eher mAP50-95.
-- Folie 65: Bei 30 Bildern pro Sekunde bleiben 33 ms pro Bild. Passt das Ensemble auf dem Zielgerät da hinein, und rechtfertigt der Gewinn den dreifachen Rechenaufwand und Speicher? Alternative mit demselben Budget: ein größeres Einzelmodell (z. B. YOLOv8s statt drei YOLOv8n), das ließe sich mit `--set model.weights=...` als neue Baseline messen.
+### Ausblick
+
+1. **Trainingslabels prüfen:** 1.346 Aufgaben (732 V2-Frames, 614 V3-Bilder) in fünf Paketen nach Fahrsequenzen, gleicher Ablauf wie bei Validierung und Test (`autolabel studio --splits train`, `review`).
+2. **Experiment D wiederholen** mit neuem Präfix: `python -m src.detector.bagging --config configs/detector/dt-v2v3.yaml --fusion nms wbf --prefix d-geprueft --final`. Der Vergleich `d` gegen `d-geprueft` zeigt, was die Prüfung der Trainingslabels bringt, und ob der Abstand Baseline/Ensemble bestehen bleibt.
+3. Optional: ein zweiter Seed (`--prefix d-s43 --set train.seed=43`) und YOLOv8s als einzelne Baseline mit ähnlichem Rechenbudget wie das Ensemble (`--set model.weights=... model.name=yolov8s`).
 
 ## Grenzen
 
-- **Labels vom Lehrer.** Solange Validierung und Test nicht geprüft sind, messen alle Zahlen die Übereinstimmung mit dem Lehrer. Ein Modell, das dem Lehrer ähnlicher ist, wird bevorzugt. Für den Vergleich Baseline/Ensemble gilt das für alle gleich.
+- **Trainingslabels vom Lehrer.** Validierung und Test sind geprüft, das Training nicht. Alle Modelle lernen die Fehler des Lehrers (übersehene Personen und Lkw, erfundene Busse). Für den Vergleich Baseline/Ensemble gilt das für alle gleich, die absoluten Werte sind dadurch niedrig.
 - **Wenige Fahrsequenzen.** V2 hat 6 Gruppen, V3 10, Validierung und Test haben je 4. Die Intervalle der Tabelle beruhen auf diesen Gruppen und sind grob.
 - **Dreifache V2-Bilder in Validierung und Test.** Jeder V2-Frame zählt dreimal (in drei Augmentierungen). Das gewichtet V2-Szenen höher und macht die Intervalle zu schmal. Der Effekt ist für alle Modelle gleich.
 - **V1 und das Hauptmodell.** Das bisherige Hauptmodell und der Lehrer wurden mit V1 trainiert. 3 Validierungs- und 16 Testbilder haben ein fast gleiches V1-Bild. Kommt V1 ins Training des nächsten Hauptmodells, sollten diese 19 Bilder aus der Auswertung fallen (oder V1 bleibt weg).
-- **Lehrer-Bias in Validierung und Test.** Der Lehrer für V2 kennt V1, also dieselben Testfahrten. Modelle, die auf seinen Labels trainiert werden, lernen auch seine Fehler (übersehene Personen am Rand, ferne Lkw). Das betrifft Baseline und Ensemble gleich.
-- **Motorräder** liegen fast nur in der Validierung (43 von 53), im Training sind 4. Ihre Werte sind bedeutungslos.
+- **Motorräder** liegen fast nur in der Validierung (192 geprüfte), im Training sind 4 (nach Lehrer-Labels). Die Modelle können sie nicht lernen, ihre Werte sind bedeutungslos. Bus ist im Test mit 12 Objekten dünn besetzt.
 - **Ein Seed pro Lauf.** Ob der Abstand Baseline/Ensemble größer ist als die Streuung zwischen Seeds, zeigt erst ein zweiter Durchgang (`--prefix d-s43 --set train.seed=43`).
 
 ## Befehle
@@ -194,6 +227,9 @@ dvc push data/raw/dt-v2.dvc data/raw/dt-v3.dvc models/dt-teacher-v1-yolov8s.pt.d
 ```bash
 dvc pull data/raw/dt-v2.dvc data/raw/dt-v3.dvc
 
+# Startgewichte: das offizielle yolov8n.pt (MD5 95a2449609c73cd69a072b09daaff0cc), nicht in DVC
+python -c "from ultralytics import YOLO; YOLO('yolov8n.pt')" && mv yolov8n.pt models/yolov8n-coco.pt
+
 # Prüfen: Labels, Split, Tests
 python -m src.detector.audit --config configs/detector/dt-v2v3.yaml --output docs/experiment_d_audit
 python -m unittest discover tests
@@ -202,7 +238,7 @@ python -m unittest discover tests
 mlflow server --host 127.0.0.1 --port 5000
 
 # Kurzer Probelauf (2 Epochen auf 10 % der Bilder, eigener Präfix und eigenes MLflow-Experiment).
-# Die Dauer einer Epoche hier mal 10 mal 30 mal 4 ergibt ungefähr die Dauer des echten Laufs.
+# Auf dem M3 Pro dauert eine Epoche mit allen Bildern gut 1,5 min, der echte Lauf rund 3 Stunden.
 python -m src.detector.bagging --config configs/detector/dt-v2v3.yaml --prefix smoke --set train.epochs=2 train.fraction=0.1 mlflow.experiment=smoke
 
 # Experiment D: Baseline + 3 Mitglieder trainieren, auf der Validierung vergleichen
@@ -212,4 +248,4 @@ python -m src.detector.bagging --config configs/detector/dt-v2v3.yaml --fusion n
 python -m src.detector.bagging --config configs/detector/dt-v2v3.yaml --fusion nms wbf --final
 ```
 
-Dauert es zu lange, für **alle vier** Läufe weniger Epochen setzen (`--set train.epochs=15`), damit der Vergleich fair bleibt. Ein abgebrochener Lauf wird beim nächsten Aufruf fortgesetzt.
+Auf dem Mac den Befehl mit `caffeinate -i` davor starten, sonst schläft er ein. Dauert es zu lange, für **alle vier** Läufe weniger Epochen setzen (`--set train.epochs=15`), damit der Vergleich fair bleibt. Ein abgebrochener Lauf wird beim nächsten Aufruf fortgesetzt.
