@@ -50,7 +50,67 @@ Voraussetzungen pro Teammitglied für `dvc pull`:
 - **[Experiment D](docs/experiment_d.md) (Woche 5):** DT V2 und V3 importieren, nach Fahrsequenzen aufteilen (70/15/15), mit einem auf V1 nachtrainierten Lehrer labeln, Bagging mit drei YOLOv8n gegen eine Baseline, Zusammenführen per NMS/WBF, alles in MLflow (`experiment-d-bagging`).
 - **Hauptmodell für die MirrorCam:** [docs/detector](docs/detector/README.md) beschreibt Training, Auswertung und Einbindung des YOLOv8n-Detektors aus [src/detector](src/detector).
 - **Aufgabenstellungen:** [docs/anforderungen.md](docs/anforderungen.md) zeigt, was erfüllt ist, was fehlt und wer zuständig ist.
+- **[automl.ipynb](automl.ipynb)** sucht mit Optuna nach besseren Werten für Lernrate, Batchgröße und Helligkeitsänderung und vergleicht das Ergebnis mit einer Baseline (Experiment E, Woche 5).
 - **Team-Notebook:** [nick.ipynb](nick.ipynb) enthält das Faster-R-CNN-Experiment auf dem eigenen Split (`data/splits/kitti-faster-rcnn-split.csv`) und nutzt dieselben Basismodule aus `src/`.
+
+## Anwendung
+
+Über eine Webseite lädt man ein Bild der MirrorCam hoch und bekommt es mit den erkannten Objekten zurück. Dahinter stecken drei Teile:
+
+- **Backend** ([app/backend.py](app/backend.py), FastAPI): nimmt das Bild an, lässt das [Hauptmodell](docs/detector/README.md) darüber laufen und antwortet mit JSON.
+- **Frontend** ([app/frontend.py](app/frontend.py), Streamlit): zeigt Original, Bild mit Boxen, Klassen, Konfidenz und Inferenzzeit. Das Modell läuft nur im Backend.
+- **Monitoring** ([app/monitoring.py](app/monitoring.py), [Dashboard](app/pages/Monitoring.py)): Das Backend speichert jede Anfrage in einer SQLite-Datei. Die zweite Seite der Webseite zeigt daraus die Zahl der Bilder, mittlere Inferenzzeit, mittlere Konfidenz, erkannte Klassen und fehlgeschlagene Anfragen.
+
+Vor dem ersten Start muss `models/adas-detector.pt` vorhanden sein. Die Datei liegt nicht im Repository, man bekommt sie im Team. Beim Start vergleicht das Backend ihre Prüfsumme mit [models/adas-detector.json](models/adas-detector.json).
+
+**Lokal** braucht es zwei Terminals im Projektstamm, jeweils mit aktivierter venv:
+
+```bash
+uvicorn app.backend:app --port 8000
+```
+
+```bash
+streamlit run app/frontend.py
+```
+
+**Mit Docker** startet beides zusammen. Der erste Build dauert ein paar Minuten:
+
+```bash
+docker compose up --build
+```
+
+Die Webseite liegt danach unter `http://localhost:8501`, die API-Dokumentation unter `http://localhost:8000/docs`. Im Container rechnet das Modell auf der CPU und ist deshalb langsamer als lokal auf einer GPU. `docker compose down` beendet beides, die Monitoring-Daten bleiben erhalten.
+
+Die API lässt sich auch ohne Webseite benutzen:
+
+```bash
+curl -F "file=@bild.jpg" "http://localhost:8000/predict?conf=0.4"
+```
+
+Die Antwort sieht so aus, hier auf ein Objekt gekürzt:
+
+```json
+{
+  "model": "1.0-provisional",
+  "image": {"width": 320, "height": 320},
+  "inference_ms": 23.25,
+  "detections": [
+    {"class_id": 0, "class_name": "Car", "confidence": 0.8767,
+     "box": {"x1": 85.58, "y1": 44.57, "x2": 156.32, "y2": 96.71}}
+  ],
+  "api_ms": 28.54
+}
+```
+
+Die Boxen sind in Pixeln des hochgeladenen Bildes angegeben. `conf` ist optional, ohne Angabe gilt 0,25.
+
+| Variable | Wofür | Standard |
+| --- | --- | --- |
+| `ADAS_MODEL_WEIGHTS` | anderes Modell laden | Modell aus `models/adas-detector.json` |
+| `ADAS_API_URL` | Adresse des Backends für das Frontend | `http://127.0.0.1:8000` |
+| `ADAS_MONITORING_DB` | Datei für die Monitoring-Daten | `runs/monitoring/requests.db` |
+
+Die Tests laufen mit `python -m unittest discover tests`.
 
 ## Experimente mit MLflow vergleichen
 

@@ -1,0 +1,24 @@
+# Frontend: Streamlit without PyTorch and Ultralytics. Build from the project root:
+#   docker build -f app/Dockerfile.frontend .
+
+FROM python:3.12-slim
+
+WORKDIR /project
+
+# Copied before the code, otherwise every code change would reinstall all packages.
+COPY requirements.txt .
+
+# Only what the frontend needs, with the versions from requirements.txt.
+RUN grep -E "^(streamlit|requests|pyyaml)==" requirements.txt > frontend.txt
+
+RUN pip install --no-cache-dir -r frontend.txt
+
+# src/detector is needed to draw the boxes.
+COPY app app
+COPY src/detector src/detector
+
+EXPOSE 8501
+
+# 0.0.0.0 so the page can be reached from outside, headless so Streamlit does not ask for an email.
+CMD ["streamlit", "run", "app/frontend.py", "--server.address=0.0.0.0", "--server.port=8501", \
+     "--server.headless=true", "--browser.gatherUsageStats=false"]

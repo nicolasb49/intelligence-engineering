@@ -1,0 +1,6 @@
+# Only send what the images need, data, runs and .venv are several GB.
+*
+!requirements.txt
+!app
+!src
+**/__pycache__
